@@ -4,32 +4,8 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## 本项目的技能表
 
-- `openspec-apply-change`
-  - 路径：`.agents/skills/openspec-apply-change/SKILL.md`
-  - 用途：从 OpenSpec change 实施任务
-  - 触发时机：当用户想要开始实施、继续实施或处理 OpenSpec change 任务时使用
-  - 参考作用：实施阶段的参考
-  - 约束：只负责实施，不负责规范制定
+OpenSpec 工作流使用本机全局技能 `openspec`（Codex 为 `$openspec`，其他代理为 `/openspec`）。不要在 `.agents/skills/` 再放 `openspec-*`。
 
-- `openspec-archive-change`
-  - 路径：`.agents/skills/openspec-archive-change/SKILL.md`
-  - 用途：归档已完成的 change
-  - 触发时机：当用户想要完成并归档 change 时使用
-  - 参考作用：归档阶段的参考
-  - 约束：只负责归档，不负责实施
-- `openspec-ff-change`
-  - 路径：`.agents/skills/openspec-ff-change/SKILL.md`
-  - 用途：快速创建所有需要的 artifact
-  - 触发时机：当用户想要快速创建所有 artifact 时使用
-  - 参考作用：快速创建的参考
-  - 约束：只负责创建，不负责验证
-
-- `openspec-new-change`
-  - 路径：`.agents/skills/openspec-new-change/SKILL.md`
-  - 用途：创建新的 OpenSpec change
-  - 触发时机：当用户想要开始新功能、修复或修改时使用
-  - 参考作用：新建 change 的参考
-  - 约束：只负责创建，不负责实施
 - `vitepress-client-component-usage`
   - 路径：`.agents/skills/vitepress-client-component-usage/SKILL.md`
   - 用途：在 VitePress Markdown 中创建、导入、渲染或修复客户端 Vue 组件
