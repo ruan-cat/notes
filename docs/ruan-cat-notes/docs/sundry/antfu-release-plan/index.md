@@ -1,5 +1,13 @@
 # 调研 antfu 仓库的发包发版方案
 
+::: warning 本文不是现行发版步骤
+
+本文记录的是对 antfu 本人方案的理解。它曾经被写成 `.claude/agents/setup-release-workflow.md`，该代理已于 2026-12-06 废除。
+
+我们自己的仓库初始化发版，用 `ruan-cat/monorepo` 的 `ai-plugins/dev-skills/skills/init-release-base-relizy-and-bumpp/SKILL.md`。不要再按本文去配 changelogithub 发 Release，也不要再配 `NPM_TOKEN`。
+
+:::
+
 我眼馋这个发版方案很久了，打算学一下，不要再拖延不学习了。
 
 ## 对 antfu 发包流程的理解

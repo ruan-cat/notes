@@ -25,6 +25,14 @@ github 用户 antfu 是前端开发领域重要的开发者。请你帮我调研
 
 ## 03 阅读报告并编写一个迁移子代理
 
+::: warning 该子代理已废除
+
+2026-12-06 删除 `.claude/agents/setup-release-workflow.md`。不要再按本节提示重建它，也不要再配 Bumpp + tsup + changelogithub 这套初始化方案。
+
+以后初始化发版，用 `ruan-cat/monorepo` 的 `ai-plugins/dev-skills/skills/init-release-base-relizy-and-bumpp/SKILL.md`。子包版本用 relizy，根包版本用 bumpp，变更日志用 changelogen，GitHub Release 由 CI 的 `gh release create` 从 `CHANGELOG.md` 提取。这个技能不默认执行 `npm publish`。npm 的通行密钥和 `npm trust` 见 [v4](../ruan-cat-notes/docs/changesets/use-with-github-workflow/v4/index.md)。
+
+:::
+
 我需要你帮我阅读文件，并编写一个便于我复用的 claude code agent 子代理文件。
 
 请阅读：
