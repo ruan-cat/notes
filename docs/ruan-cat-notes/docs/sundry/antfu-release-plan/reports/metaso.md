@@ -1,5 +1,11 @@
 # metaso 的调研报告
 
+::: warning 不要按本文的 npm 示例操作
+
+这是当时让模型整理 antfu 发包方式的调研摘录。文中的 `NPM_TOKEN` / `NODE_AUTH_TOKEN` 不是现行步骤。2026-12-06 起见 [v4](../../../changesets/use-with-github-workflow/v4/index.md)。
+
+:::
+
 Antfu（前端开发者）发布依赖包的完整调研报告
 
 ---

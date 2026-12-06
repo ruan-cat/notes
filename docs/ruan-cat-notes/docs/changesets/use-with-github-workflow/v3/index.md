@@ -1,10 +1,16 @@
-<!-- TODO: 未能实现 待完善后编写文档 -->
+<!-- 2025-10-31 的实验记录。现行做法在 v4，不要把文末的 token 写法当成未完成的待办。 -->
 
 # 使用 `Trusted Publishers (OIDC)` 完成 github workflow 发包
 
+::: warning 不要按本文的结论操作
+
+2026-12-06 起，现行记录见 [v4](../v4/index.md)。本文保留 2025-10-31 的实验：删掉 `NODE_AUTH_TOKEN` 后出现 E404，于是把 token 加了回去。那是当时的结果，不是现在的决定。`@ruan-cat/dsh-tool-set-session-title` 已用 `npm trust` 登记 OIDC。
+
+:::
+
 ::: tip
 
-这是第三版本的发包实践。
+这是第三版本的发包实践。正文是未完成时的实验记录。
 
 :::
 
@@ -92,11 +98,11 @@ error an error occurred while publishing XXX: E404 Not Found
 
 ## 怀疑 `changesets/action` 不得不要求传递有效的 `NODE_AUTH_TOKEN` 值
 
-我不清楚 changesets 在执行内部的 `changeset publish` 命令时，到底能不能使用最新的 npm，这个问题打算先拖个几周。后面 pnpm 会更新的， changesets 肯定也会跟进的。
+这是 2025-10-31 没想清楚的问题，当时准备再拖几周。2026-12-06 的决定见 v4：用 `npm trust` 登记 OIDC，不再研究「传一个空 token 能不能混过去」。
 
 ## 传递空的 `NPM_TOKEN` 或 `NODE_AUTH_TOKEN` 是否有效呢？
 
-<!-- TODO: 待研究 研究一下传递空的值是否是有效的 -->
+不再研究。空 token 不是现行方案。下面两篇是当时准备看的材料。
 
 - https://github.com/e18e/setup-publish/blob/main/templates/changesets.yml#L46
 - https://github.com/changesets/changesets/issues/1152#issuecomment-3190884868

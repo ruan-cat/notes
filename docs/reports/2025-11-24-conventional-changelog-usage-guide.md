@@ -1,61 +1,61 @@
 # Conventional Changelog 使用指南
 
-本文档详细介绍如何使用 conventional-changelog 工具链生成规范化的项目更新日志,包括工具选择、配置方法和完整的实践流程。
+本文档详细介绍如何使用 conventional-changelog 工具链生成规范化的项目更新日志，包括工具选择、配置方法和完整的实践流程。
 
 ## 1. 工具选型与现状分析
 
-### 1.1 conventional-changelog-cli 是否还应该使用?
+### 1.1 conventional-changelog-cli 是否还应该使用？
 
-**⚠️ 答案: 不推荐,建议迁移到 commit-and-tag-version。**
+**⚠️ 答案： 不推荐，建议迁移到 commit-and-tag-version。**
 
-**维护状态:**
+**维护状态：**
 
 |            工具            |   最新版本   |   最后更新   |        当前状态         |
 | :------------------------: | :----------: | :----------: | :---------------------: |
-| conventional-changelog-cli |    5.0.0     |  约 2 年前   | ⚠️ 更新缓慢,不推荐使用  |
+| conventional-changelog-cli |    5.0.0     |  约 2 年前   | ⚠️ 更新缓慢，不推荐使用 |
 |      standard-version      |    9.5.0     |    已废弃    |     ❌ 官方停止维护     |
 | **commit-and-tag-version** | **持续更新** | **活跃维护** | ✅ **官方推荐替代方案** |
 
-**官方推荐的替代工具:**
+**官方推荐的替代工具：**
 
-|           工具名称            |                            特点                            |             适用场景             |
-| :---------------------------: | :--------------------------------------------------------: | :------------------------------: |
-| **commit-and-tag-version** ⭐ | standard-version 的活跃 fork,一键完成版本号+CHANGELOG+标签 | **个人和团队项目首选**(强烈推荐) |
-|        release-please         |            Google 维护,深度集成 GitHub Actions             |        GitHub 托管的项目         |
-|       semantic-release        |           完全自动化的发布流程,从 CI/CD 直接发布           |     需要完全自动化的企业项目     |
+|           工具名称            |                            特点                             |              适用场景              |
+| :---------------------------: | :---------------------------------------------------------: | :--------------------------------: |
+| **commit-and-tag-version** ⭐ | standard-version 的活跃 fork，一键完成版本号+CHANGELOG+标签 | **个人和团队项目首选**（强烈推荐） |
+|        release-please         |            Google 维护，深度集成 GitHub Actions             |         GitHub 托管的项目          |
+|       semantic-release        |           完全自动化的发布流程，从 CI/CD 直接发布           |      需要完全自动化的企业项目      |
 
 ### 1.2 工具组合推荐方案
 
-根据项目复杂度和维护要求,推荐以下方案(按推荐优先级排序):
+根据项目复杂度和维护要求，推荐以下方案（按推荐优先级排序）:
 
-|      方案类型       |              工具组合              |                      优势                      |        推荐指数        |
-| :-----------------: | :--------------------------------: | :--------------------------------------------: | :--------------------: |
-| **一键发布方案** ⭐ |     **commit-and-tag-version**     |   **一个命令完成所有操作,维护活跃,配置简单**   | **🌟🌟🌟🌟🌟 (首选)**  |
-|   GitHub 专用方案   |        release-please (CI)         | Google 维护,深度集成 GitHub Actions,零本地操作 | 🌟🌟🌟🌟 (GitHub 用户) |
-|   完全自动化方案    |       semantic-release (CI)        |      从提交到发布全自动,企业级 CI/CD 集成      |  🌟🌟🌟🌟 (大型项目)   |
-|    遗留兼容方案     | bumpp + conventional-changelog-cli |     灵活可控,但工具更新慢,不推荐新项目使用     |    🌟🌟🌟 (仅兼容)     |
+|      方案类型       |              工具组合              |                       优势                       |        推荐指数         |
+| :-----------------: | :--------------------------------: | :----------------------------------------------: | :---------------------: |
+| **一键发布方案** ⭐ |     **commit-and-tag-version**     |   **一个命令完成所有操作，维护活跃，配置简单**   | **🌟🌟🌟🌟🌟 （首选）** |
+|   GitHub 专用方案   |        release-please (CI)         | Google 维护，深度集成 GitHub Actions，零本地操作 | 🌟🌟🌟🌟 (GitHub 用户） |
+|   完全自动化方案    |       semantic-release (CI)        |      从提交到发布全自动，企业级 CI/CD 集成       |  🌟🌟🌟🌟 （大型项目）  |
+|    遗留兼容方案     | bumpp + conventional-changelog-cli |     灵活可控，但工具更新慢，不推荐新项目使用     |    🌟🌟🌟 （仅兼容）    |
 
-**⚠️ 重要说明:**
+**⚠️ 重要说明：**
 
-- **vuepress-theme-plume 项目采用的是遗留方案**(bumpp + conventional-changelog-cli),但这**不是最佳实践**
-- **本文现在推荐使用 commit-and-tag-version**,它功能更强大、维护更活跃、配置更简单
-- 如果你正在使用旧方案,请参考第 8 章的迁移指南
+- **vuepress-theme-plume 项目采用的是遗留方案**(bumpp + conventional-changelog-cli)，但这**不是最佳实践**
+- **本文现在推荐使用 commit-and-tag-version**，它功能更强大、维护更活跃、配置更简单
+- 如果你正在使用旧方案，请参考第 8 章的迁移指南
 
 ## 2. vuepress-theme-plume 的 CHANGELOG 生成方式
 
 ### 2.1 使用的工具包
 
-vuepress-theme-plume 的 CHANGELOG.md 是通过以下工具组合生成的:
+vuepress-theme-plume 的 CHANGELOG.md 是通过以下工具组合生成的：
 
-|           工具包           |   版本   |                作用                |
-| :------------------------: | :------: | :--------------------------------: |
-|           bumpp            | (最新版) |  交互式版本号管理,自动化发布流程   |
-| conventional-changelog-cli | (最新版) |  根据 git 提交记录生成 CHANGELOG   |
-| cz-conventional-changelog  | (最新版) | 配合 commitizen 规范提交信息(可选) |
+|           工具包           |    版本    |                 作用                 |
+| :------------------------: | :--------: | :----------------------------------: |
+|           bumpp            | （最新版） |   交互式版本号管理，自动化发布流程   |
+| conventional-changelog-cli | （最新版） |   根据 git 提交记录生成 CHANGELOG    |
+| cz-conventional-changelog  | （最新版） | 配合 commitizen 规范提交信息（可选） |
 
 ### 2.2 生成流程
 
-**核心命令:**
+**核心命令：**
 
 ```bash
 # 1. 生成 CHANGELOG 的命令
@@ -65,16 +65,16 @@ vuepress-theme-plume 的 CHANGELOG.md 是通过以下工具组合生成的:
 "release:version": "bumpp package.json ... --execute=\"pnpm release:changelog\" ..."
 ```
 
-**参数说明:**
+**参数说明：**
 
-| 参数 |                       说明                        |
-| :--: | :-----------------------------------------------: |
-| `-p` | preset,指定提交规范(angular/atom/ember/eslint 等) |
-| `-i` |          infile,指定 CHANGELOG 文件路径           |
-| `-s` |         same-file,追加到现有文件而非覆盖          |
-| `-r` | release-count,生成的版本数量(0 表示全部重新生成)  |
+| 参数 |                         说明                         |
+| :--: | :--------------------------------------------------: |
+| `-p` | preset，指定提交规范（angular/atom/ember/eslint 等） |
+| `-i` |           infile，指定 CHANGELOG 文件路径            |
+| `-s` |          same-file，追加到现有文件而非覆盖           |
+| `-r` | release-count，生成的版本数量（0 表示全部重新生成）  |
 
-**工作流程:**
+**工作流程：**
 
 ```plain
 用户执行发布命令
@@ -96,36 +96,36 @@ Git 提交所有变更
 
 ### 2.3 GitHub Diff 链接的生成原理
 
-CHANGELOG 中的 GitHub diff 链接(如 `compare/v1.0.0...v1.0.1`)是 **conventional-changelog-cli 使用 angular preset 时自动生成的**。
+CHANGELOG 中的 GitHub diff 链接（如 `compare/v1.0.0...v1.0.1`）是 **conventional-changelog-cli 使用 angular preset 时自动生成的**。
 
-**生成原理:**
+**生成原理：**
 
 1. conventional-changelog-cli 读取项目的 `package.json` 中的 `repository.url`
 2. 根据 Git 标签自动生成版本对比链接
-3. angular preset 内置了 `compareUrlFormat` 配置:
+3. angular preset 内置了 `compareUrlFormat` 配置：
 
 ```javascript
 compareUrlFormat: "{{host}}/{{owner}}/{{repository}}/compare/{{previousTag}}...{{currentTag}}";
 commitUrlFormat: "{{host}}/{{owner}}/{{repository}}/commit/{{hash}}";
 ```
 
-## 3. commit-and-tag-version 快速上手 ⭐ (推荐方案)
+## 3. commit-and-tag-version 快速上手 ⭐ （推荐方案）
 
 ### 3.1 为什么选择 commit-and-tag-version?
 
-commit-and-tag-version 是 standard-version 的活跃维护 fork,提供了完整的版本管理解决方案:
+commit-and-tag-version 是 standard-version 的活跃维护 fork，提供了完整的版本管理解决方案：
 
 |        功能        |                            说明                            |
 | :----------------: | :--------------------------------------------------------: |
 |   自动版本号升级   |        根据提交信息自动判断 major/minor/patch 升级         |
 | 自动生成 CHANGELOG |            支持 GitHub diff 链接和提交 SHA 链接            |
-|   自动 Git 操作    |        自动提交、打标签、推送,无需手动执行 git 命令        |
+|   自动 Git 操作    |       自动提交、打标签、推送，无需手动执行 git 命令        |
 |   Monorepo 支持    |                 支持多包项目的统一版本管理                 |
 |     高度可配置     | 支持 .versionrc、.versionrc.json、.versionrc.js 等配置文件 |
 
 ### 3.2 安装与基础配置
 
-**第一步: 安装依赖**
+**第一步： 安装依赖**
 
 ```bash
 # 使用 pnpm (推荐)
@@ -138,7 +138,7 @@ npm install -D commit-and-tag-version
 yarn add -D commit-and-tag-version
 ```
 
-**第二步: 配置 package.json**
+**第二步： 配置 package.json**
 
 ```json
 {
@@ -156,7 +156,7 @@ yarn add -D commit-and-tag-version
 }
 ```
 
-**第三步: 创建配置文件(可选)**
+**第三步： 创建配置文件（可选）**
 
 创建 `.versionrc.json` 或 `.versionrc.js`:
 
@@ -179,14 +179,14 @@ yarn add -D commit-and-tag-version
 
 ### 3.3 使用方法
 
-**首次发布:**
+**首次发布：**
 
 ```bash
 # 首次发布时使用(不会自动升级版本号)
 npm run release:first
 ```
 
-**日常发布:**
+**日常发布：**
 
 ```bash
 # 自动判断版本号类型(推荐)
@@ -201,7 +201,7 @@ npm run release:major   # 1.0.0 -> 2.0.0
 npx commit-and-tag-version --release-as 2.3.4
 ```
 
-**预览模式(不实际执行):**
+**预览模式（不实际执行）:**
 
 ```bash
 # 预览会执行的操作,不实际修改文件
@@ -210,7 +210,7 @@ npx commit-and-tag-version --dry-run
 
 ### 3.4 自动化工作流程
 
-执行 `npm run release` 后,commit-and-tag-version 会自动完成:
+执行 `npm run release` 后，commit-and-tag-version 会自动完成：
 
 ```plain
 1. 分析 Git 提交历史
@@ -228,9 +228,9 @@ npx commit-and-tag-version --dry-run
 7. 完成 (可选: 手动执行 git push --follow-tags)
 ```
 
-**自动推送配置:**
+**自动推送配置：**
 
-如果希望自动推送到远程仓库,可以配置:
+如果希望自动推送到远程仓库，可以配置：
 
 ```json
 {
@@ -242,7 +242,7 @@ npx commit-and-tag-version --dry-run
 
 ### 3.5 高级配置示例
 
-**Monorepo 配置:**
+**Monorepo 配置：**
 
 ```json
 {
@@ -253,7 +253,7 @@ npx commit-and-tag-version --dry-run
 }
 ```
 
-**自定义提交信息:**
+**自定义提交信息：**
 
 ```json
 {
@@ -261,7 +261,7 @@ npx commit-and-tag-version --dry-run
 }
 ```
 
-**跳过某些步骤:**
+**跳过某些步骤：**
 
 ```bash
 # 跳过 changelog 生成
@@ -274,9 +274,9 @@ npx commit-and-tag-version --skip.commit
 npx commit-and-tag-version --skip.tag
 ```
 
-## 4. 在任意 Node 项目中初始化 CHANGELOG 生成 (传统方案)
+## 4. 在任意 Node 项目中初始化 CHANGELOG 生成 （传统方案）
 
-> ⚠️ **注意**: 本章节介绍的是传统方案(bumpp + conventional-changelog-cli),仅供参考和兼容性需求。**新项目请直接使用第 3 章介绍的 commit-and-tag-version 方案。**
+> ⚠️ **注意**: 本章节介绍的是传统方案（bumpp + conventional-changelog-cli），仅供参考和兼容性需求。**新项目请直接使用第 3 章介绍的 commit-and-tag-version 方案。**
 
 ### 4.1 前置要求
 
@@ -289,7 +289,7 @@ npx commit-and-tag-version --skip.tag
 
 ### 4.2 安装依赖包
 
-**方案一: 轻量级方案**
+**方案一： 轻量级方案**
 
 ```bash
 # 使用 pnpm
@@ -302,7 +302,7 @@ npm install -D bumpp conventional-changelog-cli
 yarn add -D bumpp conventional-changelog-cli
 ```
 
-**方案二: 同时安装提交规范工具**
+**方案二： 同时安装提交规范工具**
 
 ```bash
 pnpm add -D bumpp conventional-changelog-cli @commitlint/cli @commitlint/config-conventional husky
@@ -310,7 +310,7 @@ pnpm add -D bumpp conventional-changelog-cli @commitlint/cli @commitlint/config-
 
 ### 4.3 配置 package.json
 
-**第一步: 确保仓库地址正确**
+**第一步： 确保仓库地址正确**
 
 ```json
 {
@@ -321,7 +321,7 @@ pnpm add -D bumpp conventional-changelog-cli @commitlint/cli @commitlint/config-
 }
 ```
 
-**第二步: 添加 scripts 命令**
+**第二步： 添加 scripts 命令**
 
 ```json
 {
@@ -332,7 +332,7 @@ pnpm add -D bumpp conventional-changelog-cli @commitlint/cli @commitlint/config-
 }
 ```
 
-**进阶配置(monorepo 多包场景):**
+**进阶配置（monorepo 多包场景）:**
 
 ```json
 {
@@ -346,7 +346,7 @@ pnpm add -D bumpp conventional-changelog-cli @commitlint/cli @commitlint/config-
 }
 ```
 
-### 4.4 配置 commitlint(可选但强烈推荐)
+### 4.4 配置 commitlint（可选但强烈推荐）
 
 **创建 commitlint.config.js:**
 
@@ -375,7 +375,7 @@ module.exports = {
 };
 ```
 
-**配置 husky (自动化提交验证):**
+**配置 husky （自动化提交验证）:**
 
 ```bash
 # 初始化 husky
@@ -394,9 +394,9 @@ echo "npx --no -- commitlint --edit \$1" > .husky/commit-msg
 conventional-changelog -p angular -i CHANGELOG.md -s -r 0
 ```
 
-参数说明:
+参数说明：
 
-- `-r 0`: 生成所有版本的记录(0 表示无限制)
+- `-r 0`: 生成所有版本的记录（0 表示无限制）
 
 **增量更新 CHANGELOG:**
 
@@ -409,7 +409,7 @@ npm run changelog
 
 ### 5.1 规范化提交流程
 
-**方式一: 手动遵循约定式提交规范**
+**方式一： 手动遵循约定式提交规范**
 
 ```bash
 git add .
@@ -418,7 +418,7 @@ git commit -m "fix(api): 修复接口超时问题"
 git commit -m "docs: 更新 README 文档"
 ```
 
-**方式二: 使用 commitizen 交互式提交(推荐)**
+**方式二： 使用 commitizen 交互式提交（推荐）**
 
 ```bash
 # 安装 commitizen
@@ -431,7 +431,7 @@ npx commitizen init cz-conventional-changelog --save-dev --save-exact
 npx cz
 ```
 
-### 5.2 使用 commit-and-tag-version 发布(推荐)
+### 5.2 使用 commit-and-tag-version 发布（推荐）
 
 ```bash
 # 自动判断版本类型
@@ -443,7 +443,7 @@ npm run release:minor
 npm run release:major
 ```
 
-### 5.3 使用 bumpp 发布(传统方案)
+### 5.3 使用 bumpp 发布（传统方案）
 
 ```bash
 # 交互式选择版本号
@@ -458,18 +458,18 @@ npm run release -- major   # 1.0.0 -> 2.0.0
 npm run release -- 2.3.4
 ```
 
-**bumpp 会自动完成:**
+**bumpp 会自动完成：**
 
 1. ✅ 提示选择版本号
 2. ✅ 更新所有 package.json 的版本号
 3. ✅ 执行 `npm run changelog` 生成/更新 CHANGELOG.md
 4. ✅ Git 提交所有变更
-5. ✅ 创建 Git 标签(如 v1.0.1)
+5. ✅ 创建 Git 标签（如 v1.0.1）
 6. ✅ 推送到远程仓库
 
 ### 5.4 验证生成的 CHANGELOG
 
-生成的 CHANGELOG.md 应该包含:
+生成的 CHANGELOG.md 应该包含：
 
 ```markdown
 ## [1.0.1](https://github.com/owner/repo/compare/v1.0.0...v1.0.1) (2025-11-24)
@@ -483,21 +483,21 @@ npm run release -- 2.3.4
 - **api:** 修复接口超时问题 ([e4f5g6h](https://github.com/owner/repo/commit/e4f5g6h))
 ```
 
-**关键特征:**
+**关键特征：**
 
 - ✅ 版本号标题自动生成
-- ✅ GitHub compare 链接(版本对比)
+- ✅ GitHub compare 链接（版本对比）
 - ✅ 提交 SHA 链接
-- ✅ 按类型分组(Features/Bug Fixes/等)
+- ✅ 按类型分组（Features/Bug Fixes/等）
 - ✅ 自动提取 scope 和描述
 
 ## 6. 常见问题与解决方案
 
-### 6.1 CHANGELOG 没有生成 GitHub 链接?
+### 6.1 CHANGELOG 没有生成 GitHub 链接？
 
-**原因:** package.json 中未配置正确的 repository 字段
+**原因：** package.json 中未配置正确的 repository 字段
 
-**解决方案:**
+**解决方案：**
 
 ```json
 {
@@ -508,18 +508,18 @@ npm run release -- 2.3.4
 }
 ```
 
-### 6.2 CHANGELOG 内容为空?
+### 6.2 CHANGELOG 内容为空？
 
-**原因:** Git 提交信息不符合约定式提交规范
+**原因：** Git 提交信息不符合约定式提交规范
 
-**解决方案:**
+**解决方案：**
 
-- 确保提交信息格式为: `type(scope): description`
+- 确保提交信息格式为： `type(scope): description`
 - 有效的 type: feat, fix, docs, style, refactor, perf, test, chore 等
 
-### 6.3 如何自定义 CHANGELOG 格式?
+### 6.3 如何自定义 CHANGELOG 格式？
 
-**方式一: 使用不同的 preset**
+**方式一： 使用不同的 preset**
 
 ```bash
 # angular (默认,最严格)
@@ -532,7 +532,7 @@ conventional-changelog -p atom
 conventional-changelog -p ember
 ```
 
-**方式二: 创建自定义 preset**
+**方式二： 创建自定义 preset**
 
 创建 `.changelogrc` 或 `changelog.config.js` 进行详细配置。
 
@@ -547,18 +547,24 @@ bumpp package.json packages/*/package.json --execute="conventional-changelog -p 
 
 ### 7.1 团队协作规范
 
-|     实践项     |                       建议                        |
-| :------------: | :-----------------------------------------------: |
-|  提交信息规范  |         强制使用 commitlint + husky 钩子          |
-|    工具选择    |        **优先使用 commit-and-tag-version**        |
-|  版本发布流程  |             统一使用 npm run release              |
-| CHANGELOG 维护 |            禁止手动修改,完全由工具生成            |
-|  Git 标签管理  | 由 commit-and-tag-version 自动创建,禁止手动打标签 |
-|   版本号策略   |        严格遵循语义化版本规范(SemVer 2.0)         |
+|     实践项     |                        建议                        |
+| :------------: | :------------------------------------------------: |
+|  提交信息规范  |          强制使用 commitlint + husky 钩子          |
+|    工具选择    |        **优先使用 commit-and-tag-version**         |
+|  版本发布流程  |              统一使用 npm run release              |
+| CHANGELOG 维护 |            禁止手动修改，完全由工具生成            |
+|  Git 标签管理  | 由 commit-and-tag-version 自动创建，禁止手动打标签 |
+|   版本号策略   |        严格遵循语义化版本规范（SemVer 2.0）        |
 
 ### 7.2 CI/CD 集成
 
-**方案一: 使用 commit-and-tag-version 本地发布(推荐小团队)**
+::: warning 不要按下面的 npm 示例操作
+
+下面几个 workflow 示例里的 `NODE_AUTH_TOKEN` / `NPM_TOKEN` 是写这篇指南时的旧做法。2026-12-06 起，新包的 npm 认证见 [v4](../ruan-cat-notes/docs/changesets/use-with-github-workflow/v4/index.md)。changelog 工具的选型不受这一条影响。
+
+:::
+
+**方案一： 使用 commit-and-tag-version 本地发布（推荐小团队）**
 
 ```yaml
 name: Publish on Tag
@@ -584,14 +590,14 @@ jobs:
           NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
 ```
 
-**使用方式:**
+**使用方式：**
 
 ```bash
 # 本地执行,自动创建标签并推送
 npm run release
 ```
 
-**方案二: 使用 release-please 全自动发布(推荐 GitHub 用户)**
+**方案二： 使用 release-please 全自动发布（推荐 GitHub 用户）**
 
 ```yaml
 name: Release Please
@@ -629,7 +635,7 @@ jobs:
           NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
 ```
 
-**方案三: 使用 semantic-release 全自动(推荐大型项目)**
+**方案三： 使用 semantic-release 全自动（推荐大型项目）**
 
 ```yaml
 name: Semantic Release
@@ -658,13 +664,13 @@ jobs:
 
 ### 7.3 版本号策略
 
-|  变更类型  |    版本号变化    |      示例      |
-| :--------: | :--------------: | :------------: |
-| 破坏性变更 |  MAJOR (主版本)  | 1.0.0 -> 2.0.0 |
-|  新增功能  |  MINOR (次版本)  | 1.0.0 -> 1.1.0 |
-|  Bug 修复  | PATCH (补丁版本) | 1.0.0 -> 1.0.1 |
+|  变更类型  |     版本号变化     |      示例      |
+| :--------: | :----------------: | :------------: |
+| 破坏性变更 |  MAJOR （主版本）  | 1.0.0 -> 2.0.0 |
+|  新增功能  |  MINOR （次版本）  | 1.0.0 -> 1.1.0 |
+|  Bug 修复  | PATCH （补丁版本） | 1.0.0 -> 1.0.1 |
 
-**判断标准:**
+**判断标准：**
 
 - `feat` + `BREAKING CHANGE` → major
 - `feat` → minor
@@ -674,31 +680,31 @@ jobs:
 
 ### 8.1 迁移准备清单
 
-|       检查项       |                  说明                   |
-| :----------------: | :-------------------------------------: |
-| 备份现有 CHANGELOG |   确保现有 CHANGELOG.md 已提交到 Git    |
-|    提交所有变更    |       确保工作区干净,无未提交文件       |
-|  了解现有发布流程  | 记录当前使用的命令和配置,便于迁移后对比 |
-|    团队成员沟通    |  提前通知团队成员工具变更,更新发布文档  |
+|       检查项       |                   说明                   |
+| :----------------: | :--------------------------------------: |
+| 备份现有 CHANGELOG |    确保现有 CHANGELOG.md 已提交到 Git    |
+|    提交所有变更    |       确保工作区干净，无未提交文件       |
+|  了解现有发布流程  | 记录当前使用的命令和配置，便于迁移后对比 |
+|    团队成员沟通    |  提前通知团队成员工具变更，更新发布文档  |
 
 ### 8.2 从 bumpp + conventional-changelog-cli 迁移
 
-**第一步: 卸载旧依赖**
+**第一步： 卸载旧依赖**
 
 ```bash
 # 保留 @commitlint 和 husky,仅卸载 bumpp 和 conventional-changelog-cli
 pnpm remove bumpp conventional-changelog-cli
 ```
 
-**第二步: 安装新依赖**
+**第二步： 安装新依赖**
 
 ```bash
 pnpm add -D commit-and-tag-version
 ```
 
-**第三步: 更新 package.json scripts**
+**第三步： 更新 package.json scripts**
 
-**迁移前:**
+**迁移前：**
 
 ```json
 {
@@ -709,7 +715,7 @@ pnpm add -D commit-and-tag-version
 }
 ```
 
-**迁移后:**
+**迁移后：**
 
 ```json
 {
@@ -722,9 +728,9 @@ pnpm add -D commit-and-tag-version
 }
 ```
 
-**第四步: 创建配置文件(可选)**
+**第四步： 创建配置文件（可选）**
 
-如果需要自定义 CHANGELOG 格式,创建 `.versionrc.json`:
+如果需要自定义 CHANGELOG 格式，创建 `.versionrc.json`:
 
 ```json
 {
@@ -738,7 +744,7 @@ pnpm add -D commit-and-tag-version
 }
 ```
 
-**第五步: 测试迁移**
+**第五步： 测试迁移**
 
 ```bash
 # 使用 --dry-run 预览,不实际修改文件
@@ -763,7 +769,7 @@ pnpm add -D commit-and-tag-version
 # 将 "standard-version" 替换为 "commit-and-tag-version"
 ```
 
-**无需修改:**
+**无需修改：**
 
 - ✅ `.versionrc` / `.versionrc.json` / `.versionrc.js` 配置文件
 - ✅ scripts 命令参数
@@ -771,7 +777,7 @@ pnpm add -D commit-and-tag-version
 
 ### 8.4 迁移后的验证
 
-**验证清单:**
+**验证清单：**
 
 |     验证项     |                  验证方法                   |
 | :------------: | :-----------------------------------------: |
@@ -781,9 +787,9 @@ pnpm add -D commit-and-tag-version
 |    Git 提交    |     检查 `git log` 确认 release commit      |
 |  GitHub 链接   |   验证 CHANGELOG 中的 compare 链接可访问    |
 
-**回滚方案:**
+**回滚方案：**
 
-如果迁移出现问题:
+如果迁移出现问题：
 
 ```bash
 # 1. 重置到迁移前的提交
@@ -798,49 +804,49 @@ pnpm add -D bumpp conventional-changelog-cli
 
 ### 8.5 团队迁移最佳实践
 
-**分步迁移策略:**
+**分步迁移策略：**
 
 1. **个人项目先试点** - 在个人项目上先验证迁移流程
-2. **文档先行** - 更新团队发布文档,添加新工具使用说明
-3. **选择合适时机** - 在版本发布间隙进行迁移,避免影响正常发布
+2. **文档先行** - 更新团队发布文档，添加新工具使用说明
+3. **选择合适时机** - 在版本发布间隙进行迁移，避免影响正常发布
 4. **团队培训** - 组织简短的工具使用培训
-5. **监控首次发布** - 首次使用新工具时,由有经验的成员监督
+5. **监控首次发布** - 首次使用新工具时，由有经验的成员监督
 
-**沟通模板:**
+**沟通模板：**
 
 ```markdown
 【发布流程变更通知】
 
-从下一个版本开始,我们将使用 commit-and-tag-version 替代原有的 bumpp + conventional-changelog-cli 方案。
+从下一个版本开始，我们将使用 commit-and-tag-version 替代原有的 bumpp + conventional-changelog-cli 方案。
 
-**变更原因:**
+**变更原因：**
 
-- 原工具维护缓慢,已 2 年未更新
-- 新工具功能更强大,一个命令完成所有操作
+- 原工具维护缓慢，已 2 年未更新
+- 新工具功能更强大，一个命令完成所有操作
 - 官方推荐的最佳实践
 
-**操作变更:**
-旧命令: npm run release
-新命令: npm run release (命令相同,但内部逻辑更优)
+**操作变更：**
+旧命令： npm run release
+新命令： npm run release （命令相同，但内部逻辑更优）
 
-**文档链接:** [内部发布文档链接]
+**文档链接：** [内部发布文档链接]
 
-**生效时间:** YYYY-MM-DD
+**生效时间：** YYYY-MM-DD
 
-如有疑问,请联系 [负责人]
+如有疑问，请联系 [负责人]
 ```
 
 ## 9. 参考资源
 
 ### 9.1 官方文档
 
-|           资源名称            |                                    链接                                    |                说明                |
-| :---------------------------: | :------------------------------------------------------------------------: | :--------------------------------: |
-| **commit-and-tag-version** ⭐ |    [GitHub](https://github.com/absolute-version/commit-and-tag-version)    | **首选工具,standard-version fork** |
-|        约定式提交规范         |            [官网](https://www.conventionalcommits.org/zh-hans/)            |       提交信息规范的核心标准       |
-|    conventional-changelog     | [GitHub](https://github.com/conventional-changelog/conventional-changelog) |        工具链生态的核心仓库        |
-|          commitlint           |                     [官网](https://commitlint.js.org/)                     |          提交信息校验工具          |
-|        语义化版本规范         |                   [官网](https://semver.org/lang/zh-CN/)                   |           版本号命名规范           |
+|           资源名称            |                                    链接                                    |                说明                 |
+| :---------------------------: | :------------------------------------------------------------------------: | :---------------------------------: |
+| **commit-and-tag-version** ⭐ |    [GitHub](https://github.com/absolute-version/commit-and-tag-version)    | **首选工具，standard-version fork** |
+|        约定式提交规范         |            [官网](https://www.conventionalcommits.org/zh-hans/)            |       提交信息规范的核心标准        |
+|    conventional-changelog     | [GitHub](https://github.com/conventional-changelog/conventional-changelog) |        工具链生态的核心仓库         |
+|          commitlint           |                     [官网](https://commitlint.js.org/)                     |          提交信息校验工具           |
+|        语义化版本规范         |                   [官网](https://semver.org/lang/zh-CN/)                   |           版本号命名规范            |
 
 ### 9.2 相关工具
 
@@ -848,7 +854,7 @@ pnpm add -D bumpp conventional-changelog-cli
 | :--------------: | :------------------------------------------------------------: | :-------------------------: |
 |  release-please  |     [GitHub](https://github.com/googleapis/release-please)     | Google 维护的 GitHub Action |
 | semantic-release | [GitHub](https://github.com/semantic-release/semantic-release) |    企业级自动化发布工具     |
-|      bumpp       |            [GitHub](https://github.com/antfu/bumpp)            |  交互式版本管理工具(遗留)   |
+|      bumpp       |            [GitHub](https://github.com/antfu/bumpp)            | 交互式版本管理工具（遗留）  |
 |    commitizen    |         [GitHub](https://github.com/commitizen/cz-cli)         |    交互式提交信息生成器     |
 |      husky       |          [GitHub](https://github.com/typicode/husky)           |       Git hooks 工具        |
 
@@ -860,7 +866,7 @@ pnpm add -D bumpp conventional-changelog-cli
 
 ---
 
-**文档信息:**
+**文档信息：**
 
 |     属性     |              值               |
 | :----------: | :---------------------------: |

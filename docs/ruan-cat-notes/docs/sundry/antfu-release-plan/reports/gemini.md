@@ -1,10 +1,16 @@
 # gemini 的调研报告
 
-关于 antfu (Anthony Fu) 依赖包发布方案的调研报告
+::: warning 不要按本文的 npm 示例操作
+
+这是当时让模型整理 antfu 发包方式的调研摘录。文中的 `NPM_TOKEN` / `NODE_AUTH_TOKEN` 不是现行步骤。2026-12-06 起见 [v4](../../../changesets/use-with-github-workflow/v4/index.md)。
+
+:::
+
+关于 antfu （Anthony Fu） 依赖包发布方案的调研报告
 
 ## 一、核心流程总结
 
-antfu (Anthony Fu) 的依赖包发布流程是一种高效的**半自动化（Semi-automated）方案。该方案并非由 CI/CD 自动触发（例如合并到 `main` 分支就自动发版），而是依赖开发者在本地手动发起一个发布动作**。
+antfu （Anthony Fu） 的依赖包发布流程是一种高效的**半自动化（Semi-automated）方案。该方案并非由 CI/CD 自动触发（例如合并到 `main` 分支就自动发版），而是依赖开发者在本地手动发起一个发布动作**。
 
 这个动作会触发一系列本地脚本，自动完成版本号提升、变更日志（Changelog）生成、Git 提交和打标签（Tag）。随后，开发者手动将这些变更推送到 GitHub。GitHub Actions 会监听到这个**新的标签推送**，然后才开始接管后续的自动化工作：构建、测试，并最终发布到 npm Registry，同时创建 GitHub Release。
 
@@ -55,7 +61,7 @@ antfu (Anthony Fu) 的依赖包发布流程是一种高效的**半自动化（Se
 
 他的工作流配置文件（如 `.github/workflows/release.yml`）是发版的关键。
 
-- **触发条件 (Trigger)**: 工作流的核心触发器是**基于 Git 标签的推送**。
+- **触发条件 （Trigger）**: 工作流的核心触发器是**基于 Git 标签的推送**。
 
   ```yaml
   on:
@@ -66,7 +72,7 @@ antfu (Anthony Fu) 的依赖包发布流程是一种高效的**半自动化（Se
 
   这意味着，只有当开发者在本地完成版本升级并**推送了新的 `v*` 标签**时，发布流程才会被激活。
 
-- **工作流配置 (Jobs)**:
+- **工作流配置 （Jobs）**:
   - `checkout`: 检出代码。
   - `setup`: 设置 Node.js, pnpm 等环境。
   - `install`: 安装依赖 (`pnpm install`)。
@@ -78,7 +84,7 @@ antfu (Anthony Fu) 的依赖包发布流程是一种高效的**半自动化（Se
 
 这是在 GitHub Actions 工作流的 `jobs` 中配置的。
 
-- **打包 (Build)**:
+- **打包 （Build）**:
   - 他通常使用 `unbuild`（他自己的另一个工具）或 `tsup` 来打包。
   - 在 `package.json` 中会有一个 `build` 脚本，例如 `"build": "unbuild"`。
   - 工作流中会运行 `pnpm build` 来执行这个打包命令。
@@ -106,7 +112,7 @@ antfu (Anthony Fu) 的依赖包发布流程是一种高效的**半自动化（Se
 
 ### 6\. Monorepo 仓库版本管理策略
 
-**各自独立发布 (Independent Versioning)。**
+**各自独立发布 （Independent Versioning）。**
 
 antfu 是 `pnpm` 的重度用户和贡献者。他管理 monorepo（如 `unocss`, `vite-ecosystem`, `eslint-flat-config` 等）时，采用的是 pnpm workspaces 的原生管理方式。
 
@@ -117,7 +123,7 @@ antfu 是 `pnpm` 的重度用户和贡献者。他管理 monorepo（如 `unocss`
 
 ---
 
-## 三、发包流程可视化 (Mermaid)
+## 三、发包流程可视化 （Mermaid）
 
 以下是 antfu 发包流程的可视化图表，展示了从开发者本地到 npm 发布的完整闭环：
 

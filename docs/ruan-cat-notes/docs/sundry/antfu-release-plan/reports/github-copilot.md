@@ -1,5 +1,11 @@
 # github copilot 的调研报告
 
+::: warning 不要按本文的 npm 示例操作
+
+这是当时让模型整理 antfu 发包方式的调研摘录。文中的 `NPM_TOKEN` / `NODE_AUTH_TOKEN` 不是现行步骤。2026-12-06 起见 [v4](../../../changesets/use-with-github-workflow/v4/index.md)。
+
+:::
+
 antfu 发包发版方案调研报告
 
 > 说明与范围  
@@ -95,7 +101,7 @@ uses: ncipollo/release-action with: body: "${{ steps.read_changelog.outputs.body
 
 - 常见触发（任选其一或组合）：
   - on: push: branches: [main] — 当合并到主分支时触发（或作为触发后续 publish 的条件）
-  - on: push: tags: ['v*.*.*'] — 推送 tag 触发发布
+  - on: push: tags: ['v*._._'] — 推送 tag 触发发布
   - on: workflow_dispatch — 手动触发
   - PR 阶段：on: pull_request — 用于 CI 校验与生成 changeset PR preview
 - 权限配置：publish job 需要写权限（contents: write / packages: write），并在 job 中使用 secrets（NPM_TOKEN、GITHUB_TOKEN）。checkout 时需要 fetch-depth: 0 以便创建 tags。

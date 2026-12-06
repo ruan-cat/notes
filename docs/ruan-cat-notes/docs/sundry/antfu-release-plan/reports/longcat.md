@@ -1,5 +1,11 @@
 # longcat 的调研报告
 
+::: warning 不要按本文的 npm 示例操作
+
+这是当时让模型整理 antfu 发包方式的调研摘录。文中的 `NPM_TOKEN` / `NODE_AUTH_TOKEN` 不是现行步骤。2026-12-06 起见 [v4](../../../changesets/use-with-github-workflow/v4/index.md)。
+
+:::
+
 antfu 仓库发包发版方案调研报告
 
 ## 1. antfu 的发包流程分析
