@@ -1,3 +1,9 @@
+---
+writingStyle: antfu/skills-pack README
+writingStyleRaw: https://raw.githubusercontent.com/antfu/skills-pack/main/README.md
+writingStyleNote: 本页行文风格对齐 https://github.com/antfu/skills-pack 的 README。未来维护本页的 agent 必须先打开 writingStyleRaw 指向的 raw README.md，再改本页。
+---
+
 # 我常用的技能
 
 我日常要全局安装的 [agent skills](https://agentskills.io)。
