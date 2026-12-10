@@ -1,24 +1,32 @@
 name: 云端 PR Prettier 格式化
 
 on:
-  # 只在 PR 生命周期中触发；不要替换为 pull_request_target，以免向不受信任代码授予写权限。
+  # 云任务会连续往同一个 PR 推代码。每次推送都安装依赖并写回，会把历史打成功能提交和格式化提交交替，写回本身又会再触发一轮。
+  # 因此不监听 opened、synchronize、reopened。只在草稿变成可评审时自动跑一次。
   pull_request:
-    types: [opened, synchronize, reopened, ready_for_review]
+    types: [ready_for_review]
+  # 直接以可评审状态打开的 PR 不会收到 ready_for_review。需要时在 Actions 页面手动填写 PR 编号，跑一次。
+  workflow_dispatch:
+    inputs:
+      pr_number:
+        description: 要格式化的同仓 Pull Request 编号
+        required: true
+        type: string
 
 permissions:
-  # 同仓 PR 的格式化结果需要写回 head 分支；fork PR 会被 job 条件安全跳过。
+  # 同仓 PR 的格式化结果需要写回 head 分支；fork PR 会被 job 条件或解析步骤跳过。
   contents: write
   pull-requests: read
 
 concurrency:
-  group: cloud-pr-prettier-${{ github.event.pull_request.number }}
+  group: cloud-pr-prettier-${{ github.event.pull_request.number || inputs.pr_number }}
   cancel-in-progress: true
 
 jobs:
   format-pr:
     name: 格式化同仓 PR 改动
-    # fork PR 不执行带写权限的 job，避免执行不受信任代码后推送到其他仓库。
-    if: github.event.pull_request.head.repo.full_name == github.repository
+    # fork 的 ready_for_review 不进入带写权限的 job。手动运行改由下一步用 gh 判断是不是 fork。
+    if: github.event_name == 'workflow_dispatch' || github.event.pull_request.head.repo.full_name == github.repository
     runs-on: ubuntu-latest
     steps:
       # 直接导入 sxzz 的通用 Node.js 初始化 action：checkout、pnpm、Node、缓存由它负责。
@@ -28,18 +36,61 @@ jobs:
         with:
           persist-credentials: "true"
           fetch-all: "true"
-          node-version: 24.18.0
+          node-version: ${{ vars.NODE_VERSION || 'lts/*' }}
           auto-install: "false"
+
+      - name: 解析要格式化的 PR
+        id: pr
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PR_NUMBER: ${{ github.event.pull_request.number || inputs.pr_number }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          if [[ ! "$PR_NUMBER" =~ ^[0-9]+$ ]]; then
+            echo "PR 编号必须是数字。"
+            exit 1
+          fi
+          view="$(gh pr view "$PR_NUMBER" --repo "$GITHUB_REPOSITORY" --json isCrossRepository,headRefOid,baseRefOid,headRefName,number)"
+          if [ "$(jq -r '.isCrossRepository' <<<"$view")" = "true" ]; then
+            echo "fork PR 不执行写回。"
+            echo "skip=true" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          {
+            echo "skip=false"
+            echo "head_sha=$(jq -r '.headRefOid' <<<"$view")"
+            echo "base_sha=$(jq -r '.baseRefOid' <<<"$view")"
+            echo "head_ref=$(jq -r '.headRefName' <<<"$view")"
+            echo "number=$(jq -r '.number' <<<"$view")"
+          } >> "$GITHUB_OUTPUT"
 
       # sxzz 的 checkout 没有暴露 ref 输入；这里必须覆盖为 PR head，防止把 merge commit 推回来源分支。
       - name: 检出 PR head 提交
+        if: steps.pr.outputs.skip == 'false'
         env:
-          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+          HEAD_SHA: ${{ steps.pr.outputs.head_sha }}
         shell: bash
         run: git checkout --detach "$HEAD_SHA"
 
+      - name: 跳过已经格式化过的提交
+        id: gate
+        if: steps.pr.outputs.skip == 'false'
+        shell: bash
+        run: |
+          set -euo pipefail
+          author="$(git log -1 --format='%an')"
+          subject="$(git log -1 --format='%s')"
+          if [ "$author" = "github-actions[bot]" ] && [ "$subject" = "style: 自动格式化 PR 改动" ]; then
+            echo "skip=true" >> "$GITHUB_OUTPUT"
+            echo "当前提交已是自动格式化结果，不再安装依赖。"
+            exit 0
+          fi
+          echo "skip=false" >> "$GITHUB_OUTPUT"
+
       # 在安装前验证目标仓库具备独立、可复现运行所需的最小元数据。
       - name: 检查独立运行前提
+        if: steps.pr.outputs.skip == 'false' && steps.gate.outputs.skip == 'false'
         shell: bash
         run: |
           test -f package.json || { echo "缺少 package.json，无法识别 Node.js 项目。"; exit 1; }
@@ -48,11 +99,14 @@ jobs:
 
       # 依赖必须在已检出的 PR head 上安装，不能复用 sxzz action 内部 checkout 的 merge 提交状态。
       - name: 安装锁定依赖
+        if: steps.pr.outputs.skip == 'false' && steps.gate.outputs.skip == 'false'
         run: pnpm install --frozen-lockfile
 
       - name: 仅格式化 PR 修改文件
+        if: steps.pr.outputs.skip == 'false' && steps.gate.outputs.skip == 'false'
         env:
-          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          BASE_SHA: ${{ steps.pr.outputs.base_sha }}
+          HEAD_REF: ${{ steps.pr.outputs.head_ref }}
         shell: bash
         run: |
           files=()
@@ -83,6 +137,7 @@ jobs:
           # 只提交上面精确暂存的 PR 文件；禁止使用 git add . 吞入无关改动。
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git commit -m "style: 自动格式化 PR 改动"
+          # 机器人提交跳过 pre-commit / commit-msg。pnpm install 会跑 prepare 装钩子，lint-staged 或 commitlint 会让这次提交失败。
+          git commit --no-verify -m "style: 自动格式化 PR 改动"
           # checkout 使用 head SHA（detached HEAD），因此明确将 HEAD 推送回 PR 的 head 分支。
-          git push origin "HEAD:${{ github.event.pull_request.head.ref }}"
+          git push origin "HEAD:${HEAD_REF}"
