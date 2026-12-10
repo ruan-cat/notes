@@ -67,6 +67,9 @@ skills add addyosmani/agent-skills -s browser-testing-with-devtools context-engi
 
 # 2.12 架构图
 skills add tt-a1i/archify -s archify -g -y -a claude-code -a codex
+
+# 2.13 先给下一步
+skills add https://github.com/ayghri/i-have-adhd/tree/main/skills --skill i-have-adhd -g -y -a claude-code -a codex
 ```
 
 ## 2. 技能
@@ -265,6 +268,18 @@ skills add tt-a1i/archify -s archify -g -y -a claude-code -a codex
 | :-------: | :--------------------------------------------------------: | :--------------: |
 | [archify] | 把架构、流程、时序、状态和数据关系做成可单独打开的 HTML 图 | [tt-a1i/archify] |
 
+### 2.13. 先给下一步
+
+URL 停在 `skills/`，并点名 `i-have-adhd`。不要改成仓库根，也不要把 `--skill` 改成 `*`。仓库根是插件包；这个目录以后再加技能时，`*` 会把它们一起装上。
+
+```bash
+skills add https://github.com/ayghri/i-have-adhd/tree/main/skills --skill i-have-adhd -g -y -a claude-code -a codex
+```
+
+|     技能      |                     做什么                     |         来源         |
+| :-----------: | :--------------------------------------------: | :------------------: |
+| [i-have-adhd] | 先给下一步，多步工作编号，每轮重述进度，不岔开 | [ayghri/i-have-adhd] |
+
 ## 3. 明确不装
 
 下面这些是原安装备注里点名排除的。再加上第 1 节的总规则：`-s` 没点到的同仓库技能，不要自行补上。
@@ -339,3 +354,5 @@ skills add tt-a1i/archify -s archify -g -y -a claude-code -a codex
 [context-engineering]: https://github.com/addyosmani/agent-skills/blob/HEAD/skills/context-engineering/SKILL.md
 [archify]: https://github.com/tt-a1i/archify/blob/HEAD/archify/SKILL.md
 [tt-a1i/archify]: https://github.com/tt-a1i/archify
+[i-have-adhd]: https://github.com/ayghri/i-have-adhd/blob/HEAD/skills/i-have-adhd/SKILL.md
+[ayghri/i-have-adhd]: https://github.com/ayghri/i-have-adhd
