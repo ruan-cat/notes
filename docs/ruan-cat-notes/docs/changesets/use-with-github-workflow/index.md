@@ -2,7 +2,7 @@
 
 采用的 github workflow 是 [`changesets/action`](https://github.com/changesets/action) 。
 
-现行记录是 [v4](./v4/)。v1 到 v3 是历史记录，不要按那些文章里的 token 或 `--otp` 操作。2026-12-10 的 `release.yml` 仍使用 `NPM_TOKEN`。v4 写本机第一次发包，以及让 OIDC 信任完成绑定的工作流改法。
+现行记录是 [v4](./v4/)。v1 到 v3 是历史记录，不要按那些文章里的 token 或 `--otp` 操作。v4 写本机第一次发包和 OIDC 工作流配置。2026-12-06 已核对的登记不是待重建项。
 
 - [v1 使用 `--otp` 发包](./v1/)：已停用
 - [v2 使用 `NODE_AUTH_TOKEN` 发包](./v2/)：已停用

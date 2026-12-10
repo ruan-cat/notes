@@ -6,7 +6,7 @@
 
 2026-12-05，账号按 npm 现行规则完成 2FA，并在本机发出一个此前不存在的新包。2026-12-06，给这个已经存在的包登记了 GitHub Actions 的 OIDC。本机第一次发包用的是 Chrome 通行密钥。OIDC 登记用的是 `npm trust`。
 
-2026-12-10 再次读取 `ruan-cat/monorepo` 的 `.github/workflows/release.yml`。发布步骤仍在使用 `NPM_TOKEN`。那次 `npm trust` 还不是一次 OIDC 发布。第 6 节是下一次改这个工作流时要落下去的配置，本文不直接改那个仓库。
+2026-12-10 读取 `ruan-cat/monorepo` 的 `.github/workflows/release.yml` 时，文件里还能看到发布 token。这是文件快照。`@ruan-cat/dsh-tool-set-session-title` 在 2026-12-06 的登记已经核对过，不是过期待重建。不要从「文件里还有 token」推出「这条 trust 已经失效」。第 6 节只写工作流要怎样改成 OIDC 发布，本文不改那个仓库。
 
 :::
 
@@ -35,7 +35,7 @@ flowchart TD
   bound -->|"否"| redo["删掉后重建"]
 ```
 
-三步不能对调。新包必须先在本机发出去，npm 上才有这个包的设置页。Trusted Publisher 只能加到已经存在的包上。登记之后的 2 天内，要有一次不带长效发布 token 的 OIDC 发布，这条配置才绑定到仓库。超时后配置过期，只能删掉重建。
+三步不能对调。新包必须先在本机发出去，npm 上才有这个包的设置页。Trusted Publisher 只能加到已经存在的包上。还没核对过的新登记，要在 2 天内完成一次不带长效发布 token 的 OIDC 发布，配置才绑定。超时后只能删掉重建。`@ruan-cat/dsh-tool-set-session-title` 的 2026-12-06 登记已经核对过，不走这条待重建分支。
 
 ## 2. 这次和前三版的差别
 
@@ -163,7 +163,7 @@ npx --yes npm@11.15.0 trust github @ruan-cat/dsh-tool-set-session-title --repo r
 
 新登记的配置必须在 2 天内完成一次成功的 OIDC 发布，才会绑定到仓库的不可变身份。超时后不能再改，只能删除再创建。
 
-2026-12-06 登记 `@ruan-cat/dsh-tool-set-session-title` 时，工作流还在用 token。到 2026-12-10 再次读取，发布步骤仍是 token。中间若没有另一次 OIDC 发布，这条配置已经过了 2 天窗口。下次使用前先 `npm trust list`。列表里是过期条目就删掉，按第 5.1 节重建，紧接着做第 6 节的那一次发布。不要对着一条过期配置改 `release.yml`。
+`@ruan-cat/dsh-tool-set-session-title` 的 2026-12-06 登记已经核对过。它不是待 `npm trust list`、待删除、待重建的风险。上面的 2 天规则只用于还没核对过的新登记。
 
 已有配置不能原地改仓库、文件名或权限。替换步骤：
 
@@ -203,7 +203,7 @@ sequenceDiagram
 
 令牌交换发生在 pnpm 里，不发生在 PATH 上的 npm CLI。pnpm 11.0.7 起 `pnpm publish` 会做 OIDC。2026-05-06 合并的 [PR 11495](https://github.com/pnpm/pnpm/pull/11495) 把顺序改成：交换成功时用 OIDC 凭证覆盖静态 `_authToken`；交换不适用时才退回静态 token。`pnpm@12.4.1` 发布于 2026-09-10，晚于这次合并。
 
-所以 `.npmrc` 里留着发布 token 时，一次绿色的发布说明不了绑定已经完成。OIDC 失败会被静态 token 接住，注册表收到的仍是长效 token。第 6 节把发布 token 拿掉，失败才会暴露出来。
+所以 `.npmrc` 里留着发布 token 时，一次绿色的发布说明不了这次走的是 OIDC。OIDC 失败会被静态 token 接住。要让以后的发布只走 OIDC，按第 6 节拿掉发布 token。这不追溯 2026-12-06 已经核对过的登记。
 
 npm 文档对 npm CLI 自己发布的要求是 CLI 不低于 11.5.1、Node 不低于 22.14.0。这个仓库的 `engines.node` 已是 `>=22.14.0`。自托管 runner 目前不在 npm 的支持范围内。`release.yml` 使用 `ubuntu-latest`，这是 GitHub 托管 runner。
 
@@ -211,11 +211,11 @@ npm 文档对 npm CLI 自己发布的要求是 CLI 不低于 11.5.1、Node 不�
 
 ## 6. 把 release.yml 改成信任这条工作流
 
-登记命令里的 `--file release.yml` 指的是 `ruan-cat/monorepo` 的 `.github/workflows/release.yml`。下面的改动都发生在这个文件，以及它调用的 `setup-monorepo`。
+登记命令里的 `--file release.yml` 指的是 `ruan-cat/monorepo` 的 `.github/workflows/release.yml`。下面是要把发布改成 OIDC 时，这个文件和 `setup-monorepo` 的改法。它不表示 2026-12-06 已核对的登记失效。
 
-### 6.1. 2026-12-10 文件里仍在用 token 的位置
+### 6.1. 2026-12-10 读到的 token 写法
 
-当天读到的发布 job 仍是这些事实：
+下面是当天文件里的发布凭证写法。这是快照，不是「2026-12-06 的 trust 已经过期」：
 
 - `permissions` 写的是 workflow 级 `write-all`，没有在 `release` job 上单独写 `id-token: write`
 - 步骤「在 .npmrc 内写入 token」把 `secrets.NPM_TOKEN` 写进 `$HOME/.npmrc`
