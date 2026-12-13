@@ -70,6 +70,9 @@ skills add tt-a1i/archify -s archify -g -y -a claude-code -a codex
 
 # 2.13 先给下一步
 skills add https://github.com/ayghri/i-have-adhd/tree/main/skills --skill i-have-adhd -g -y -a claude-code -a codex
+
+# 2.14 创建 GitHub PR
+skills add antfu/skills --skill antfu-create-pr -g -y -a claude-code -a codex
 ```
 
 ## 2. 技能
@@ -280,6 +283,18 @@ skills add https://github.com/ayghri/i-have-adhd/tree/main/skills --skill i-have
 | :-----------: | :--------------------------------------------: | :------------------: |
 | [i-have-adhd] | 先给下一步，多步工作编号，每轮重述进度，不岔开 | [ayghri/i-have-adhd] |
 
+### 2.14. 创建 GitHub PR
+
+只装 `antfu-create-pr`。把技能名换成 `*` 会装上 `antfu/skills` 里的所有技能。
+
+```bash
+skills add antfu/skills --skill antfu-create-pr -g -y -a claude-code -a codex
+```
+
+|       技能        |                                   做什么                                   |      来源      |
+| :---------------: | :------------------------------------------------------------------------: | :------------: |
+| [antfu-create-pr] | 从当前分支创建 GitHub PR，写清改动和验证结果。界面有变化时附上前后对比截图 | [antfu/skills] |
+
 ## 3. 明确不装
 
 下面这些是原安装备注里点名排除的。再加上第 1 节的总规则：`-s` 没点到的同仓库技能，不要自行补上。
@@ -356,3 +371,5 @@ skills add https://github.com/ayghri/i-have-adhd/tree/main/skills --skill i-have
 [tt-a1i/archify]: https://github.com/tt-a1i/archify
 [i-have-adhd]: https://github.com/ayghri/i-have-adhd/blob/HEAD/skills/i-have-adhd/SKILL.md
 [ayghri/i-have-adhd]: https://github.com/ayghri/i-have-adhd
+[antfu-create-pr]: https://github.com/antfu/skills/blob/HEAD/skills/antfu-create-pr/SKILL.md
+[antfu/skills]: https://github.com/antfu/skills
