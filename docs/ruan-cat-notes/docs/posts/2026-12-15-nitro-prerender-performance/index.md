@@ -11,7 +11,16 @@ tags: ["Nuxt", "Nitro", "Vite", "SSR", "Cloudflare Workers"]
 
 > **摘要**
 >
-> 我的文档站在 Cloudflare 上生成 3,323 条路由，最新一次预渲染用了 74 秒，比此前三次的中位数少了 75.7%。第一版看上去还更漂亮，连 404 都清零了。直到我把新旧产物的文件名做了个差集，才发现还有 170 处链接指向已经消失的页面。这篇文章记录我怎样找出每页都在重复的工作，给 Nitro 接上三个渲染线程，又用三轮实验把丢掉的页面和图标找回来。
+> 在独立云机上，我第一次把整站构建从 483.82 秒压到 193.55 秒，却没敢上线。日志里的 103 条 404 消失了，产物里的 52 个 HTML 文件也消失了。站里还有 170 处链接指向其中的旧地址。
+>
+> 最终上线的版本保留了这些地址，在 Cloudflare 上用 **74 秒**预渲染了 **3,323 条路由**。最值得省下的工作，就藏在每篇文章左边那棵几乎不变的目录树里。
+
+|   生产环境    | 优化前三次中位数 |   优化后首次   |       少等多久       |
+| :-----------: | :--------------: | :------------: | :------------------: |
+| Nitro 预渲染  |    5 分 04 秒    | **1 分 14 秒** | **230 秒（−75.7%）** |
+| Nuxt 完整构建 |    6 分 14 秒    | **2 分 16 秒** | **238 秒（−63.6%）** |
+
+预渲染是完整构建的一部分。把两行的耗时差放在一起看，整次构建少等了 238 秒，光预渲染就少等了 230 秒。
 
 > **AI 协助编写的博客文章**
 >
@@ -22,6 +31,26 @@ tags: ["Nuxt", "Nitro", "Vite", "SSR", "Cloudflare Workers"]
 [工作笔记](https://common.ruan-cat.com/)里原来主要是项目计划和技术报告。后来我把提示词分卷、项目技能及其参考资料也接进了站点。发一次版，以前等五分钟左右，后来常要七八分钟。有一回单是预渲染就跑了 10 分 36 秒。
 
 这个站点用 [Docus](https://docus.dev/) 5.15.1、[Nuxt](https://nuxt.com/) 4.7.1 和 [Nuxt Content](https://content.nuxt.com/) 3.17.0，通过 [Workers Builds](https://developers.cloudflare.com/workers/ci-cd/builds/) 构建并部署到 Cloudflare Workers。它既要输出爬虫和读者能直接访问的静态正文，也要保留 Worker 的服务端接口、D1 绑定和版本响应头。用户在站内跳转时，Nuxt 还会读取预先生成的页面数据。
+
+**图 1　读者打开一篇文章时，哪些工作已经在构建机上做完了？**
+
+```mermaid
+flowchart TD
+  subgraph Build ["构建机 · 每次发布"]
+    Source["Markdown"] --> Local["Content 本地 SQLite"]
+    Local --> Render["Nitro 预渲染"]
+    Bundle["Vite 编译的 SSR 包"] --> Render
+  end
+  subgraph Cloud ["Cloudflare · 线上请求"]
+    Worker["Worker 入口"] -->|"文档命中"| Assets["静态 HTML 与页面数据"]
+    Worker -->|"动态请求"| Server["Nitro 服务端"]
+    Server -->|"内容查询"| Database["D1"]
+  end
+  Render -.->|"随版本部署"| Assets
+  Reader["读者打开文档"] --> Worker
+```
+
+实线表示取数或调用，虚线表示部署时交付的文件。构建时反复查询的是构建机上的 SQLite。给线上 D1 加资源，省不掉这批查询。
 
 我先把构建日志里的三个计数分开了。
 
@@ -41,7 +70,29 @@ tags: ["Nuxt", "Nitro", "Vite", "SSR", "Cloudflare Workers"]
 
 算一个很粗的上限。假如把预渲染以外的工作全部变成零成本，构建仍要等 6 分 28 秒。这就解释了为什么安装包全部命中缓存，眼前那串路由进度还是慢吞吞地走。
 
-顺着当时锁定版本的源码，调用顺序很清楚。
+**图 2　生成一篇正文和它的 payload，会执行两次完整的 Vue 渲染吗？**
+
+```mermaid
+sequenceDiagram
+  box rgba(148,163,184,0.28) 请求处理
+    participant Queue as Nitro 队列
+    participant Vue as Nuxt SSR
+  end
+  participant Cache as 页面数据缓存
+  Queue->>Vue: 请求文章 HTML
+  Vue->>Cache: 渲染后写入 payload
+  Vue-->>Queue: 返回 HTML 和后续路径
+  Queue->>Vue: 请求 _payload.json
+  Vue->>Cache: 查询本页缓存
+  alt 缓存命中
+    Cache-->>Vue: 读取已有数据
+    Vue-->>Queue: 直接返回 payload
+  else 缓存未命中
+    Vue-->>Queue: 重新渲染后返回 payload
+  end
+```
+
+同一篇文章，第二条路由可能只需要读缓存。单看日志中的路由进度，估不准还要等多久。要找耗时，得沿着第一条请求往里走。
 
 1. [Vite](https://vite.dev/) 8.4.2 用 [Rolldown](https://rolldown.rs/) 编译客户端和 SSR 服务端。
 2. Nuxt 在 [`build:done` 钩子](https://github.com/nuxt/nuxt/blob/v4.7.1/packages/nitro-server/src/index.ts#L1171-L1194)里另外调用 `prerender(nitro)`。
@@ -58,7 +109,18 @@ tags: ["Nuxt", "Nitro", "Vite", "SSR", "Cloudflare Workers"]
 
 [上游 issue #1447](https://github.com/nitrojs/nitro/issues/1447) 和 [PR #5202](https://github.com/nitrojs/nitro/pull/5202) 讨论的正是多核预渲染。我们用的 `nitropack@2.14.0` 没有 `prerender.workers` 这个选项。动手接线程池之前，我先想知道，究竟有多少工作值得交给线程去跑。
 
-## 3. 左侧栏占了样本页面的九成
+## 3. 换一篇文章，哪些工作可以不用重做？
+
+我把两篇同栏目文章并排打开，用一个问题检查每一步计算。**如果只换正文，这一步的结果也会变吗？**
+
+|   热点   |     优化前，每篇都做什么     |     优化后，什么可以复用      |
+| :------: | :--------------------------: | :---------------------------: |
+| 正文查询 |       扫表并为结果排序       | 利用 `(path, stem)` 索引定位  |
+|  上下篇  | 查全站导航、建树、拍平、查找 |   每个线程建一次相邻页映射    |
+| 分区侧栏 |      渲染几百个导航组件      | 复用已验证的 HTML，只替换高亮 |
+| 栏目图标 |   缺少图标时尝试运行期加载   |    构建时打包七个已知图标     |
+
+前三项能直接从单页的调用链里看出来。最后一项，直到我把渲染分给三个线程才暴露出来。
 
 ### 3.1. 一次单页查询，居然需要临时排序
 
@@ -94,7 +156,22 @@ const pageCollection = {
 
 我原先以为“上一篇、下一篇”是一次很便宜的查询。翻到 [Nuxt Content 3.17.0 的实现](https://github.com/nuxt/content/blob/v3.17.0/src/runtime/internal/surround.ts)，才发现它先取出导航树，递归展开，再用 `findIndex` 找当前页，最后取前后两个元素。
 
-如果有 N 篇文档，每篇都扫一遍长度约为 N 的列表，仅这一项就有接近平方级的重复工作。于是我把它改为每个渲染线程建一次路径表。下面是核心逻辑的简化版。
+**图 3　连着渲染 A、B、C 三篇文章，导航树要建几次？**
+
+```mermaid
+flowchart TD
+  subgraph Before ["原版 · 每篇重新计算"]
+    First["文章 A"] --> TreeA["建树并找 A"]
+    Second["文章 B"] --> TreeB["建树并找 B"]
+    Third["文章 C"] --> TreeC["建树并找 C"]
+  end
+  subgraph After ["优化后 · 同一个渲染线程"]
+    Init["首次查询并建树"] --> Map["路径到上下篇的映射"]
+    Map --> Lookup["A、B、C 各查一次表"]
+  end
+```
+
+如果有 N 篇文档，每篇都扫一遍长度约为 N 的列表，仅这一项就有接近平方级的重复工作。三个线程各建一份表，初始化会重复三次，但文档数量翻倍时，建表次数不会跟着翻倍。下面是核心逻辑的简化版。
 
 ```typescript
 type Page = { path: string; title: string; description?: string };
@@ -127,7 +204,23 @@ async function neighbors(path: string, loadOrderedPages: () => Promise<Page[]>) 
 
 在一个 `/plan` 样本里，HTML 约 70 万个字符，左侧 `<aside>` 就占了 63 万个。这个站点默认展开整个分区。读者从 A 文章点到 B 文章，几百个目录项几乎原样保留，偏偏服务端每次都得再建一遍 Vue 组件树。
 
-拿分区首页当样板有个好处。它已经有分区高亮，只需再点亮当前文章的链接，无须先熄灭另一篇文章。于是我做了一个很窄的缓存。
+拿分区首页当样板有个好处。它已经有分区高亮，只需再点亮当前文章的链接，无须先熄灭另一篇文章。
+
+**图 4　怎样复用这 63 万个字符，又不把上一篇的高亮带过来？**
+
+```mermaid
+flowchart TD
+  Known{"命中链接和样式？"} -->|"是"| Patch["替换高亮 class"]
+  Known -->|"否"| Full["Vue 渲染整棵侧栏"]
+  Full --> Same{"仅高亮不同？"}
+  Same -->|"是"| Record["记住样式供后页使用"]
+  Same -->|"否"| Keep["保留原样，不缓存新规则"]
+  Record --> Return(["输出本页侧栏"])
+  Keep --> Return
+  Patch --> Return
+```
+
+第一次见到某种样式时，这一页交付的仍是 Vue 的真实输出。只有后面的页面能用上刚才验证过的结果。具体做法分四步。
 
 1. 分区首页照常走 Vue SSR，从 `app:rendered` 拿到侧栏里那段完整的导航 HTML，连同 Vue 片段标记一起保留。
 2. 记录每个链接的路径、原始 class 及它在 HTML 里的起止位置。
@@ -165,11 +258,56 @@ return () => createStaticVNode(html, 1);
 
 继续检查正文，87 个页面中有 170 处链接仍然指向那些别名。关掉爬链以后，连错误的链接都不会被发现，自然也就没有了那 103 条报错。
 
+**图 5　内容清单和爬虫各能找回哪些页面？**
+
+```mermaid
+flowchart TD
+  subgraph Catalog ["内容库 · 按最终路径登记"]
+    Rows["读取文档路径"] --> Canonical["规范路径 readme"]
+    Rows --> Dotted["带点号的合法路径"]
+  end
+  subgraph Crawl ["原生爬虫 · 沿正文链接发现"]
+    Links["解析页面链接"] --> Alias["历史别名 README"]
+    Links --> Redirect["跳转入口"]
+  end
+  Canonical --> Queue["Nitro 路由队列"]
+  Dotted --> Queue
+  Alias --> Queue
+  Redirect --> Queue
+  Queue --> Files["分别写出静态文件"]
+```
+
+图里只画了能说明差别的入口。两边都会发现的同一路径，Nitro 只需要处理一次；大小写不同的路径则需要分别保留。
+
 这次我保留了两个来源。数据库清单保证规范页面完整，原生爬链补上正文中实际存在的其他入口。两者还能互相补漏。Nitro 的爬虫会按扩展名过滤链接，像 [`candidate.archify`](https://common.ruan-cat.com/plan/2026-11-17-memorix-three-task-packages-review/candidate.archify) 这种带点的合法页面，显式登记以后才生成了 HTML 和 payload。
 
 ### 4.2. 第二版把 localFetch 分给三个线程
 
 我希望尽可能保留 Nitro 的行为。路由规则、链接发现、错误收集和写盘继续由原来的主线程负责，只把最重的 `localFetch` 放进 [Node.js 工作线程](https://nodejs.org/api/worker_threads.html)。
+
+**图 6　三个线程各自做什么，又把什么还给 Nitro？**
+
+```mermaid
+flowchart TD
+  subgraph Main ["构建主线程"]
+    Queue["Nitro 路由队列"] --> Pool["按路径和负载分配"]
+    Collect["接收状态、响应头与正文"] --> Save["写文件并提取链接"]
+    Save -->|"新路由"| Queue
+  end
+  subgraph Threads ["渲染线程池 · 各自持有模板和索引"]
+    Alpha["线程 1 · Vue SSR"]
+    Beta["线程 2 · Vue SSR"]
+    Gamma["线程 3 · Vue SSR"]
+  end
+  Pool --> Alpha
+  Pool --> Beta
+  Pool --> Gamma
+  Alpha --> Collect
+  Beta --> Collect
+  Gamma --> Collect
+```
+
+比如线程 2 刚生成 `/plan/qq-bot/ops/readme`，它手里已经有这篇文章的数据。稍后队列取到这页的 `_payload.json`，我就优先交给线程 2。这样既能把不同文章分开算，又能让同一篇文章的后续请求用上已有的缓存。
 
 把这个想法落地，需要找到一个既能碰到预渲染器，又不会改到线上 Worker 的位置。Nitro 2.14.0 在 `prerender:init` 钩子里提供了临时渲染器。它打包完毕后还会从预定的入口加载 `localFetch` 和 `closePrerenderer`。这正好留出了插入调度器的位置。
 
@@ -223,6 +361,20 @@ export default defineNuxtConfig({
 
 我又用云端 Chromium 打开 `/plan` 和 `/skills`。每页选两种视口，各做一次禁用 JavaScript 的静态访问和一次启用 JavaScript 的水合检查。8 组检查全部通过，两页侧栏分别有 131 和 75 个图标，都拿到了样式，控制台没有出现水合警告。
 
+### 4.4. 三个版本都能构建成功，凭什么选第三版？
+
+同样是退出码 0，换成读者能看见的结果，三个版本就很好选了。
+
+|       云机验收项       | 原版  | 第一版 |  第二版   |  第三版   |
+| :--------------------: | :---: | :----: | :-------: | :-------: |
+|       HTML 文件        | 1,123 | 1,074  |   1,126   | **1,126** |
+|  相对原版丢失的 HTML   |   —   | **52** |     0     |   **0**   |
+| 相对原版丢失的 payload |   —   | **51** |     0     |   **0**   |
+|    图标加载失败次数    |   0   |   0    | **8,218** |   **0**   |
+|    图标加载超时次数    |  24   |   24   |  **172**  |   **0**   |
+
+第一版比第三版还快 16.49 秒，但会让旧链接失去目标。第二版与第三版的 HTML 数量完全相同，单看文件数也找不到缺失的图标。**先核对路径，再检查内容和样式，最后才有资格比较耗时。**
+
 回到最初的云机基线，第三版整体用时减少 **56.6%**，预渲染用时减少 **74.5%**，峰值 RSS 增加了 0.31 GiB。两端的 Content 缓存命中都是零。第二版同时改了爬链和线程数，第三版又改变了图标加载方式，不能把全部收益记在某一个开关上。
 
 ## 5. 线上只有 74 秒，到底快了多少？
@@ -237,6 +389,23 @@ export default defineNuxtConfig({
 |      上线后首次      |    1,074     |  3,323   |    **74**    |    **136**    |
 
 拿紧挨着的 636 秒算，可以写出 8.59 倍。但那次恰好慢得离谱，前两次只用了它一半左右。我选择三个样本的中位数作参照。
+
+**图 7　把四段耗时从同一个零点画起，省下的时间集中在哪里？**
+
+```mermaid
+gantt
+  dateFormat HH:mm:ss
+  axisFormat %M:%S
+  tickInterval 1minute
+  section Nitro 预渲染
+  历史中位数 304 秒 :renderBefore, 00:00:00, 304s
+  上线后 74 秒 :renderAfter, 00:00:00, 74s
+  section Nuxt 完整构建
+  历史中位数 374 秒 :buildBefore, 00:00:00, 374s
+  上线后 136 秒 :buildAfter, 00:00:00, 136s
+```
+
+横轴是从零开始的分、秒。分别看两组长条缩短了多少，再看两组缩短量之间只差了 8 秒。
 
 - 预渲染从 304 秒降到 74 秒，少等 230 秒。耗时缩短 `(304 - 74) / 304 ≈ 75.7%`，按耗时倒数计算的速度达到原来的 `304 / 74 ≈ 4.11` 倍。
 - Nuxt 完整构建从 374 秒降到 136 秒，少等 238 秒，耗时缩短 63.6%。预渲染这一项就解释了其中 230 秒的差额。
@@ -266,7 +435,29 @@ Vite 的 `createBuilder`、`builder.buildApp` 和插件的 `buildApp` 钩子都�
 
 还有一个很容易漏看的选项。Nuxt 4.7.1 已提供实验性的 `server.builder: "vite"`，可以在 `nuxt generate` 时驱动[静态页面生成](https://github.com/nuxt/nuxt/blob/v4.7.1/packages/vite-server/src/prerender.ts)。但它仍要按路由调用构建好的 SSR 处理器，而且[不支持本项目依赖的部分服务端能力](https://github.com/nuxt/nuxt/blob/v4.7.1/packages/vite-server/src/index.ts#L204-L234)。切换过去会改变站点交付方式。
 
-对这个版本更合适的实验，是保留 Nitro，只打开 Vite 的环境编排。根据 [Nuxt 的选项定义](https://github.com/nuxt/nuxt/blob/v4.7.1/packages/schema/src/config/experimental.ts#L340-L359)，`parallelBuild` 默认开启，`viteEnvironmentApi` 还受兼容版本影响，另一个名字很诱人的 `nitroViteEnvironment` 则会被强制关闭。[实际的并行逻辑](https://github.com/nuxt/nuxt/blob/v4.7.1/packages/vite/src/vite.ts#L134-L160)处理的是客户端和 SSR 两个包。Vite 能决定何时编译这些包，逐页执行 Vue 和生成数据仍要有渲染器与调度程序。
+对这个版本更合适的实验，是保留 Nitro，只打开 Vite 的环境编排。根据 [Nuxt 的选项定义](https://github.com/nuxt/nuxt/blob/v4.7.1/packages/schema/src/config/experimental.ts#L340-L359)，`parallelBuild` 默认开启，`viteEnvironmentApi` 还受兼容版本影响，另一个名字很诱人的 `nitroViteEnvironment` 则会被强制关闭。
+
+**图 8　Vite 并行打包和 Nitro 并行渲染，分别发生在哪一步？**
+
+```mermaid
+flowchart TD
+  subgraph Serial ["A · 正式版"]
+    ClientA["编译客户端"] --> ServerA["编译 SSR 包"]
+  end
+  subgraph Parallel ["B · Environment API"]
+    Builder["Vite buildApp"] --> ClientB["编译客户端"]
+    Builder --> ServerB["编译 SSR 包"]
+  end
+  subgraph Render ["两组各自执行相同的预渲染流程"]
+    Ready["打包完成"] --> Routes["Nitro 分发路由"]
+    Routes --> Vue["三个线程逐页渲染"]
+  end
+  ServerA --> Ready
+  ClientB --> Ready
+  ServerB --> Ready
+```
+
+A、B 是分别运行的两次构建。B 组的[并行逻辑](https://github.com/nuxt/nuxt/blob/v4.7.1/packages/vite/src/vite.ts#L134-L160)让客户端和 SSR 两个包同时编译。下半段负责逐页执行 Vue 和生成数据的线程池，两组完全相同。
 
 ### 6.2. 只改一行，拿正式提交再跑一次
 
