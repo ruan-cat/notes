@@ -10,6 +10,9 @@
 	},
 	"license": "MIT",
 	"description": "阮喵喵在github的全部commit和pr汇总站点，以 atinux/my-pull-requests 项目为模板制作。",
+	"engines": {
+		"node": ">=24.24.0"
+	},
 	"scripts": {
 		"dev": "nuxi dev",
 		"build": "pnpm run build:vercel",

@@ -23,7 +23,7 @@ jobs:
       - name: 安装pnpm和node
         uses: pnpm/setup@c9883cc79df532ad1a7b81bf9ab944ceb090d65c # v2.0.0
         with:
-          runtime: node@24.18.0
+          runtime: node@24.24.0
           cache: true
           install: false
 

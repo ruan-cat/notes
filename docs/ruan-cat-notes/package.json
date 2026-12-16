@@ -9,6 +9,9 @@
 	},
 	"license": "MIT",
 	"description": "阮喵喵自己的笔记。",
+	"engines": {
+		"node": ">=24.24.0"
+	},
 	"scripts": {
 		"build": "turbo build:docs",
 		"docs:dev": "vitepress dev docs",

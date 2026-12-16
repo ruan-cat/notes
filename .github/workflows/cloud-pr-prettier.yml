@@ -36,7 +36,7 @@ jobs:
         with:
           persist-credentials: "true"
           fetch-all: "true"
-          node-version: ${{ vars.NODE_VERSION || 'lts/*' }}
+          node-version: "24.24.0"
           auto-install: "false"
 
       - name: 解析要格式化的 PR

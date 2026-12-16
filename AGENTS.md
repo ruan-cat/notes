@@ -1,6 +1,6 @@
 # notes
 
-pnpm workspace + Turbo 文档单仓，使用 Node.js `>=22.14.0`、pnpm `12.4.1` 和 TypeScript ESNext。工作区见 [pnpm-workspace.yaml](pnpm-workspace.yaml)，脚本与依赖以 [package.json](package.json) 为准。
+pnpm workspace + Turbo 文档单仓，使用 Node.js `>=24.24.0`、pnpm `12.4.1` 和 TypeScript ESNext。工作区见 [pnpm-workspace.yaml](pnpm-workspace.yaml)，脚本与依赖以 [package.json](package.json) 为准。
 
 - VitePress 站点有 `docs/ruan-cat-notes/`（个人笔记）、`docs/rpgmv-dev-notes/`（RPGMV）和 `docs/docs-01-star/`（团队文档）。构建产物在 `.vitepress/dist/`，笔记构建使用 8 GiB Node 堆。
 - `docs/my-pull-requests/` 是 Nuxt 站点。各包和共享工具的版本以各自清单为准。
