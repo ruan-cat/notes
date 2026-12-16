@@ -56,7 +56,7 @@
 		"@iconify/json": "^2.2.449",
 		"@iconify/vue": "^5.0.0",
 		"@prettier/plugin-oxc": "^0.0.4",
-		"@ruan-cat/commitlint-config": "5.2.0",
+		"@ruan-cat/commitlint-config": "5.2.1",
 		"@ruan-cat/domains": "^2.1.0",
 		"@ruan-cat/generate-code-workspace": "^0.7.4",
 		"@ruan-cat/taze-config": "^1.0.4",
