@@ -22,3 +22,6 @@ onlyBuiltDependencies:
   - simple-git-hooks
   - unrs-resolver
   - vue-demi
+
+minimumReleaseAgeExclude:
+  - "@ruan-cat/commitlint-config@5.2.0"
