@@ -1,0 +1,43 @@
+{
+	"printWidth": 120,
+	"useTabs": true,
+	"tabWidth": 2,
+	"jsxSingleQuote": true,
+	"semi": true,
+	"proseWrap": "preserve",
+	"sortPackageJson": { "sortScripts": false },
+	"endOfLine": "lf",
+	"ignorePatterns": [
+		"pnpm-lock.yaml",
+		"*.drawio.svg",
+		"**/*.drawio.svg",
+		"**/node_modules/**",
+		"**/dist/**",
+		"**/.output/**",
+		"**/.nuxt/**",
+		"**/.vuepress/.temp/**",
+		"**/.vuepress/.cache/**",
+		"**/.vuepress/dist/**",
+		"**/.vitepress/dist/**",
+		"**/.vitepress/cache/**",
+		"**/.turbo/**",
+		"**/.vercel/**",
+		"**/.cache/**",
+		"**/.temp/**"
+	],
+	"insertFinalNewline": true,
+	"overrides": [
+		{
+			"files": ["**/*.md", "**/*.markdown"],
+			"options": {
+				"embeddedLanguageFormatting": "off"
+			}
+		},
+		{
+			"files": [".vscode/*.json"],
+			"options": {
+				"trailingComma": "none"
+			}
+		}
+	]
+}

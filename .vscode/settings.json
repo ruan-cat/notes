@@ -1,26 +1,49 @@
 {
 	"files.eol": "\n",
-	// 需要使用prettier来便捷的格式化
-	"prettier.enable": true,
-	"editor.defaultFormatter": "esbenp.prettier-vscode",
+	"prettier.enable": false,
+	"editor.defaultFormatter": "oxc.oxc-vscode",
+	"oxc.enable.oxfmt": true,
+	"oxc.enable.oxlint": false,
+	"rumdl.enable": true,
+	"rumdl.lint.run": "onSave",
+	"rumdl.fixOnSave": false,
 	"[typescript]": {
-		"editor.formatOnSave": true,
-		"editor.defaultFormatter": "esbenp.prettier-vscode"
+		"editor.defaultFormatter": "oxc.oxc-vscode"
+	},
+	"[javascript]": {
+		"editor.defaultFormatter": "oxc.oxc-vscode"
 	},
 	"[vue]": {
-		"editor.formatOnSave": true,
-		"editor.defaultFormatter": "esbenp.prettier-vscode"
+		"editor.defaultFormatter": "oxc.oxc-vscode"
 	},
-	// markdown文件目前使用prettier来格式化
+	"[json]": {
+		"editor.defaultFormatter": "oxc.oxc-vscode"
+	},
+	"[jsonc]": {
+		"editor.defaultFormatter": "oxc.oxc-vscode"
+	},
+	"[yaml]": {
+		"editor.defaultFormatter": "oxc.oxc-vscode"
+	},
+	"[css]": {
+		"editor.defaultFormatter": "oxc.oxc-vscode"
+	},
+	"[html]": {
+		"editor.defaultFormatter": "oxc.oxc-vscode"
+	},
 	"[markdown]": {
-		"editor.formatOnSave": true,
-		"editor.defaultFormatter": "esbenp.prettier-vscode"
+		"editor.defaultFormatter": "oxc.oxc-vscode"
 	},
-	"editor.formatOnSave": false,
+	"[skill]": {
+		"editor.defaultFormatter": "oxc.oxc-vscode"
+	},
+	"editor.formatOnSave": true,
+	"editor.formatOnSaveMode": "file",
 	// Auto fix
 	"editor.codeActionsOnSave": {
 		// https://oxc.rs/docs/guide/usage/linter/editors.html#use-recommended-setup-for-teams
 		"source.fixAll.oxc": "explicit",
+		"source.fixAll.rumdl": "explicit",
 		"source.organizeImports": "never"
 	},
 	"picgo": {
@@ -50,7 +73,7 @@
 		// 正常可用
 		"*.drawio.svg": "hediet.vscode-drawio-text"
 	},
-	/** 
+	/**
 		让volar对md提供基础的类型支持
 		- https://github.com/vuejs/language-tools/tree/master/extensions/vscode#configs
 		- https://vitepress.dev/guide/using-vue#vs-code-intellisense-support
@@ -184,7 +207,8 @@
 	"explorer.fileNesting.enabled": true,
 	/** 折叠 AI大模型记忆文件 */
 	"explorer.fileNesting.patterns": {
-		"CLAUDE.md": "GEMINI.md,AGENTS.md"
+		"CLAUDE.md": "GEMINI.md,AGENTS.md",
+		"package.json": ".oxfmtrc.json,.rumdl.toml"
 	},
 	"iconify.annotations": true,
 	"iconify.inplace": true

@@ -1,14 +1,15 @@
 {
 	"name": "@ruan-cat-docs/root",
-	"private": true,
 	"version": "1.0.0",
+	"private": true,
 	"description": "笔记单仓根目录。",
 	"license": "MIT",
-	"type": "module",
-	"packageManager": "pnpm@12.4.1",
-	"engines": {
-		"node": ">=24.24.0"
+	"author": {
+		"name": "ruan-cat",
+		"email": "1219043956@qq.com",
+		"url": "https://github.com/ruan-cat"
 	},
+	"type": "module",
 	"scripts": {
 		"up-taze": "pnpm -w up @ruan-cat/taze-config -L && npx taze -r",
 		"build:docs": "turbo run build:docs",
@@ -19,7 +20,7 @@
 		"git:push": "git push --follow-tags",
 		"clear:cache": "rimraf -g '**/{dist,.turbo,.vercel,.cache,.temp}'",
 		"clear:deps": "rimraf -g '**/{node_modules,package-lock.json,pnpm-lock.yaml}'",
-		"format": "prettier --experimental-cli --write --no-parallel .",
+		"format": "rumdl fmt --no-cache . && oxfmt --write .",
 		"test": "vitest --ui --watch --api.port=4000",
 		"todoctor": "todoctor",
 		"preinstall": "npm run corepack:pnpm",
@@ -55,7 +56,6 @@
 	"devDependencies": {
 		"@iconify/json": "^2.2.449",
 		"@iconify/vue": "^5.0.0",
-		"@prettier/plugin-oxc": "^0.0.4",
 		"@ruan-cat/commitlint-config": "5.2.1",
 		"@ruan-cat/domains": "^2.1.0",
 		"@ruan-cat/generate-code-workspace": "^0.7.4",
@@ -75,10 +75,10 @@
 		"lint-staged": "^16.4.0",
 		"moment": "^2.30.1",
 		"only-allow": "^1.2.2",
+		"oxfmt": "0.82.0",
 		"pkg-types": "^2.3.0",
-		"prettier": "^3.8.1",
-		"prettier-plugin-lint-md": "1.0.1",
 		"rimraf": "^6.1.3",
+		"rumdl": "0.4.1",
 		"simple-git-hooks": "^2.13.1",
 		"taze": "^19.10.0",
 		"todoctor": "^1.3.5",
@@ -93,9 +93,8 @@
 		"vite": "^7.0.0",
 		"vitest": "^3.2.4"
 	},
-	"author": {
-		"name": "ruan-cat",
-		"email": "1219043956@qq.com",
-		"url": "https://github.com/ruan-cat"
-	}
+	"engines": {
+		"node": ">=24.24.0"
+	},
+	"packageManager": "pnpm@12.4.1"
 }

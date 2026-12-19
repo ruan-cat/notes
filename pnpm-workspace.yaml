@@ -1,6 +1,12 @@
 packages:
   - docs/*
 
+# pnpm 12：VS Code rumdl 扩展从根 node_modules/@rumdl/cli-<平台> 发现二进制。
+# 保留原 .npmrc 的 @vue/* 提升，避免 element-plus 解析失败。
+publicHoistPattern:
+  - "@rumdl/cli-*"
+  - "@vue/*"
+
 # pnpm 12 供应链收紧：xlsx 由某传递依赖按 URL 引入，
 # SheetJS 官方仅通过 cdn.sheetjs.com 分发，属刻意异种依赖，故显式放行。
 blockExoticSubdeps: false

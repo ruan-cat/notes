@@ -1,7 +1,8 @@
 {
 	"recommendations": [
 		"antfu.iconify",
-		"esbenp.prettier-vscode",
+		"oxc.oxc-vscode",
+		"rvben.rumdl",
 		// vue3的 .vue SFCs 的 LSP 语言支持服务
 		"Vue.volar",
 		"ms-vscode.vscode-typescript-next",

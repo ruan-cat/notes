@@ -1,16 +1,13 @@
 {
 	"name": "@ruan-cat-docs/notes",
-	"private": true,
 	"version": "1.0.0",
+	"private": true,
+	"description": "阮喵喵自己的笔记。",
+	"license": "MIT",
 	"author": {
 		"name": "ruan-cat",
 		"email": "1219043956@qq.com",
 		"url": "https://github.com/ruan-cat"
-	},
-	"license": "MIT",
-	"description": "阮喵喵自己的笔记。",
-	"engines": {
-		"node": ">=24.24.0"
 	},
 	"scripts": {
 		"build": "turbo build:docs",
@@ -20,7 +17,7 @@
 		"docs:dev-vp": "vuepress-vite dev docs --clean-cache --open",
 		"build:docs-vp": "vuepress-vite build docs",
 		"make-index-md": "tsx ./scripts/make-index-md.ts",
-		"format-index-md": "prettier --write ./docs/index.md",
+		"format-index-md": "pnpm exec rumdl fmt --no-cache -- ./docs/index.md && pnpm exec oxfmt --write -- ./docs/index.md",
 		"do-index-md": "pnpm run make-index-md && pnpm run format-index-md",
 		"notuse--predocs:dev": "pnpm run do-index-md",
 		"notuse--prebuild:docs": "pnpm run do-index-md",
@@ -67,5 +64,8 @@
 		"vitepress": "^1.6.4",
 		"vitepress-demo-plugin": "^1.5.1",
 		"vue": "^3.5.30"
+	},
+	"engines": {
+		"node": ">=24.24.0"
 	}
 }
