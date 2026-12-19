@@ -1,4 +1,4 @@
-name: 云端 PR Prettier 格式化
+name: 云端 PR Oxfmt 格式化
 
 on:
   # 云任务会连续往同一个 PR 推代码。每次推送都安装依赖并写回，会把历史打成功能提交和格式化提交交替，写回本身又会再触发一轮。
@@ -109,28 +109,36 @@ jobs:
           HEAD_REF: ${{ steps.pr.outputs.head_ref }}
         shell: bash
         run: |
+          set -euo pipefail
+          paths="$(mktemp)"
+          trap 'rm -f -- "$paths"' EXIT
+          git diff --name-only -z --diff-filter=ACMRT "$BASE_SHA...HEAD" > "$paths"
           files=()
           while IFS= read -r -d '' file; do
+            [[ -f "$file" && ! -L "$file" ]] || continue
             case "$file" in
-              *.js|*.jsx|*.mjs|*.cjs|*.ts|*.tsx|*.mts|*.cts|*.json|*.jsonc|*.md|*.mdx|*.yaml|*.yml|*.css|*.scss|*.less)
+              *.js|*.jsx|*.mjs|*.cjs|*.ts|*.tsx|*.mts|*.cts|*.json|*.jsonc|*.md|*.markdown|*.vue|*.html|*.toml|*.mdx|*.yaml|*.yml|*.css|*.scss|*.less)
                 files+=("$file") ;;
             esac
-          done < <(git diff --name-only -z --diff-filter=ACMRTUXB "$BASE_SHA...HEAD")
+          done < "$paths"
 
           if ((${#files[@]} == 0)); then
-            echo "PR 中没有需要 Prettier 处理的文件。"
+            echo "PR 中没有需要 Oxfmt 处理的文件。"
             exit 0
           fi
 
           for file in "${files[@]}"; do
-            pnpm exec prettier --experimental-cli --no-parallel --write -- "$file"
+            case "$file" in
+              *.md|*.markdown) pnpm exec rumdl fmt --no-cache -- "./$file" ;;
+            esac
+            pnpm exec oxfmt --write --no-error-on-unmatched-pattern -- "./$file"
           done
 
-          git add -- "${files[@]}"
+          git --literal-pathspecs add -- "${files[@]}"
           git diff --cached --check
 
           if git diff --cached --quiet; then
-            echo "Prettier 未产生格式化改动。"
+            echo "Oxfmt 未产生格式化改动。"
             exit 0
           fi
 
