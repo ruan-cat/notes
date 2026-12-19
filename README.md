@@ -82,10 +82,14 @@ pnpm test
 
 ### 代码格式化
 
+保存时由工作区 Oxc 格式化，Markdown 另由 rumdl 按 MD089 补中英文和数字间距。命令行、提交钩子和同仓 PR 写回共用根 `.oxfmtrc.json` 与 `.rumdl.toml`。
+
 ```bash
-# 使用 Prettier 格式化所有文件
+# 使用 rumdl 与 Oxfmt 格式化所有文件
 pnpm format
 ```
+
+回退时恢复 Prettier 依赖、`prettier.config.mjs`、`.prettierignore` 以及 format、lint-staged、VS Code 和 PR 工作流中的 Prettier 入口。
 
 ### 依赖管理
 
@@ -164,7 +168,7 @@ pnpm run git:dev-2-vc
 
 ### 代码质量
 
-- **Prettier**: 使用 Tab 缩进，120 字符行宽
+- **Oxfmt + rumdl**: 使用 Tab 缩进，120 字符行宽；Markdown 仅启用 MD089 间距
 - **Commitlint**: 使用 @ruan-cat/commitlint-config 配置
 - **Git Hooks**: 自动化代码质量检查
 
