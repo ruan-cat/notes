@@ -169,7 +169,7 @@ jobs:
 
 我的文档渲染框架使用的是 vitepress。
 
-根据 [vitepress 文档](https://vitepress.dev/zh/guide/deploy#github-pages)得知，在 github page 部署 vitepress 文档时，其 base 地址应该设置成仓库名。在本文的例子中，目标仓库名称为 `stars-list` ，那么 base 就应该设置成 `stars-list` 。
+根据 [vitepress 文档](https://vitepress.dev/zh/guide/deploy#github-pages) 得知，在 github page 部署 vitepress 文档时，其 base 地址应该设置成仓库名。在本文的例子中，目标仓库名称为 `stars-list` ，那么 base 就应该设置成 `stars-list` 。
 
 这里不做过多说明，详情请阅读 [vitepress 文档](https://vitepress.dev/zh/guide/deploy#setting-a-public-base-path)。
 

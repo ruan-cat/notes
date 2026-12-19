@@ -22,11 +22,11 @@ createTemplatePromise，用来创建 promise 风格的弹框组件。打开弹�
 
 变通做法如下；
 
-- 弹框`打开`的生命周期函数
+- 弹框 `打开` 的生命周期函数
 
   > TemplatePromise.start 函数
 
-- 弹框`关闭`的生命周期函数
+- 弹框 `关闭` 的生命周期函数
 
   > 弹框组件的 @close 事件
 

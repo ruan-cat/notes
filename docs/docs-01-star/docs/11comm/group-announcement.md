@@ -8,13 +8,13 @@ f1-XXX
 
 ::: danger 游客有专属的群马甲
 
-对于以游客身份入群的同学来说，请你阅读[游客须知](#游客须知)，根据规定设置专用的群名片。
+对于以游客身份入群的同学来说，请你阅读 [游客须知](#游客须知)，根据规定设置专用的群名片。
 
 :::
 
 ## 腾讯会议
 
-- 会议室：01s-11 智慧社区-f1 小组会议室
+- 会议室：01s-11 智慧社区 -f1 小组会议室
 - 会议号：793 330 9962
 
 ::: tip
@@ -25,7 +25,7 @@ f1-XXX
 
 ::: details 腾讯会议邀请信息
 
-[点击链接](https://meeting.tencent.com/p/7933309962)直接加入会议： https://meeting.tencent.com/p/7933309962
+[点击链接](https://meeting.tencent.com/p/7933309962) 直接加入会议： https://meeting.tencent.com/p/7933309962
 
 ```txt
 阮喵喵 邀请您加入01s-11智慧社区-f1小组会议室
@@ -67,7 +67,7 @@ https://meeting.tencent.com/p/7933309962
 
 ::: tip 推荐访问
 
-从 2025-6-30 开始，前端项目从云效内迁移到[此仓库](https://github.com/ruan-cat/11comm/tree/dev)，且部署流水线从云效流水线换成了 cloudflare worker 流水线，故使用的域名也有变更。
+从 2025-6-30 开始，前端项目从云效内迁移到 [此仓库](https://github.com/ruan-cat/11comm/tree/dev)，且部署流水线从云效流水线换成了 cloudflare worker 流水线，故使用的域名也有变更。
 
 该域名预期在每次 github 仓库的 dev 分支有提交时，都会触发一次部署。
 
@@ -117,7 +117,7 @@ https://meeting.tencent.com/p/7933309962
 
 [github workflow 部署版本](https://docs-01-star.ruancat6312.top/11/meeting-minutes/)，由于需要主分支的提交才能触发部署，故更新缓慢，内容不及时。经常会落后很多个版本。
 
-建议大家阅读[cloudflare 部署版本](https://docs-01-star.ruan-cat.com/11/meeting-minutes/)的文档。
+建议大家阅读 [cloudflare 部署版本](https://docs-01-star.ruan-cat.com/11/meeting-minutes/) 的文档。
 
 cloudflare 版本的文档最快在 90 秒（1 分 30 秒）内完成自动部署，最慢 120 秒。
 

@@ -8,7 +8,7 @@
 
 ---
 
-这一系列方案很考究`长链`和`短链`的区别。
+这一系列方案很考究 `长链` 和 `短链` 的区别。
 
 ## 方案 1
 
@@ -73,7 +73,7 @@
 
 ## 方案 2
 
-别人转发的 html 文档，原本的[帖子](https://linux.do/t/topic/2190394)已经被删了。
+别人转发的 html 文档，原本的 [帖子](https://linux.do/t/topic/2190394) 已经被删了。
 
 ```javascript
 (async function generatePlusHostedLink() {

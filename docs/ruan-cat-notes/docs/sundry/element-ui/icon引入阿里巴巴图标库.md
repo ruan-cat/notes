@@ -21,11 +21,11 @@ iconfont.ttf
 
 ### 引入文件
 
-根据上述的文件结构，我们只需要将`iconfont.ttf`和`iconfont.css`引入至项目即可，其余的均可以直接删除。建议放在项目的`assets`文件夹内。
+根据上述的文件结构，我们只需要将 `iconfont.ttf` 和 `iconfont.css` 引入至项目即可，其余的均可以直接删除。建议放在项目的 `assets` 文件夹内。
 
 ### 全局样式引入
 
-在`main.js`内引入文件，文件的储存路径可以自己定义。
+在 `main.js` 内引入文件，文件的储存路径可以自己定义。
 
 ```js
 import "./assets/icons/albb-iconfont-lib/iconfont.css";
@@ -33,7 +33,7 @@ import "./assets/icons/albb-iconfont-lib/iconfont.css";
 
 ### 注释掉干扰项
 
-打开`iconfont.css`文件，可以看到我们可以使用图标类名为`icon-chayan`。笔者建议注释掉`font-size: 16px;`字体大小设置，这个设置容易干扰其他的样式。
+打开 `iconfont.css` 文件，可以看到我们可以使用图标类名为 `icon-chayan`。笔者建议注释掉 `font-size: 16px;` 字体大小设置，这个设置容易干扰其他的样式。
 
 ```css
 @font-face {
@@ -56,7 +56,7 @@ import "./assets/icons/albb-iconfont-lib/iconfont.css";
 
 ### 使用
 
-在组件内直接使用类名即可。其中，使用前还需要使用字体族的类名。`iconfont.css`文件提供的字体族类名为`iconfont`，未来可以自行更改。
+在组件内直接使用类名即可。其中，使用前还需要使用字体族的类名。`iconfont.css` 文件提供的字体族类名为 `iconfont`，未来可以自行更改。
 
 ```html
 <el-button type="primary" size="mini" icon="iconfont icon-chayan" @click="seeClick(scope)"> 查看信息 </el-button>

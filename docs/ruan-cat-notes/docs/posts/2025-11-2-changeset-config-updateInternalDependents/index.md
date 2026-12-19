@@ -51,7 +51,7 @@ devDependencies:
 
 ### 不同的版本号升级情况
 
-[该项目](https://github.com/ruan-cat/monorepo)目前采用的是基于 [`changesets/action`](https://github.com/changesets/action) github 工作流的发版流程，会产生一个 pr。我们阅读以下这个 pr 信息和截图：
+[该项目](https://github.com/ruan-cat/monorepo) 目前采用的是基于 [`changesets/action`](https://github.com/changesets/action) github 工作流的发版流程，会产生一个 pr。我们阅读以下这个 pr 信息和截图：
 
 - https://github.com/ruan-cat/monorepo/pull/39
 

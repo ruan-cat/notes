@@ -84,7 +84,7 @@ This account is flagged, and therefore cannot authorize a third party applicatio
 
 ![2026-01-09-19-51-45](https://gh-img-store.ruan-cat.com/img/2026-01-09-19-51-45.png)
 
-6. 卡在登录验证这一块，无法选择新的账户来登录 kiro。github 重定向总是默认选择了刚才成功的`use_kiro_001@163.com`账户。应该是浏览器缓存的问题。
+6. 卡在登录验证这一块，无法选择新的账户来登录 kiro。github 重定向总是默认选择了刚才成功的 `use_kiro_001@163.com` 账户。应该是浏览器缓存的问题。
 
 ![2026-01-09-19-52-07](https://gh-img-store.ruan-cat.com/img/2026-01-09-19-52-07.png)
 
@@ -110,6 +110,6 @@ This account is flagged, and therefore cannot authorize a third party applicatio
 
 ![2026-01-09-19-57-25](https://gh-img-store.ruan-cat.com/img/2026-01-09-19-57-25.png)
 
-6. 成功。新用户`MyLoverDrill007Tem@ruan-cat.com`可以正常获取额度了。
+6. 成功。新用户 `MyLoverDrill007Tem@ruan-cat.com` 可以正常获取额度了。
 
 ![2026-01-09-19-58-00](https://gh-img-store.ruan-cat.com/img/2026-01-09-19-58-00.png)

@@ -90,7 +90,7 @@ pip install fastmcp  # fastmcp 4.0.0
 
 ## `mcpc`：自研通用 MCP 客户端 CLI
 
-官方 `mcp` 包**自带的 `mcp` 命令是给服务器端 dev 用的**（`dev` / `run` / `install`），没有"一键调任意远程 MCP"的能力。
+官方 `mcp` 包**自带的 `mcp` 命令是给服务器端 dev 用的**（`dev` / `run` / `install`），没有"一键调任意远程 MCP" 的能力。
 
 我写了 150 行的 `mcpc`，把 `ClientSession` + `streamable_http_client` 包成一行 shell：
 

@@ -21,14 +21,14 @@
 
 ### 没有做过大项目，也没有现成的云效账号
 
-如果你在**5 月 10 号**之前，从来**没有参加过大项目**的，从来**没有注册过云效账号**的。请[点此进入](https://account-devops.aliyun.com/account/invite?sign=04ce6f451f36275e93d622a3d367bc05)云效的公司平台。先进入云效平台对应的公司，`零壹星球公司`。
+如果你在 **5 月 10 号**之前，从来**没有参加过大项目**的，从来**没有注册过云效账号**的。请 [点此进入](https://account-devops.aliyun.com/account/invite?sign=04ce6f451f36275e93d622a3d367bc05) 云效的公司平台。先进入云效平台对应的公司，`零壹星球公司`。
 
-这一批人之前没有进入到`零壹星球公司`内。将由阿伟学长审批加入公司，并由学长手动分配到`11comm部门`内。
+这一批人之前没有进入到 `零壹星球公司` 内。将由阿伟学长审批加入公司，并由学长手动分配到 `11comm部门` 内。
 
 加入到部门后，随后在 QQ 群内通知组长。由组长将你们加入到项目组内。
 
-1. [点击链接](https://account-devops.aliyun.com/account/invite?sign=04ce6f451f36275e93d622a3d367bc05)申请进入`零壹星球公司`。
-2. 随后尽快的，主动登录一次云效平台。否则阿伟学长无法邀请你们加入到`11comm部门`。
+1. [点击链接](https://account-devops.aliyun.com/account/invite?sign=04ce6f451f36275e93d622a3d367bc05) 申请进入 `零壹星球公司`。
+2. 随后尽快的，主动登录一次云效平台。否则阿伟学长无法邀请你们加入到 `11comm部门`。
 
 ::: warning
 
@@ -38,9 +38,9 @@
 
 ### 之前做过大项目，有现成的云效账号
 
-如果你曾经参加过大项目，有了现成的账号，曾经处理过云效工单的。请尽快的将已经加入到`零壹星球公司`的云效账号，填写到腾讯文档内。并在 QQ 群内@群主。我需要手动将你们的信息完整地报送给阿伟学长。
+如果你曾经参加过大项目，有了现成的账号，曾经处理过云效工单的。请尽快的将已经加入到 `零壹星球公司` 的云效账号，填写到腾讯文档内。并在 QQ 群内@群主。我需要手动将你们的信息完整地报送给阿伟学长。
 
-这批人由阿伟学长手动添加到对应的`11comm部门`内，随后我才能将这批人加入到对应的`comm-f1项目`内。
+这批人由阿伟学长手动添加到对应的 `11comm部门` 内，随后我才能将这批人加入到对应的 `comm-f1项目` 内。
 
 按照要求，真正满足有现成账号的仅有以下几位：
 
@@ -81,7 +81,7 @@
 
 未来我们将配置目前最火热的 mcp 服务，利用 mcp 服务加速编程开发。
 
-安装[Trae](https://notes.ruan-cat.com/trae/)务必安装国外版本。
+安装 [Trae](https://notes.ruan-cat.com/trae/) 务必安装国外版本。
 
 ### <!-- 该部分已迁移到专门的教程章节 --> Apifox
 
@@ -103,7 +103,7 @@
 
 ## 访问代码仓库并克隆项目
 
-检查自己是否能够进入到本次项目的[仓库](https://codeup.aliyun.com/zero-one-star/zero-awei/zero-one-11community/)。如果不能进入，请在前端群内@阿伟学长，要求他开通权限。
+检查自己是否能够进入到本次项目的 [仓库](https://codeup.aliyun.com/zero-one-star/zero-awei/zero-one-11community/)。如果不能进入，请在前端群内@阿伟学长，要求他开通权限。
 
 ::: details
 
@@ -159,7 +159,7 @@ git clone https://codeup.aliyun.com/zero-one-star/zero-awei/zero-one-11community
 
 ## 提前了解项目架构
 
-目前云效仓库还没有正式可用的前端项目，可以用[这个项目](https://github.com/ruan-cat/10wms)来提前熟悉项目架构，和基础的 git 操作。
+目前云效仓库还没有正式可用的前端项目，可以用 [这个项目](https://github.com/ruan-cat/10wms) 来提前熟悉项目架构，和基础的 git 操作。
 
 1. 仅允许使用 pnpm 来安装依赖。
 2. 按照根包的 node 版本号说明，用 NVM Desktop 安装对应版本的 node 环境。
@@ -192,5 +192,5 @@ git clone https://codeup.aliyun.com/zero-one-star/zero-awei/zero-one-11community
 
 1. 克隆云效仓库。
 2. 克隆阮喵喵维护的 github 仓库，提前了解项目架构。
-3. 有针对性的阅读`原型`和`需求脑图`。
+3. 有针对性的阅读 `原型` 和 `需求脑图`。
 4. 针对性地学习 [pure-admin](https://github.com/pure-admin/vue-pure-admin) 框架。

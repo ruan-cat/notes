@@ -91,7 +91,7 @@ npm config set COREPACK_NPM_REGISTRY https://registry.npmmirror.com/
 
 ::: tip 为 corepack 准备镜像源
 
-具体细节可以阅读[该笔记](https://notes.ruan-cat.com/corepack/#全局配置)。
+具体细节可以阅读 [该笔记](https://notes.ruan-cat.com/corepack/#全局配置)。
 
 :::
 
@@ -132,7 +132,7 @@ pnpm i -g commitizen cz-git rimraf turbo vercel degit
 
 ::: tip
 
-这里推荐使用[大机场](https://bigairport-mirror.com/)提供的节点来翻墙。
+这里推荐使用 [大机场](https://bigairport-mirror.com/) 提供的节点来翻墙。
 
 :::
 
@@ -202,7 +202,7 @@ pnpm i -g commitizen cz-git rimraf turbo vercel degit
 1. **重启 vscode**： `reloadwindow`
 2. **打开个人用户全局配置**： `openusersetjson`
 
-### 学习 vscode 插件`git graph`
+### 学习 vscode 插件 `git graph`
 
 插件 id： `mhutchie.git-graph`
 
@@ -214,7 +214,7 @@ pnpm i -g commitizen cz-git rimraf turbo vercel degit
 
 未来我们将配置目前最火热的 mcp 服务，利用 mcp 服务加速编程开发。
 
-安装[Trae](https://notes.ruan-cat.com/trae/)务必安装国外版本。
+安装 [Trae](https://notes.ruan-cat.com/trae/) 务必安装国外版本。
 
 ## Apifox
 

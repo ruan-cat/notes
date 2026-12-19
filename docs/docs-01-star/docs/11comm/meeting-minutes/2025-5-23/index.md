@@ -32,7 +32,7 @@
 - https://github.com/pure-admin/vue-pure-admin/issues/926
 - https://vscode.dev/github/pure-admin/pure-admin-table/blob/main/src/main.ts#L17-L19
 
-### 动态的表格表头要用`headerRenderer`而不是`label`
+### 动态的表格表头要用 `headerRenderer` 而不是 `label`
 
 使用响应式的语法实现动态变化的 i18n 文本。
 

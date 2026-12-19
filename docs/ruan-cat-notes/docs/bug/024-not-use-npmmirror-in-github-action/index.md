@@ -52,7 +52,7 @@ pnpm v @typescript-eslint/scope-manager version --registry https://registry.npmj
 ## 修改出错的 github action 工作流
 
 1. 整个任务直接指定环境变量： `NPM_CONFIG_REGISTRY`。
-2. 由于使用的 `pnpm/action-setup` 工作流和 pnpm+monorepo 的架构，所以在`递归安装子包依赖`和`安装全局依赖`的时候，需要分别写两段独立的参数。
+2. 由于使用的 `pnpm/action-setup` 工作流和 pnpm+monorepo 的架构，所以在 `递归安装子包依赖` 和 `安装全局依赖` 的时候，需要分别写两段独立的参数。
 
 如图所示，安装依赖的时候有两段独立的命令，所以需要分别设置镜像源。
 

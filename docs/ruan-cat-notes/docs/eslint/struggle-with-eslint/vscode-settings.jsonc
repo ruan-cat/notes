@@ -22,7 +22,7 @@
 		"source.fixAll.eslint": "explicit",
 		"source.organizeImports": "never",
 	},
-	/** 
+	/**
     - https://www.cnblogs.com/sq800/p/17484485.html
   */
 	"eslint.format.enable": true,

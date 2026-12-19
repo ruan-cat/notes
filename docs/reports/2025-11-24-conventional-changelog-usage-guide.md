@@ -18,11 +18,11 @@
 
 **官方推荐的替代工具：**
 
-|           工具名称            |                            特点                             |              适用场景              |
-| :---------------------------: | :---------------------------------------------------------: | :--------------------------------: |
-| **commit-and-tag-version** ⭐ | standard-version 的活跃 fork，一键完成版本号+CHANGELOG+标签 | **个人和团队项目首选**（强烈推荐） |
-|        release-please         |            Google 维护，深度集成 GitHub Actions             |         GitHub 托管的项目          |
-|       semantic-release        |           完全自动化的发布流程，从 CI/CD 直接发布           |      需要完全自动化的企业项目      |
+|           工具名称            |                             特点                              |              适用场景              |
+| :---------------------------: | :-----------------------------------------------------------: | :--------------------------------: |
+| **commit-and-tag-version** ⭐ | standard-version 的活跃 fork，一键完成版本号 +CHANGELOG+ 标签 | **个人和团队项目首选**（强烈推荐） |
+|        release-please         |             Google 维护，深度集成 GitHub Actions              |         GitHub 托管的项目          |
+|       semantic-release        |            完全自动化的发布流程，从 CI/CD 直接发布            |      需要完全自动化的企业项目      |
 
 ### 1.2 工具组合推荐方案
 
@@ -37,7 +37,7 @@
 
 **⚠️ 重要说明：**
 
-- **vuepress-theme-plume 项目采用的是遗留方案**(bumpp + conventional-changelog-cli)，但这**不是最佳实践**
+- **vuepress-theme-plume 项目采用的是遗留方案** (bumpp + conventional-changelog-cli)，但这**不是最佳实践**
 - **本文现在推荐使用 commit-and-tag-version**，它功能更强大、维护更活跃、配置更简单
 - 如果你正在使用旧方案，请参考第 8 章的迁移指南
 

@@ -28,7 +28,7 @@ npx create-cloudflare@latest cfw-08-09-v017 -y
 
 - https://developers.cloudflare.com/workers/get-started/guide/
 - https://developers.cloudflare.com/d1/get-started/
-  :::
+:::
 
 ::: details 别名命令 参考资料
 

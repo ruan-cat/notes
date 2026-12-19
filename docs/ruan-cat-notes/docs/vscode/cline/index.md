@@ -62,7 +62,7 @@ cline 插件要求我们去获取 ai 模型厂商的 key，这里我们使用 yu
 
 ### base url 地址
 
-按照[官网教程](https://api.yuegle.com/about)所示，我们应该填写以下地址：
+按照 [官网教程](https://api.yuegle.com/about) 所示，我们应该填写以下地址：
 
 - https://api.yuegle.com/v1
 

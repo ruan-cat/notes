@@ -2,7 +2,7 @@
 
 ## 常用快捷命令
 
-[点此阅读](./sundry/cmd/index.md)常用的 powershell 命令。
+[点此阅读](./sundry/cmd/index.md) 常用的 powershell 命令。
 
 ### 全局配置 window powershell 的环境变量
 

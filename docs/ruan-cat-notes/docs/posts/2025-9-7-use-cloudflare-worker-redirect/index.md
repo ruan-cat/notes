@@ -37,7 +37,7 @@ desc: 编写 cloudflare worker 边缘计算函数，实现指定域名的重定�
 
 因为我们的需求仅仅是新建一个在 cloudflare 运行的边缘运行时函数，因此不需要选择模板，也不需要导入 git 存储库。直接编写代码即可。
 
-故选择`从 Hello World! 开始`选项。
+故选择 `从 Hello World! 开始` 选项。
 
 ![2025-09-07-18-21-35](https://gh-img-store.ruan-cat.com/img/2025-09-07-18-21-35.png)
 
@@ -65,13 +65,13 @@ desc: 编写 cloudflare worker 边缘计算函数，实现指定域名的重定�
 
 ### 测试链接
 
-在浏览器访问[该链接](https://juejin-posts-redirect.1219043956.workers.dev/)，看到预期的 `Hello World!` 字样，证明该链接是正常可用的。
+在浏览器访问 [该链接](https://juejin-posts-redirect.1219043956.workers.dev/)，看到预期的 `Hello World!` 字样，证明该链接是正常可用的。
 
 ![2025-09-07-18-46-39](https://gh-img-store.ruan-cat.com/img/2025-09-07-18-46-39.png)
 
 ### 进入到修改 worker 的在线编辑界面
 
-点击`编辑代码`按钮：
+点击 `编辑代码` 按钮：
 
 ![2025-09-07-18-48-14](https://gh-img-store.ruan-cat.com/img/2025-09-07-18-48-14.png)
 
@@ -153,7 +153,7 @@ export default {
 
 如果我们日后还需要修改 worker，可以在这里找到入口：
 
-按照下图所示，找到`编辑代码`按钮。
+按照下图所示，找到 `编辑代码` 按钮。
 
 ![2025-09-07-18-58-12](https://gh-img-store.ruan-cat.com/img/2025-09-07-18-58-12.png)
 
@@ -167,11 +167,11 @@ export default {
 
 ![2025-09-07-19-00-28](https://gh-img-store.ruan-cat.com/img/2025-09-07-19-00-28.png)
 
-点击按钮后可以看到右侧抽屉栏，我们点击`自定义域`一栏。如下图所示：
+点击按钮后可以看到右侧抽屉栏，我们点击 `自定义域` 一栏。如下图所示：
 
 ![2025-09-07-19-02-02](https://gh-img-store.ruan-cat.com/img/2025-09-07-19-02-02.png)
 
-输入 `juejin.ruan-cat.com` ，点击`添加域`按钮即可。
+输入 `juejin.ruan-cat.com` ，点击 `添加域` 按钮即可。
 
 ![2025-09-07-19-03-03](https://gh-img-store.ruan-cat.com/img/2025-09-07-19-03-03.png)
 

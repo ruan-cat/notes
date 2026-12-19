@@ -41,9 +41,9 @@ _我不希望在 `vite` 配置内写死 `base` 参数，这降低了可部署平
 
 我们可能会这样思考问题：
 
-- 当前 `build` 运行环境是不是 `cloudflare worker` ？ 是，那 `base` 配置`留空`。
-- 当前 `build` 运行环境是不是 `vercel` ？ 是，那 `base` 配置`留空`。
-- 当前 `build` 运行环境是不是 `github workflow` ？ 是，那 `base` 配置就`特殊化处理`。
+- 当前 `build` 运行环境是不是 `cloudflare worker` ？ 是，那 `base` 配置 `留空`。
+- 当前 `build` 运行环境是不是 `vercel` ？ 是，那 `base` 配置 `留空`。
+- 当前 `build` 运行环境是不是 `github workflow` ？ 是，那 `base` 配置就 `特殊化处理`。
 
 这样看起来实现了对部署平台的通用性，但是 `github workflow` 泛用性更强，难道 `github workflow` 就一定会绑定 `github page` 么？
 
@@ -51,7 +51,7 @@ _我不希望在 `vite` 配置内写死 `base` 参数，这降低了可部署平
 
 - 用 `github workflow` 运行 `build` 命令，并借助 [wrangler](https://www.npmjs.com/package/wrangler) 包的 cli 参数，直接上传工件到 `cloudflare`，实现 `cloudflare` 平台的部署。
 - 用 `github workflow` 运行 `build` 命令，并借助 [vercel](https://www.npmjs.com/package/vercel) 包的 cli 参数，并直接上传工件到 `vercel`，实现 `vercel` 平台的部署。
-- 用 `github workflow` 运行 `build` 命令，并借助[`actions/configure-pages`](https://github.com/actions/configure-pages) 、[`actions/upload-pages-artifact`](https://github.com/actions/upload-pages-artifact) 和 [`actions/deploy-pages`](https://github.com/actions/deploy-pages) 这三个工作流，实现 `github page` 平台的部署。
+- 用 `github workflow` 运行 `build` 命令，并借助 [`actions/configure-pages`](https://github.com/actions/configure-pages) 、[`actions/upload-pages-artifact`](https://github.com/actions/upload-pages-artifact) 和 [`actions/deploy-pages`](https://github.com/actions/deploy-pages) 这三个工作流，实现 `github page` 平台的部署。
 
 考虑到 `github workflow` 的泛用性，那我们就不能通过判断 `github workflow` 进而来判断部署平台到底是谁了。
 

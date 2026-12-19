@@ -60,7 +60,7 @@ D:\dev-tool\Anaconda\Anaconda3\Scripts
 
 ### 镜像配置 .condarc 文件
 
-用`conda info`获取到 .condarc 配置文件的路径，手动配置镜像。
+用 `conda info` 获取到 .condarc 配置文件的路径，手动配置镜像。
 
 文件路径
 
@@ -90,7 +90,7 @@ channels:
 show_channel_urls: true
 ```
 
-根据[文章](https://blog.csdn.net/weixin_42001274/article/details/127209878)增加额外的镜像，
+根据 [文章](https://blog.csdn.net/weixin_42001274/article/details/127209878) 增加额外的镜像，
 
 ```bash
 conda config --add channels https://mirrors.bfsu.edu.cn/anaconda/cloud/conda-forge/

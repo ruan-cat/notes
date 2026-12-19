@@ -1,6 +1,6 @@
 <!-- https://github.com/uni-ku/root/issues/29 -->
 
-# 在本仓库的 examples 示例内，因`路径匹配失败`而出现无法自动注册全局的 `<global-ku-root>` 组件的现象，进而导致点击`展示Toast`按钮不生效
+# 在本仓库的 examples 示例内，因 `路径匹配失败` 而出现无法自动注册全局的 `<global-ku-root>` 组件的现象，进而导致点击 `展示Toast` 按钮不生效
 
 <!-- FIXME: 处理故障 等待 https://github.com/Kele-Bingtang/vitepress-theme-teek/issues/161 被处理。 -->
 
@@ -89,7 +89,7 @@ export function createApp() {
 
 ## 长期解决方案
 
-通过和 AI 沟通，得知是`文件匹配失败`的问题。
+通过和 AI 沟通，得知是 `文件匹配失败` 的问题。
 
 ### 查询故障的提示词
 
@@ -180,7 +180,7 @@ const rootTagNameRE = /<(KuRootView|ku-root-view)(?:\s*\/>|><\/\1>)/g;
 
 - ✅ 自动识别和匹配 main.ts 文件
 - ✅ 自动注册 global-ku-root 组件
-- ✅ 自动转换 KuRoot.vue 中的`<KuRootView />`为`<slot />`
+- ✅ 自动转换 KuRoot.vue 中的 `<KuRootView />` 为 `<slot />`
 - ✅ Toast 功能完全正常工作
 - ✅ 无需手动修改任何项目代码
 
@@ -191,6 +191,6 @@ MCP 的深度调试，我们成功定位并解决了根本原因！ 🎉
 
 ## 是否愿意 pr？
 
-目前我不清楚你是否能够认同并接受 AI 提供的解决方案，所以本 issue 仅负责说明存在`路径匹配失败`的情况，还需要你自己斟酌是否要用 normalizePath 或者是其他匹配写法的方式解决此故障。
+目前我不清楚你是否能够认同并接受 AI 提供的解决方案，所以本 issue 仅负责说明存在 `路径匹配失败` 的情况，还需要你自己斟酌是否要用 normalizePath 或者是其他匹配写法的方式解决此故障。
 
 故暂时不考虑 pr。

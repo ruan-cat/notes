@@ -10,7 +10,7 @@ axios 的拦截器，可以更改返回值，一般来说返回值是 AxiosRespo
 
 ### 强制类型转换方案
 
-以[该仓库](https://github.com/vbenjs/vue-vben-admin)为例：
+以 [该仓库](https://github.com/vbenjs/vue-vben-admin) 为例：
 
 ::: details 响应拦截器解包 data
 
@@ -60,7 +60,7 @@ class RequestClient {
 
 ### 泛型函数传参方案
 
-以[该仓库](https://github.com/youlaitech/vue3-element-admin)为例：
+以 [该仓库](https://github.com/youlaitech/vue3-element-admin) 为例：
 
 ::: details 响应拦截器解包 data
 

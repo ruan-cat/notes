@@ -1,18 +1,15 @@
 {
 	"name": "@ruan-cat-docs/my-pull-requests",
-	"type": "module",
-	"private": true,
 	"version": "0.0.1",
+	"private": true,
+	"description": "阮喵喵在github的全部commit和pr汇总站点，以 atinux/my-pull-requests 项目为模板制作。",
+	"license": "MIT",
 	"author": {
 		"name": "ruan-cat",
 		"email": "1219043956@qq.com",
 		"url": "https://github.com/ruan-cat"
 	},
-	"license": "MIT",
-	"description": "阮喵喵在github的全部commit和pr汇总站点，以 atinux/my-pull-requests 项目为模板制作。",
-	"engines": {
-		"node": ">=24.24.0"
-	},
+	"type": "module",
 	"scripts": {
 		"dev": "nuxi dev",
 		"build": "pnpm run build:vercel",
@@ -48,5 +45,8 @@
 		"shx": "^0.4.0",
 		"typescript": "^5.9.3",
 		"vue-tsc": "^3.2.5"
+	},
+	"engines": {
+		"node": ">=24.24.0"
 	}
 }

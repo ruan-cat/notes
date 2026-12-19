@@ -110,7 +110,7 @@ COREPACK_NPM_REGISTRY=https://registry.npmmirror.com
 
 :::
 
-4. node20 版本下，要使用 `corepack0.31.0`，还要等到[今年 3 月 13 号](https://github.com/nodejs/corepack/issues/627#issuecomment-2685693365)。
+4. node20 版本下，要使用 `corepack0.31.0`，还要等到 [今年 3 月 13 号](https://github.com/nodejs/corepack/issues/627#issuecomment-2685693365)。
 
 目前按照以下方案来安装 pnpm：
 

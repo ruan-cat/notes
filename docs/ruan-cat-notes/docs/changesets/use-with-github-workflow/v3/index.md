@@ -57,7 +57,7 @@ error an error occurred while publishing XXX: E404 Not Found
 
 ### 相关思考
 
-阅读[该文章](https://www.k8o.me/blog/npm-trusted-publishing-for-npm-packages)，注意到这一段：
+阅读 [该文章](https://www.k8o.me/blog/npm-trusted-publishing-for-npm-packages)，注意到这一段：
 
 要求使用 `npm@11.5.1` 以上版本。该文章给出的比较脏的解决方案是手动增加 `npm install -g npm@latest` 部分。这样 pnpm 就能够使用 OIPC 来获取 token 进而发包了。
 

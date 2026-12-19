@@ -1,6 +1,6 @@
 # 文件格式不同导致运行失败
 
-`.cjs`格式的插件在 prettier 的 plugins 内无法工作，纯`.js`格式才能工作。
+`.cjs` 格式的插件在 prettier 的 plugins 内无法工作，纯 `.js` 格式才能工作。
 
 ## 依赖关系
 
@@ -43,4 +43,4 @@ export default config;
 
 ## 失败情况
 
-在 plugins 内填写为 `prettier-plugin-lint-md/dist/prettier-plugin-lint-md.cjs` 或者是 `prettier-plugin-lint-md`时，无反应。commonjs 格式无反应。
+在 plugins 内填写为 `prettier-plugin-lint-md/dist/prettier-plugin-lint-md.cjs` 或者是 `prettier-plugin-lint-md` 时，无反应。commonjs 格式无反应。

@@ -52,7 +52,7 @@ fetch("https://cursor.com/api/checkout", {
 xxxx@outlook.com----xxxxx----xxxxx----{'WorkosCursorSessionToken':'user_xxxxx'}
 ```
 
-- 带有`支付宝付款方式的空白号`，购买的卡密： `6D55-1B3E-916C-D501` （已使用，兑换无效）
+- 带有 `支付宝付款方式的空白号`，购买的卡密： `6D55-1B3E-916C-D501` （已使用，兑换无效）
 
 - 兑换卡密平台： https://yzre.cn
 - 邮箱： xxxx@outlook.com

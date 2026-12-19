@@ -59,4 +59,4 @@
 
 1. 伪元素绝对定位，到指定的位置。
 2. 用 `clip-path: polygon` 实现多边形切割。切割出三角形。
-3. 去专用的[网站](https://www.jiangweishan.com/tool/clippy/)，可视化绘图，生成路径。
+3. 去专用的 [网站](https://www.jiangweishan.com/tool/clippy/)，可视化绘图，生成路径。

@@ -11,8 +11,8 @@
 默认使用最新版本的谷歌浏览器，步骤如下：
 
 1. 进入 chrome://flags/
-2. 搜索词条`Warn on insecure downloads`。
-3. 勾选为`Disabled`。
+2. 搜索词条 `Warn on insecure downloads`。
+3. 勾选为 `Disabled`。
 4. 按照提示重启浏览器即可。
 
 ## 在 360 浏览器内恢复误点击取消而导致无法实现网站打开本地应用的情况

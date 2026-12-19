@@ -36,7 +36,7 @@ If you do want to externalize this module explicitly add it to
 
 ## 期望做出的更改
 
-针对[被注入的样式文件](https://vscode.dev/github/zh-lx/vitepress-demo-plugin/blob/main/packages/plugin/src/markdown/preview.ts#L253)：
+针对 [被注入的样式文件](https://vscode.dev/github/zh-lx/vitepress-demo-plugin/blob/main/packages/plugin/src/markdown/preview.ts#L253)：
 
 ```txt
 injectComponentImportScript(mdFile, "vitepress-demo-plugin/dist/style.css");
@@ -58,7 +58,7 @@ import "vitepress-demo-plugin/dist/style.css";
 
 ## 为什么期望改成全局导入样式？
 
-在封装 `@ruan-cat/vitepress-preset-config` 时，我同时封装了很多 [@nolebase](https://nolebase-integrations.ayaka.io/pages/zh-CN/)系列的 vitepress 插件，这些 vitepress 插件的样式在经过二次封装后，依然表现正常。`@nolebase` 系列的插件是用全局导入的方式来导入样式的。
+在封装 `@ruan-cat/vitepress-preset-config` 时，我同时封装了很多 [@nolebase](https://nolebase-integrations.ayaka.io/pages/zh-CN/) 系列的 vitepress 插件，这些 vitepress 插件的样式在经过二次封装后，依然表现正常。`@nolebase` 系列的插件是用全局导入的方式来导入样式的。
 
 如下代码，以下的 `@nolebase` 插件在二次封装并导出时，是能够正常工作的：
 

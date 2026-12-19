@@ -6,7 +6,7 @@
 
 如下图所示，我新建了一个 `Variants` ，并且自己配置 `gpt-5.4-high-fast` 模型。我有多个 gpt plus 会员账号，但是我非常喜欢 claude code，不怎么喜欢在 codex 内使用，因此选择用 ccs 来实现对多个 gpt plus 账号做反向代理。
 
-我期望自己配置清楚具体的模型型号，比如我要具体使用 5.4 模型、思考深度各有层次，分别为 xhigh、high 和 medium。最重要的是配置`fast`尾缀，我需要开启 gpt 系列模型的快速模式。我配置自定义模型就是为了实现配置`fast`尾缀。
+我期望自己配置清楚具体的模型型号，比如我要具体使用 5.4 模型、思考深度各有层次，分别为 xhigh、high 和 medium。最重要的是配置 `fast` 尾缀，我需要开启 gpt 系列模型的快速模式。我配置自定义模型就是为了实现配置 `fast` 尾缀。
 
 > ![1111](https://github.com/user-attachments/assets/f92e3a54-b81e-441a-8b99-5b659bd6108d)
 

@@ -26,7 +26,7 @@
 
 - https://zhuanlan.zhihu.com/p/337104547
 
-现在期望使用[WSL 2 上的 Docker 远程容器入门](https://learn.microsoft.com/zh-cn/windows/wsl/tutorials/wsl-containers)。
+现在期望使用 [WSL 2 上的 Docker 远程容器入门](https://learn.microsoft.com/zh-cn/windows/wsl/tutorials/wsl-containers)。
 
 ### Error code: Wsl/Service/CreateVm/HCS_E_SERVICE_NOT_AVAILABLE
 

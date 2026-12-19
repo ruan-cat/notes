@@ -6,7 +6,7 @@
 
 可以用 [turborepo](https://turborepo.com/docs/getting-started/examples) 的例子来快速搭建一个 monorepo 项目，并同时学习 turbo 的任务调度。
 
-也可以看这个[简短的视频](https://www.bilibili.com/video/BV1Aj411h7F2/)来学习，我当初（2023-09-27）就是看这个视频入门 monorepo 的。
+也可以看这个 [简短的视频](https://www.bilibili.com/video/BV1Aj411h7F2/) 来学习，我当初（2023-09-27）就是看这个视频入门 monorepo 的。
 
 ## 简单概述
 

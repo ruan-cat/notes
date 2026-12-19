@@ -9,7 +9,7 @@ desc: 因vue-router在4.6.0版本使用了tsup重构打包行为，使得dist文
 
 ## 在云端复现故障
 
-问题起因，在 [github workflow 流水线](https://github.com/nwt-q/001-Smart-Community/actions/runs/18517921823/job/52772087484)打包的项目出现莫名其妙的故障，称找不到 `vue-router.esm-bundler.js` 文件。
+问题起因，在 [github workflow 流水线](https://github.com/nwt-q/001-Smart-Community/actions/runs/18517921823/job/52772087484) 打包的项目出现莫名其妙的故障，称找不到 `vue-router.esm-bundler.js` 文件。
 
 如下图所示，缺少 `vue-router/dist/vue-router.esm-bundler.js` 导致的错误。
 
@@ -61,7 +61,7 @@ pnpm v vue-router
 
 ### 阅读 `vue-router@4.6.0` 版本的更新日志
 
-阅读此[更新日志](https://github.com/vuejs/router/blob/main/packages/router/CHANGELOG.md#460-2025-10-14)，得知 vue-router 在 4.6.0 版本做了重构，而且有可能会出现类型错误和文件未导出的问题。
+阅读此 [更新日志](https://github.com/vuejs/router/blob/main/packages/router/CHANGELOG.md#460-2025-10-14)，得知 vue-router 在 4.6.0 版本做了重构，而且有可能会出现类型错误和文件未导出的问题。
 
 ![2025-10-15-14-13-38](https://gh-img-store.ruan-cat.com/img/2025-10-15-14-13-38.png)
 

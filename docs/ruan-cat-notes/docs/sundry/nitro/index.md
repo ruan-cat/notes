@@ -62,8 +62,8 @@ vc init nitro
 
 ## 在 vercel 平台部署 monorepo 架构下的 nitro 接口
 
-见[专门的 vercel 文章](../../vercel/deploy-nitro-with-monorepo.md)。
+见 [专门的 vercel 文章](../../vercel/deploy-nitro-with-monorepo.md)。
 
 ## 因 compatibilityDate 兼容性日期配置而导致在 vercel 平台部署项目出现的路径 bug
 
-该专题需要见专门的[掘金文章](../../posts/2026-3-8-use-latest-compatibilityDate-in-vercel-make-bug/index.md)。
+该专题需要见专门的 [掘金文章](../../posts/2026-3-8-use-latest-compatibilityDate-in-vercel-make-bug/index.md)。

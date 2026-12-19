@@ -71,7 +71,7 @@ const myLocalConf = new FormRenderConfClass({
 });
 ```
 
-如上图，希望在新建`FormRenderConfClass`对象时，对其构造函数的形参实现类型提示。目前不太懂如何编写能够被`vscode`识别的`d.ts`。
+如上图，希望在新建 `FormRenderConfClass` 对象时，对其构造函数的形参实现类型提示。目前不太懂如何编写能够被 `vscode` 识别的 `d.ts`。
 
 ### 解决方案
 

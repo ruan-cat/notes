@@ -1,16 +1,13 @@
 {
 	"name": "@ruan-cat-docs/rpgmv-dev-notes",
-	"private": true,
 	"version": "1.0.0",
+	"private": true,
+	"description": "阮喵喵的rmmv开发笔记",
+	"license": "MIT",
 	"author": {
 		"name": "ruan-cat",
 		"email": "1219043956@qq.com",
 		"url": "https://github.com/ruan-cat"
-	},
-	"license": "MIT",
-	"description": "阮喵喵的rmmv开发笔记",
-	"engines": {
-		"node": ">=24.24.0"
 	},
 	"scripts": {
 		"build": "turbo build:docs",
@@ -23,5 +20,8 @@
 		"vitepress": "^1.6.4",
 		"vitepress-demo-plugin": "^1.5.1",
 		"vue": "^3.5.30"
+	},
+	"engines": {
+		"node": ">=24.24.0"
 	}
 }

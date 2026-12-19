@@ -4,7 +4,7 @@
 
 ## 本地修改无差异显示的错误
 
-修改本地文件时，看不到侧边栏的修改差异提示，这个侧边栏提示叫做[`Gutter indicators`](https://code.visualstudio.com/docs/sourcecontrol/overview#_gutter-indicators)。可以清空本地的 git 缓存。命令：
+修改本地文件时，看不到侧边栏的修改差异提示，这个侧边栏提示叫做 [`Gutter indicators`](https://code.visualstudio.com/docs/sourcecontrol/overview#_gutter-indicators)。可以清空本地的 git 缓存。命令：
 
 ```bash
 git clean -df
@@ -28,7 +28,7 @@ vscode 文件重命名后 gutter indicators 无查看任何内容
 
 因为某些行为需要管理员权限。
 
-该配置会带来新的问题，即`vscode 没有检查更新按钮`。
+该配置会带来新的问题，即 `vscode 没有检查更新按钮`。
 
 ## vscode 没有检查更新按钮
 
@@ -63,7 +63,7 @@ vscode 文件重命名后 gutter indicators 无查看任何内容
 
 ![2023-11-30-09-28-41](https://gh-img-store.ruan-cat.com/img/2023-11-30-09-28-41.png)
 
-## 开启侧边栏的`粘性滚动功能`
+## 开启侧边栏的 `粘性滚动功能`
 
 - https://code.visualstudio.com/updates/v1_85#_sticky-scroll-in-trees
 

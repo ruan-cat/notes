@@ -9,7 +9,7 @@
 
 - https://juejin.cn/post/7236635191379509308
 
-## 尝试全栈开发-1
+## 尝试全栈开发 -1
 
 用 nuxthub、`cloudflare D1`、和 drizzle ORM 实现后端。
 
@@ -36,7 +36,7 @@
 
 ### drizzle 怎么实现 D1 数据库的远程连接？
 
-::: details 先配置`drizzle.config.ts`文件
+::: details 先配置 `drizzle.config.ts` 文件
 
 <!--
 	敏感的token 不直接显示出来
@@ -68,7 +68,7 @@ export default {
 
 :::
 
-::: details 使用命令`studio`本地运行页面并浏览远程数据库
+::: details 使用命令 `studio` 本地运行页面并浏览远程数据库
 
 ```bash
 drizzle-kit studio
@@ -104,7 +104,7 @@ wrangler whoami
 
 目前无法有效的解决该问题。故不得不弃用 cloudflare D1。
 
-## 更换技术选型-2
+## 更换技术选型 -2
 
 技术栈选型：
 
@@ -135,7 +135,7 @@ wrangler whoami
 
 :::
 
-## 更换技术选型-3
+## 更换技术选型 -3
 
 技术栈选型：
 

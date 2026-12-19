@@ -1,4 +1,4 @@
-# 以`#snipaste{ts twoslash}`的方式导入代码块时，twoslash 称找不到文件
+# 以 `#snipaste{ts twoslash}` 的方式导入代码块时，twoslash 称找不到文件
 
 我现在在 vitepress 内以 `<<< path.ts#snipaste{ts twoslash}` 的方式来使用 @shikijs/vitepress-twoslash 包。对于大多数例子来说，twoslash 是可以正常的读取到 ts 文件的。但是仍有部分导入是识别不出来的，这令人困惑。
 

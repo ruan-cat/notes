@@ -23,6 +23,6 @@ vite 别名配置和 tsconfig.json 别名重复了，有没有办法让 vite 自
 
 ## 避雷 vite-plugin-ts-alias
 
-[这个插件](https://github.com/Codpoe/vite-plugin-ts-alias)内部没有对缺失的变量做任何提示，而是直接退出函数，导致调试困难。故不推荐使用。
+[这个插件](https://github.com/Codpoe/vite-plugin-ts-alias) 内部没有对缺失的变量做任何提示，而是直接退出函数，导致调试困难。故不推荐使用。
 
 为了处理这个插件，专门自己独立封装一遍该包。

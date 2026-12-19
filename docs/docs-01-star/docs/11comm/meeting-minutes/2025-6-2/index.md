@@ -14,7 +14,7 @@
 
 ### cursor
 
-- 录制: 2025-6-1-03-用 cursor 生成 apifox 接口
+- 录制: 2025-6-1-03- 用 cursor 生成 apifox 接口
 - 日期: 2025-06-01 19:52:15
 - 录制文件：https://meeting.tencent.com/crm/Kn5rVZxw13
 

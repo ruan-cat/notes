@@ -124,7 +124,7 @@ pnpm i -D lint-staged
 
 ### 3.3. 配置格式化规则
 
-按照[官方文档](https://github.com/lint-staged/lint-staged/blob/main/README.md#configuration)的说明，在项目根目录新建 `lint-staged.config.js` 配置文件。推荐使用带有 TypeScript 类型注解的写法，以获得 IDE 智能提示：
+按照 [官方文档](https://github.com/lint-staged/lint-staged/blob/main/README.md#configuration) 的说明，在项目根目录新建 `lint-staged.config.js` 配置文件。推荐使用带有 TypeScript 类型注解的写法，以获得 IDE 智能提示：
 
 ```js
 /**

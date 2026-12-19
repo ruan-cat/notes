@@ -79,7 +79,7 @@ npx wrangler --cwd=./apps/admin/.output deploy
 
 ## cloudflare worker 解决默认使用 bun 作为构建工具的方案
 
-在 cloudflare worker 构建 monorepo 时，我要求默认使用 pnpm 包管理器，但是无法有效实现自动识别。通过询问 AI 得知，在 cloudflare worker 的`构建环境变量`内，新建
+在 cloudflare worker 构建 monorepo 时，我要求默认使用 pnpm 包管理器，但是无法有效实现自动识别。通过询问 AI 得知，在 cloudflare worker 的 `构建环境变量` 内，新建
 `SKIP_DEPENDENCY_INSTALL` 即可。
 
 具体配置如下图所示：

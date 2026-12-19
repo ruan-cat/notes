@@ -33,7 +33,7 @@ code $profile
 
 - 树状图输出命令： https://blog.csdn.net/weixin_43900833/article/details/86565085
 
-输出全部的文件和文件夹，并将结果保存输出到`list.md`文件内：
+输出全部的文件和文件夹，并将结果保存输出到 `list.md` 文件内：
 
 ```bash
 [Console]::OutputEncoding = [Text.Encoding]::GetEncoding(936); tree /f | Out-String | Set-Content -Encoding UTF8 list.md

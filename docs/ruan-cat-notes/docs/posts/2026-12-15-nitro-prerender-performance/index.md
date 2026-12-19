@@ -28,7 +28,7 @@ tags: ["Nuxt", "Nitro", "Vite", "SSR", "Cloudflare Workers"]
 
 ## 1. 我只多写了几篇文档，为什么整站都慢了？
 
-[工作笔记](https://common.ruan-cat.com/)里原来主要是项目计划和技术报告。后来我把提示词分卷、项目技能及其参考资料也接进了站点。发一次版，以前等五分钟左右，后来常要七八分钟。有一回单是预渲染就跑了 10 分 36 秒。
+[工作笔记](https://common.ruan-cat.com/) 里原来主要是项目计划和技术报告。后来我把提示词分卷、项目技能及其参考资料也接进了站点。发一次版，以前等五分钟左右，后来常要七八分钟。有一回单是预渲染就跑了 10 分 36 秒。
 
 这个站点用 [Docus](https://docus.dev/) 5.15.1、[Nuxt](https://nuxt.com/) 4.7.1 和 [Nuxt Content](https://content.nuxt.com/) 3.17.0，通过 [Workers Builds](https://developers.cloudflare.com/workers/ci-cd/builds/) 构建并部署到 Cloudflare Workers。它既要输出爬虫和读者能直接访问的静态正文，也要保留 Worker 的服务端接口、D1 绑定和版本响应头。用户在站内跳转时，Nuxt 还会读取预先生成的页面数据。
 
@@ -95,8 +95,8 @@ sequenceDiagram
 同一篇文章，第二条路由可能只需要读缓存。单看日志中的路由进度，估不准还要等多久。要找耗时，得沿着第一条请求往里走。
 
 1. [Vite](https://vite.dev/) 8.4.2 用 [Rolldown](https://rolldown.rs/) 编译客户端和 SSR 服务端。
-2. Nuxt 在 [`build:done` 钩子](https://github.com/nuxt/nuxt/blob/v4.7.1/packages/nitro-server/src/index.ts#L1171-L1194)里另外调用 `prerender(nitro)`。
-3. [Nitro 2.14.0 的预渲染器](https://github.com/nitrojs/nitro-v2/blob/v2.14.0/src/core/prerender/prerender.ts#L81-L99)先构建临时服务，导入 `localFetch` 和 `closePrerenderer`，再[逐路由发起进程内请求](https://github.com/nitrojs/nitro-v2/blob/v2.14.0/src/core/prerender/prerender.ts#L193-L207)。
+2. Nuxt 在 [`build:done` 钩子](https://github.com/nuxt/nuxt/blob/v4.7.1/packages/nitro-server/src/index.ts#L1171-L1194) 里另外调用 `prerender(nitro)`。
+3. [Nitro 2.14.0 的预渲染器](https://github.com/nitrojs/nitro-v2/blob/v2.14.0/src/core/prerender/prerender.ts#L81-L99) 先构建临时服务，导入 `localFetch` 和 `closePrerenderer`，再 [逐路由发起进程内请求](https://github.com/nitrojs/nitro-v2/blob/v2.14.0/src/core/prerender/prerender.ts#L193-L207)。
 4. 页面请求进入 [Nuxt 的 SSR 渲染器](https://github.com/nuxt/nuxt/blob/v4.7.1/packages/nuxt/src/runtime/server/renderer/index.ts#L194-L250)，取数、执行 Vue 的 `renderToString`、运行钩子并处理 payload。Nitro 再写文件，从 HTML 和响应头发现后续路由。
 
 日志里的 `localhost` 指向构建进程内部。即使最终部署在 Cloudflare，读者还没有发出请求，构建机已经替他们执行了上千次页面逻辑。
@@ -433,7 +433,7 @@ Build complete in 2m 16s
 
 Vite 的 `createBuilder`、`builder.buildApp` 和插件的 `buildApp` 钩子都能参与生产构建。[Rollup 的 `generateBundle`](https://rollupjs.org/plugin-development/#generatebundle) 也能通过 `this.emitFile` 输出调度入口或静态资源。如果只想改进前面的入口接入方式，可以把复制线程池文件的步骤移到这个钩子里。
 
-还有一个很容易漏看的选项。Nuxt 4.7.1 已提供实验性的 `server.builder: "vite"`，可以在 `nuxt generate` 时驱动[静态页面生成](https://github.com/nuxt/nuxt/blob/v4.7.1/packages/vite-server/src/prerender.ts)。但它仍要按路由调用构建好的 SSR 处理器，而且[不支持本项目依赖的部分服务端能力](https://github.com/nuxt/nuxt/blob/v4.7.1/packages/vite-server/src/index.ts#L204-L234)。切换过去会改变站点交付方式。
+还有一个很容易漏看的选项。Nuxt 4.7.1 已提供实验性的 `server.builder: "vite"`，可以在 `nuxt generate` 时驱动 [静态页面生成](https://github.com/nuxt/nuxt/blob/v4.7.1/packages/vite-server/src/prerender.ts)。但它仍要按路由调用构建好的 SSR 处理器，而且 [不支持本项目依赖的部分服务端能力](https://github.com/nuxt/nuxt/blob/v4.7.1/packages/vite-server/src/index.ts#L204-L234)。切换过去会改变站点交付方式。
 
 对这个版本更合适的实验，是保留 Nitro，只打开 Vite 的环境编排。根据 [Nuxt 的选项定义](https://github.com/nuxt/nuxt/blob/v4.7.1/packages/schema/src/config/experimental.ts#L340-L359)，`parallelBuild` 默认开启，`viteEnvironmentApi` 还受兼容版本影响，另一个名字很诱人的 `nitroViteEnvironment` 则会被强制关闭。
 
@@ -457,7 +457,7 @@ flowchart TD
   ServerB --> Ready
 ```
 
-A、B 是分别运行的两次构建。B 组的[并行逻辑](https://github.com/nuxt/nuxt/blob/v4.7.1/packages/vite/src/vite.ts#L134-L160)让客户端和 SSR 两个包同时编译。下半段负责逐页执行 Vue 和生成数据的线程池，两组完全相同。
+A、B 是分别运行的两次构建。B 组的 [并行逻辑](https://github.com/nuxt/nuxt/blob/v4.7.1/packages/vite/src/vite.ts#L134-L160) 让客户端和 SSR 两个包同时编译。下半段负责逐页执行 Vue 和生成数据的线程池，两组完全相同。
 
 ### 6.2. 只改一行，拿正式提交再跑一次
 

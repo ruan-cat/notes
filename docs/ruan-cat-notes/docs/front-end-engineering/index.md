@@ -1,10 +1,10 @@
 # 前端工程化
 
-`前端工程化`包含了很多内容。
+`前端工程化` 包含了很多内容。
 
 ## 对应的掘金文章
 
-见[文章](../posts/2026-3-29-front-end-engineering-toolchain/index.md)。
+见 [文章](../posts/2026-3-29-front-end-engineering-toolchain/index.md)。
 
 ## 参考资料
 
@@ -14,7 +14,7 @@ TODO: 认为这个仓库值得学习。看看人家是怎么实现配置的。
 
 ## 整体导论
 
-TODO: `前端工程化`肯定有别人整理好的总结、入门概论等。需要去收集并阅读一遍。
+TODO: `前端工程化` 肯定有别人整理好的总结、入门概论等。需要去收集并阅读一遍。
 
 - https://blog.csdn.net/qq_42611074/article/details/129085588
 
@@ -45,7 +45,7 @@ pnpm i -D simple-git-hooks
 
 我们通常在这些钩子内，配置各种各样的 lint 或 format 用途命令。
 
-按照官方文档的[`Additional configuration options`](https://github.com/toplenboren/simple-git-hooks/blob/master/README.md#additional-configuration-options)所述，根据可以被识别的文件类型，这里推荐编写独立的配置文件 `simple-git-hooks.mjs` 。
+按照官方文档的 [`Additional configuration options`](https://github.com/toplenboren/simple-git-hooks/blob/master/README.md#additional-configuration-options) 所述，根据可以被识别的文件类型，这里推荐编写独立的配置文件 `simple-git-hooks.mjs` 。
 
 举例如下：
 
@@ -121,7 +121,7 @@ pnpm i -D lint-staged
 
 ### 配置格式化规则文件
 
-按照[官方文档](https://github.com/lint-staged/lint-staged/blob/main/README.md#configuration)对配置文件的格式说明，这里推荐大家在项目根目录下面新建 `lint-staged.config.js` 文件。推荐大家新建含有 typescript 类型的配置文件。
+按照 [官方文档](https://github.com/lint-staged/lint-staged/blob/main/README.md#configuration) 对配置文件的格式说明，这里推荐大家在项目根目录下面新建 `lint-staged.config.js` 文件。推荐大家新建含有 typescript 类型的配置文件。
 
 举例如下：
 

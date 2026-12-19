@@ -515,7 +515,7 @@ juejin: TODO 编写完内容就可以直接发文
 > 具体的摘要文本不必严格遵循 yaml 的 desc 的 100 字限制，和移除空格增加文本密度的限制。
 ```
 
-### 由`write-juejin-posts`技能参与的文章加入固定的说明文本
+### 由 `write-juejin-posts` 技能参与的文章加入固定的说明文本
 
 ```markdown
 > **AI 协助编写的博客文章**：

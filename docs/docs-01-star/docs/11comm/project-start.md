@@ -85,7 +85,7 @@
    - 框架的表单组件使用例子： https://pure-admin.github.io/vue-pure-admin/#/form/index
    - PlusProComponents 的 form 表单组件： https://plus-pro-components.com/components/form.html
    - 组件类型配置： https://plus-pro-components.com/components/config.html
-4. 接口请求工具`useAxios`。（已完成）
+4. 接口请求工具 `useAxios`。（已完成）
    - https://vueuse.org/integrations/useAxios/
    - https://utils.ruan-cat.com/vueuse/useAxios/
 5. 路由**排序**配置与**重定向**。（未完成，以错过最佳窗口期，项目已结束）

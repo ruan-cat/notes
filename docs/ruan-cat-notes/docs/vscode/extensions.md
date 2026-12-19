@@ -16,7 +16,7 @@ https://marketplace.visualstudio.com/items?itemName=niudai.vscode-zhihu
 
 ### 头部注释
 
-`vscode`的`koroFileHeader`插件可以生成代码的头部注释。手动为代码生成头部注释的快捷键是`Ctrl+Window+I`。使用快捷键`Ctrl+Shift+P`输入命令`@command:extension.fileheader`或输入命令`fileheader`也可以生成头部注释。
+`vscode` 的 `koroFileHeader` 插件可以生成代码的头部注释。手动为代码生成头部注释的快捷键是 `Ctrl+Window+I`。使用快捷键 `Ctrl+Shift+P` 输入命令 `@command:extension.fileheader` 或输入命令 `fileheader` 也可以生成头部注释。
 
 ### 不使用
 
@@ -34,9 +34,9 @@ https://marketplace.visualstudio.com/items?itemName=niudai.vscode-zhihu
 
 ### 根目录下的 package.json 影响了项目变量的类型提示
 
-`vetur`插件在不同项目架构下，出现识别错误。根目录下是否存在`package.json`文件，会影响用`.d.ts`增强的变量类型提示。如果根目录下没有该文件时，`vetur`插件就不能识别该文件，导致我们编写的`.d.ts`失去作用，如下所示：
+`vetur` 插件在不同项目架构下，出现识别错误。根目录下是否存在 `package.json` 文件，会影响用 `.d.ts` 增强的变量类型提示。如果根目录下没有该文件时，`vetur` 插件就不能识别该文件，导致我们编写的 `.d.ts` 失去作用，如下所示：
 
-- 能够支持`dts`类型提示的情况
+- 能够支持 `dts` 类型提示的情况
 
 ![image-20221129155137613](https://gh-img-store.ruan-cat.com/img/image-20221129155137613.png)
 
@@ -44,14 +44,14 @@ https://marketplace.visualstudio.com/items?itemName=niudai.vscode-zhihu
 
 ![image-20221129155202158](https://gh-img-store.ruan-cat.com/img/image-20221129155202158.png)
 
-### 来自`eslint`的`vue/multi-word-component-names`报错
+### 来自 `eslint` 的 `vue/multi-word-component-names` 报错
 
 在该版本内得到了及时的修复。不必自己额外配置 `eslint.config.js` 来单独屏蔽掉了。
 https://github.com/vuejs/vetur/releases/tag/v0.37.3
 
 ## git-commit-plugin
 
-`git`的提交信息是有提交规范的。这个提交规范仅仅限制在字符串形式的提交记录上。现在可以用`vscode`的插件快速使用规范提供的模板，实现配置。使用[`git-commit-plugin`](https://marketplace.visualstudio.com/items?itemName=redjue.git-commit-plugin)插件即可。
+`git` 的提交信息是有提交规范的。这个提交规范仅仅限制在字符串形式的提交记录上。现在可以用 `vscode` 的插件快速使用规范提供的模板，实现配置。使用 [`git-commit-plugin`](https://marketplace.visualstudio.com/items?itemName=redjue.git-commit-plugin) 插件即可。
 
 ### 常用配置
 
@@ -76,28 +76,28 @@ https://github.com/vuejs/vetur/releases/tag/v0.37.3
 
 ## 代码截图插件
 
-这里主要考虑`CodeSnap`和`Polacode`插件。目前采用的是`CodeSnap`插件来实现代码片段的截图分享。
+这里主要考虑 `CodeSnap` 和 `Polacode` 插件。目前采用的是 `CodeSnap` 插件来实现代码片段的截图分享。
 
 - [CodeSnap](https://marketplace.visualstudio.com/items?itemName=adpyke.codesnap)
 - [Polacode](https://marketplace.visualstudio.com/items?itemName=pnp.polacode)
 
 ## 快捷键映射配置
 
-平时常用的`Ctrl` + `Shift` + `/`和`Ctrl` + `D`快捷键，均来至于插件[`Eclipse Keymap`](https://marketplace.visualstudio.com/items?itemName=alphabotsec.vscode-eclipse-keybindings)，而不是`vscode`自带的快捷键。
+平时常用的 `Ctrl` + `Shift` + `/` 和 `Ctrl` + `D` 快捷键，均来至于插件 [`Eclipse Keymap`](https://marketplace.visualstudio.com/items?itemName=alphabotsec.vscode-eclipse-keybindings)，而不是 `vscode` 自带的快捷键。
 
 ## 几款高度相似的 vue 开发插件
 
 当前结论：
-`Vetur`是`vue2`版本的插件，`Volar`是`vue3`版本的插件。
+`Vetur` 是 `vue2` 版本的插件，`Volar` 是 `vue3` 版本的插件。
 
 参考资料：
-`Vetur`的官方`issue`。指出其插件将保持和`vue2`相同的生命周期，将会被替换
+`Vetur` 的官方 `issue`。指出其插件将保持和 `vue2` 相同的生命周期，将会被替换
 https://github.com/vuejs/vetur/issues/3476
 
-官网文档的迁移说明。英文版明确说明了`ide`的识别支持从`Vetur`升级到了`Volar`。
+官网文档的迁移说明。英文版明确说明了 `ide` 的识别支持从 `Vetur` 升级到了 `Volar`。
 https://v3-migration.vuejs.org/recommendations.html#new-framework-level-recommendations
 
-值得注意的是，`Vuter`是从`Vetur`项目`fork`而来的，我们也应该尽可能的不使用该工具。
+值得注意的是，`Vuter` 是从 `Vetur` 项目 `fork` 而来的，我们也应该尽可能的不使用该工具。
 https://github.com/yoyo930021/vuter
 
 - Vuter
@@ -119,7 +119,7 @@ https://github.com/formulahendry/vscode-code-runner/issues/632
 
 [插件详情](https://marketplace.visualstudio.com/items?itemName=EditorConfig.EditorConfig)
 
-该插件能够快速配置当前项目的`.editorconfig`文件。应该作为常用的插件，并且每一个项目都应该使用该插件来快速生成`.editorconfig`文件。
+该插件能够快速配置当前项目的 `.editorconfig` 文件。应该作为常用的插件，并且每一个项目都应该使用该插件来快速生成 `.editorconfig` 文件。
 
 ### 使用示例
 
@@ -127,14 +127,14 @@ https://github.com/formulahendry/vscode-code-runner/issues/632
 
 ![2023-02-19-13-07-10](https://gh-img-store.ruan-cat.com/img/2023-02-19-13-07-10.png)
 
-该项目的间距等格式化相关的信息都不太合适，想要快速格式化，这里是推荐在项目根目录内新建`.editorconfig`文件，并且去配置`indent_style = tab`。
+该项目的间距等格式化相关的信息都不太合适，想要快速格式化，这里是推荐在项目根目录内新建 `.editorconfig` 文件，并且去配置 `indent_style = tab`。
 
 - 右键新建文件
   > ![2023-02-19-13-19-35](https://gh-img-store.ruan-cat.com/img/2023-02-19-13-19-35.png)
-- 修改`indent_style`配置
+- 修改 `indent_style` 配置
   > ![2023-02-19-13-20-13](https://gh-img-store.ruan-cat.com/img/2023-02-19-13-20-13.png)
 
-最后在`prettier`等格式化插件的配置下，就可以格式化本文件了，如下图所示：
+最后在 `prettier` 等格式化插件的配置下，就可以格式化本文件了，如下图所示：
 
 ![2023-02-19-13-21-51](https://gh-img-store.ruan-cat.com/img/2023-02-19-13-21-51.png)
 
@@ -146,11 +146,11 @@ https://github.com/formulahendry/vscode-code-runner/issues/632
 
 ### 上传图片的快捷键
 
-其中，默认的图片上传快捷键不是`Ctrl+C`，而是`Ctrl+Alt+U`。
+其中，默认的图片上传快捷键不是 `Ctrl+C`，而是 `Ctrl+Alt+U`。
 
 ### 上传历史记录
 
-本插件的上传历史记录默认保存在`C盘`的`vs-picgo-data.json`文件内。在`settings.json`内一般需要配置为：
+本插件的上传历史记录默认保存在 `C盘` 的 `vs-picgo-data.json` 文件内。在 `settings.json` 内一般需要配置为：
 
 ```json
 {
@@ -177,7 +177,7 @@ https://github.com/formulahendry/vscode-code-runner/issues/632
 }
 ```
 
-该配置在不同的电脑上，导致了错误。`vscode`直接显示出`command 'picgo.uploadImageFromClipboard' not found`的错误。因为查询不到正确的全局`picgo`配置。这个配置缺陷很大。
+该配置在不同的电脑上，导致了错误。`vscode` 直接显示出 `command 'picgo.uploadImageFromClipboard' not found` 的错误。因为查询不到正确的全局 `picgo` 配置。这个配置缺陷很大。
 
 调整后，就不会出现该错误了，可以正常的上传。
 

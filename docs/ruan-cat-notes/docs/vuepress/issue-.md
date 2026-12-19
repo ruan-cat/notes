@@ -1,6 +1,6 @@
 # 在 vitepress 内如何使用 @vuepress/markdown 的 importCodePlugin 插件？
 
-我非常喜欢 vuepress 的[`导入代码块`](https://vuejs.press/zh/guide/markdown.html#导入代码块)功能，并期望在 vitepress 内也使用这样的代码块导入语法写文档。
+我非常喜欢 vuepress 的 [`导入代码块`](https://vuejs.press/zh/guide/markdown.html#导入代码块) 功能，并期望在 vitepress 内也使用这样的代码块导入语法写文档。
 
 请问我应该怎么在 vitepress 项目内使用 @vuepress/markdown 的 importCodePlugin 插件？
 

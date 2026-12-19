@@ -21,7 +21,7 @@ pip3 install -r requirements.txt  -i http://pypi.douban.com/simple/ --trusted-ho
 
 ![2023-06-25-11-32-47](https://gh-img-store.ruan-cat.com/img/2023-06-25-11-32-47.png)
 
-仅能在 Anaconda Powershell Prompt 内看到 pip 包。使用以下[命令](https://pip.pypa.io/en/stable/cli/pip_cache/#usage)查看到 pip 的缓存目录。
+仅能在 Anaconda Powershell Prompt 内看到 pip 包。使用以下 [命令](https://pip.pypa.io/en/stable/cli/pip_cache/#usage) 查看到 pip 的缓存目录。
 
 ```bash
 pip cache dir

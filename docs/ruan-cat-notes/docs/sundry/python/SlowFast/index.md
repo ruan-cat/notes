@@ -53,7 +53,7 @@ cd fvcore
 python setup.py install
 ```
 
-[这篇文章](https://blog.csdn.net/hxxjxw/article/details/106433907)称 pip 会下载额外所需的子依赖。根据[官方文章](https://pip.pypa.io/en/stable/cli/pip_install/#description)所述，这里选择本地克隆项目，然后让 pip 自己安装指定包依赖，并首先索引到本地目录做安装。
+[这篇文章](https://blog.csdn.net/hxxjxw/article/details/106433907) 称 pip 会下载额外所需的子依赖。根据 [官方文章](https://pip.pypa.io/en/stable/cli/pip_install/#description) 所述，这里选择本地克隆项目，然后让 pip 自己安装指定包依赖，并首先索引到本地目录做安装。
 
 ```bash
 git clone https://github.com/facebookresearch/fvcore
@@ -129,7 +129,7 @@ pip install fairscale
 
 ### cython √
 
-根据[文章](https://blog.csdn.net/weixin_39377720/article/details/121403411)所述，这里的命令为：
+根据 [文章](https://blog.csdn.net/weixin_39377720/article/details/121403411) 所述，这里的命令为：
 
 ```bash
 pip install -U cython
@@ -146,7 +146,7 @@ git clone https://github.com/facebookresearch/detectron2 detectron2_repo
 
 #### git clone https://github.com/cocodataset/cocoapi.git#subdirectory=PythonAPI
 
-根据[文章所述](https://pip.pypa.io/en/stable/topics/vcs-support/#url-fragments)，这里的命令为：
+根据 [文章所述](https://pip.pypa.io/en/stable/topics/vcs-support/#url-fragments)，这里的命令为：
 
 ```bash
 pip install -U git+https://github.com/cocodataset/cocoapi.git#subdirectory=PythonAPI
@@ -167,13 +167,13 @@ cd cocoapi/PythonAPI
 pip install -U PythonAPI
 ```
 
-`pip install -U PythonAPI`失败。不存在该依赖包。根据[官方文档](https://pip.pypa.io/en/latest/topics/local-project-installs/#editable-installs)，改写为：
+`pip install -U PythonAPI` 失败。不存在该依赖包。根据 [官方文档](https://pip.pypa.io/en/latest/topics/local-project-installs/#editable-installs)，改写为：
 
 ```bash
 pip install -e cocoapi/PythonAPI
 ```
 
-缺少指定版本依赖，根据[官方文档](https://pip.pypa.io/en/latest/cli/pip_install/#examples)，自主编写命令：
+缺少指定版本依赖，根据 [官方文档](https://pip.pypa.io/en/latest/cli/pip_install/#examples)，自主编写命令：
 
 ```bash
 pip install 'matplotlib>=2.1.0'
@@ -207,7 +207,7 @@ pip install -e detectron2_repo
 export PYTHONPATH=/path/to/SlowFast/slowfast:$PYTHONPATH
 ```
 
-根据[参考资料](https://blog.csdn.net/NeverLate_gogogo/article/details/107615838)，自主编写设置临时环境变量：
+根据 [参考资料](https://blog.csdn.net/NeverLate_gogogo/article/details/107615838)，自主编写设置临时环境变量：
 
 ```bash
 set PTYTHONPATH=slowfast
@@ -234,7 +234,7 @@ echo %PYTHONPATH%
 python setup.py build develop
 ```
 
-根据[文章](https://blog.csdn.net/weixin_43720054/article/details/126051206)，更改文件 setup.py。
+根据 [文章](https://blog.csdn.net/weixin_43720054/article/details/126051206)，更改文件 setup.py。
 
 顺利。无任何错误。
 
@@ -284,7 +284,7 @@ Traceback (most recent call last):
 ImportError: cannot import name 'cat_all_gather' from 'pytorchvideo.layers.distributed' (D:\dev-evn\anaconda\envs\slowfast\lib\site-packages\pytorchvideo\layers\distributed.py)
 ```
 
-根据[issue](https://github.com/facebookresearch/SlowFast/issues/636#issuecomment-1410492746)，处理方式为
+根据 [issue](https://github.com/facebookresearch/SlowFast/issues/636#issuecomment-1410492746)，处理方式为
 
 ```bash
 git clone https://github.com/facebookresearch/pytorchvideo.git
@@ -345,7 +345,7 @@ ModuleNotFoundError: No module named 'sklearn'
 pip install sklearn
 ```
 
-根据[文章](https://blog.csdn.net/liupeng19970119/article/details/106456620)得知，sklearn 是 scikit-learn 的缩写，应该改为：
+根据 [文章](https://blog.csdn.net/liupeng19970119/article/details/106456620) 得知，sklearn 是 scikit-learn 的缩写，应该改为：
 
 ```bash
 pip install scikit-learn

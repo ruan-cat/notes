@@ -11,7 +11,7 @@ desc: 使用tsx直接运行typescript脚本，避免先经过一次rollup打包�
 
 ## 问题起因
 
-我在阅读[其他开源项目](https://github.com/Open-Yami-Community/awesome-yami)时，发现存在这样的脚本写法：
+我在阅读 [其他开源项目](https://github.com/Open-Yami-Community/awesome-yami) 时，发现存在这样的脚本写法：
 
 在 package.json 内，注意到存在这几个脚本 `cp`、`contributors` 和 `news`。
 

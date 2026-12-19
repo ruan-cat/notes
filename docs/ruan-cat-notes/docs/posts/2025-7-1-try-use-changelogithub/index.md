@@ -7,7 +7,7 @@ desc: 尝试使用changelogithub生成github release发行版日志和changelog�
 
 > **摘要**：
 >
-> 尝试使用 changelogithub 生成 github release 发行版日志和 changelog 文件，发现 changelogithub 目前(2025-7-1)没办法支持在 monorepo 场景下的日志生成。
+> 尝试使用 changelogithub 生成 github release 发行版日志和 changelog 文件，发现 changelogithub 目前 (2025-7-1) 没办法支持在 monorepo 场景下的日志生成。
 
 ## 折腾动机
 

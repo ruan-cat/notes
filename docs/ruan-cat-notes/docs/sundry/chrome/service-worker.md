@@ -15,7 +15,7 @@
 :::
 
 ::: details
-根据[参考资料](https://juejin.cn/post/6844904035284156424)，用 chrome://inspect/#service-workers 链接进入，发现当前浏览器存在有 3 个 service-workers 实例
+根据 [参考资料](https://juejin.cn/post/6844904035284156424)，用 chrome://inspect/#service-workers 链接进入，发现当前浏览器存在有 3 个 service-workers 实例
 
 ![image-20230420094507143](https://gh-img-store.ruan-cat.com/img/image-20230420094507143.png)
 :::

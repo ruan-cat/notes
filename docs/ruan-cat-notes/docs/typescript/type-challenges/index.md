@@ -2,7 +2,7 @@
 
 - https://github.com/type-challenges/type-challenges
 
-目前认为`类型体操`是一个多义词：
+目前认为 `类型体操` 是一个多义词：
 
 - 一种编程方式。使用 typescript 的类型系统做典型的类型编程。比如类型推导，自定义类型工具等。
 - 一个著名的 github 仓库。

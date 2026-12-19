@@ -44,9 +44,9 @@
 
 目前设置的暂定策略是：
 
-- 关于编辑器本身的行为规范，用`.editorconfig`去规定。
-- `git` 提交时的行尾配置用`.gitattributes`，专门解决 `git` 和 `svn` 文件系统提交时的差异问题。
-- `prettier` 及其任意插件都默认使用`.editorconfig`的配置
+- 关于编辑器本身的行为规范，用 `.editorconfig` 去规定。
+- `git` 提交时的行尾配置用 `.gitattributes`，专门解决 `git` 和 `svn` 文件系统提交时的差异问题。
+- `prettier` 及其任意插件都默认使用 `.editorconfig` 的配置
 
 参考资料：
 

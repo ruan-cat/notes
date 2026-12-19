@@ -6,7 +6,7 @@
 
 在 `vue-router@4.6.0` 中，出现了因缺少 `vue-router.esm-bundler.js` 的文件导出，而导致其他下游依赖的故障。
 
-阅读该 [github workflow 流水线](https://github.com/nwt-q/001-Smart-Community/actions/runs/18517921823/job/52772087484)的报错，可以得知 `vue-router@4.6.0` 因为缺少了 `vue-router.esm-bundler.js` 导出而导致其他下游依赖出现故障。在这里，是依赖 `@dcloudio/uni-h5@3.0.0-4070520250711001` 出现的故障。
+阅读该 [github workflow 流水线](https://github.com/nwt-q/001-Smart-Community/actions/runs/18517921823/job/52772087484) 的报错，可以得知 `vue-router@4.6.0` 因为缺少了 `vue-router.esm-bundler.js` 导出而导致其他下游依赖出现故障。在这里，是依赖 `@dcloudio/uni-h5@3.0.0-4070520250711001` 出现的故障。
 
 以下内容均为各种报错截图，可以酌情跳过不看。
 
@@ -36,6 +36,6 @@
 
 为了说明 vue-router@4.6.0 本身的问题是如何影响其他依赖的，这里已提供在 uniapp 框架语境下的最小使用例子了。
 
-根据昨天的[更新日志](https://github.com/vuejs/router/blob/main/packages/router/CHANGELOG.md#460-2025-10-14)，vue-router 在 4.6.0 版本内使用了 tsup 来打包项目。这可能会导致缺少文件导出的情况。
+根据昨天的 [更新日志](https://github.com/vuejs/router/blob/main/packages/router/CHANGELOG.md#460-2025-10-14)，vue-router 在 4.6.0 版本内使用了 tsup 来打包项目。这可能会导致缺少文件导出的情况。
 
 本案例提供了最少的依赖，以便说明 vue-router@4.6.0 影响了其他的下游依赖。**没有向后兼容**。

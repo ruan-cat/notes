@@ -2,9 +2,9 @@
 
 <!-- 尝试配置algolia -->
 
-目前我正在使用`@vuepress/plugin-docsearch`来为我的网站提供搜索功能。按照教程要求，我在`algolia`内申请并获取到相应的 `indexName`、`appId` 和 `apiKey`。
+目前我正在使用 `@vuepress/plugin-docsearch` 来为我的网站提供搜索功能。按照教程要求，我在 `algolia` 内申请并获取到相应的 `indexName`、`appId` 和 `apiKey`。
 
-在`vuepress2`的`docs/.vuepress/config.ts`配置文件内，我是这样使用这些值的：
+在 `vuepress2` 的 `docs/.vuepress/config.ts` 配置文件内，我是这样使用这些值的：
 
 ```ts
 import { defineUserConfig } from "vuepress";
@@ -132,7 +132,7 @@ export default defineUserConfig({
 }
 ```
 
-报错内容称我的`appId`是错误的。截至目前，我的爬虫是可以每天获取新的数据的，但是实际使用的时候，这个插件在请求网络接口时就报错。
+报错内容称我的 `appId` 是错误的。截至目前，我的爬虫是可以每天获取新的数据的，但是实际使用的时候，这个插件在请求网络接口时就报错。
 
 问题主要集中在这一组参数配置：
 

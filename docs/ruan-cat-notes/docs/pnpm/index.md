@@ -211,7 +211,7 @@ corepack use pnpm@latest
 
 ## 升级 pnpm
 
-以下方案存在 bug，最新的，保守的解决方案[点此链接进入](../corepack/index.md)。
+以下方案存在 bug，最新的，保守的解决方案 [点此链接进入](../corepack/index.md)。
 
 ::: details
 

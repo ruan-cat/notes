@@ -119,7 +119,7 @@ zsh 是干什么的？
 
 有什么好用的插件？
 
-## 阅读`fantastic-admin`源码
+## 阅读 `fantastic-admin` 源码
 
 - https://github.com/fantastic-admin/basic
 

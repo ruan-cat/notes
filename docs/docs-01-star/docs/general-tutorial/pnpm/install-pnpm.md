@@ -42,11 +42,11 @@ corepack use pnpm@latest
 
 ## win 专业版需要额外设置解除文件名限制
 
-具体做法请[点此文章](https://notes.ruan-cat.com/bug/016-pnpm-filename-limit.html)。
+具体做法请 [点此文章](https://notes.ruan-cat.com/bug/016-pnpm-filename-limit.html)。
 
 ## win11 家庭版不推荐继续使用 pnpm
 
-win11 家庭版无法有效地在策略组里面设置`启用NTFS长路径`策略，你安装的依赖很有可能会出现文件名长度超限的情况。
+win11 家庭版无法有效地在策略组里面设置 `启用NTFS长路径` 策略，你安装的依赖很有可能会出现文件名长度超限的情况。
 
 你可以缩减项目根目录的文件名长度，尽可能减少长度，不超过 255 的限制。
 

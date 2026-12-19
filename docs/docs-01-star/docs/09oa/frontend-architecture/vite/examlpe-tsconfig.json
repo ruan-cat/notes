@@ -41,7 +41,7 @@
 	"include": [
 		"src",
 		// 导入全部的类型文件包括：
-		/** 
+		/**
 			auto-imports.d.ts
 			components.d.ts
 			typed-router.d.ts

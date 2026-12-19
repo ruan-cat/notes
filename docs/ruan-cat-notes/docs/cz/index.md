@@ -38,7 +38,7 @@ pnpm i -D commitizen cz-git
 
 注意 `path` 要写 `node_modules/cz-git` 这种**相对路径**，而不是裸模块名 `"cz-git"`。commitizen 会先定位 git 仓库根，再从仓库根解析这个相对路径，命中**项目本地**安装的 cz-git；裸模块名则会让 commitizen 从它自身的安装位置（全局环境）查找，在 pnpm 12 的全局隔离布局下必然失败，详见 [bug-with-pnpm12](./bug-with-pnpm12.md)。
 
-`.czrc` 放在哪个工作目录都可以，在嵌套文件夹的情况下，在你的`主要工作目录`内新建文件即可。但如果该目录不是 git 仓库根（例如 monorepo 子包），相对路径要以 git 仓库根为基准书写。
+`.czrc` 放在哪个工作目录都可以，在嵌套文件夹的情况下，在你的 `主要工作目录` 内新建文件即可。但如果该目录不是 git 仓库根（例如 monorepo 子包），相对路径要以 git 仓库根为基准书写。
 
 :::
 

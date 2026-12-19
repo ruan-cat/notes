@@ -5,7 +5,7 @@
 
 ## 安装 Microsoft C++ 生成工具
 
-按照[官网](https://www.rust-lang.org/zh-CN/tools/install)要求，首先安装[`Microsoft C++ 生成工具`](https://visualstudio.microsoft.com/zh-hans/visual-cpp-build-tools/)。
+按照 [官网](https://www.rust-lang.org/zh-CN/tools/install) 要求，首先安装 [`Microsoft C++ 生成工具`](https://visualstudio.microsoft.com/zh-hans/visual-cpp-build-tools/)。
 
 点此按钮下载。
 
@@ -87,7 +87,7 @@ $evn:RUSTUP_UPDATE_ROOT="https://mirrors.ustc.edu.cn/rust-static/rustup"
 
 ## 验证是否安装成功
 
-按照[教程](https://juejin.cn/post/7219656530235670588)，运行：
+按照 [教程](https://juejin.cn/post/7219656530235670588)，运行：
 
 ```bash
 cargo --version

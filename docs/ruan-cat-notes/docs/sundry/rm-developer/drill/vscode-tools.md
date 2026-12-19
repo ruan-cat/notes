@@ -16,7 +16,7 @@
 
 ## 整合全部的小工具
 
-钻头有很多[小工具](https://github.com/DrillUp)，他们都是文件管理的。可以做一个 vscode 插件，调用 node 提供的 api，实现对当前 vscode 工作区文件的扫描，管理，文件添加，替换等操作。
+钻头有很多 [小工具](https://github.com/DrillUp)，他们都是文件管理的。可以做一个 vscode 插件，调用 node 提供的 api，实现对当前 vscode 工作区文件的扫描，管理，文件添加，替换等操作。
 
 该插件暂定命名为 drill-mv-plugins-tools。`dmpt`。
 

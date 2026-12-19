@@ -26,7 +26,7 @@ Your current account is not eligible for Antigravity. Try signing in with anothe
 ![2026-01-20-17-37-51](https://gh-img-store.ruan-cat.com/img/2026-01-20-17-37-51.png)
 
 1. 使用 https://github.com/lbjlaq/Antigravity-Manager 提供的方案。
-2. 下载并在本机安装这款`antigravity-tools`桌面软件。添加账号后，通过这个按钮直接进入 Antigravity，下次打开 Antigravity 时，就不需要验证了。
+2. 下载并在本机安装这款 `antigravity-tools` 桌面软件。添加账号后，通过这个按钮直接进入 Antigravity，下次打开 Antigravity 时，就不需要验证了。
 
 ![2026-01-20-17-38-08](https://gh-img-store.ruan-cat.com/img/2026-01-20-17-38-08.png)
 

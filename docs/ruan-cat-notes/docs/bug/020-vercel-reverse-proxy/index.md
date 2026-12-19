@@ -1,6 +1,6 @@
 # 基于 vercel 边缘函数解决 vercel.json 配置的反向代理方案失效的新方案
 
-[之前的方案](./007-vercel-reverse-proxy.md)没用了。被迫用新的方案实现接口的反向代理。
+[之前的方案](./007-vercel-reverse-proxy.md) 没用了。被迫用新的方案实现接口的反向代理。
 
 ## 无法在生产环境内给接口实现反向代理的旧方案
 
@@ -28,13 +28,13 @@
 
 本工具之前设计时，仅仅是为了准备上传静态文件。即使用 `vc build` 命令的特点，为项目准备好 `.vercel/output/static` 文件夹，随后上传到 vercel 平台。
 
-上述方案是要求我们准备好[云函数的文件结构目录](https://github.com/vercel/examples/tree/main/build-output-api/serverless-functions)的，云函数目录要求满足 `.vercel/output/functions/index.func` 结构，目前我的工具没办法实现这个目录结构，而且识别与处理都很麻烦。
+上述方案是要求我们准备好 [云函数的文件结构目录](https://github.com/vercel/examples/tree/main/build-output-api/serverless-functions) 的，云函数目录要求满足 `.vercel/output/functions/index.func` 结构，目前我的工具没办法实现这个目录结构，而且识别与处理都很麻烦。
 
 因此，我需要新的方式准备好云函数的文件目录。
 
 ## 使用 vite-plugin-vercel 插件生成云函数目录结构
 
-很幸运能够找到这个插件，这个插件可以让 vite 项目的内容，生成出[Vercel Output API （v3）](https://vercel.com/docs/build-output-api)规范的目录结构。包括云函数。这就解决了上面的问题。
+很幸运能够找到这个插件，这个插件可以让 vite 项目的内容，生成出 [Vercel Output API （v3）](https://vercel.com/docs/build-output-api) 规范的目录结构。包括云函数。这就解决了上面的问题。
 
 ## 安装依赖 http-proxy-middleware
 
@@ -58,7 +58,7 @@ pnpm i -P http-proxy-middleware
 
 ### 云函数必须写在 `_api` 目录内
 
-按照[文档要求](https://github.com/magne4000/vite-plugin-vercel/blob/v9/packages/vercel/README.md#simple-usage)，为了避免重复构建和意外行为，需要将云函数写在 `_api` 目录内。
+按照 [文档要求](https://github.com/magne4000/vite-plugin-vercel/blob/v9/packages/vercel/README.md#simple-usage)，为了避免重复构建和意外行为，需要将云函数写在 `_api` 目录内。
 
 ::: details 文档明确要求
 

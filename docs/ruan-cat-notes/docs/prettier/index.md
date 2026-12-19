@@ -2,7 +2,7 @@
 
 ## 配置的困境
 
-这个问题很大，格式化取决于本地的 vscode 插件或配置，而不是`项目根目录下的配置文件`或`开发环境依赖包`。这个让我很坐牢。
+这个问题很大，格式化取决于本地的 vscode 插件或配置，而不是 `项目根目录下的配置文件` 或 `开发环境依赖包`。这个让我很坐牢。
 
 我希望的是，vscode 的相关格式化插件，可以自己识别项目根目录下的配置文件，识别到有 `.eslintrc` 的文件时，他就按照文件配置来做格式化。
 
@@ -28,7 +28,7 @@
 
 ## vscode + prettier + wxml
 
-在微信小程序开发中，使用`vscode`，配合`vscode`的`prettier`插件，结合一些配置，实现本地项目的格式化配置。
+在微信小程序开发中，使用 `vscode`，配合 `vscode` 的 `prettier` 插件，结合一些配置，实现本地项目的格式化配置。
 
 参考资料：[https://blog.csdn.net/HoweeGoss/article/details/125744750](https://blog.csdn.net/HoweeGoss/article/details/125744750)
 
@@ -69,7 +69,7 @@
 }
 ```
 
-至此已完成。目前点击保存即可完成对`wxml`文件的格式化。
+至此已完成。目前点击保存即可完成对 `wxml` 文件的格式化。
 
 ## 待整理的笔记
 
@@ -81,7 +81,7 @@
 
 `vue2` 的格式化行为用 `vetur` 的 `vscode` 配置实现，而不是 `prettier`。用 `vetur` 去配置 `prettier`，主动声明 `vetur` 的格式化行为为 `prettier` 即可。
 
-代码间距用`.editorconfig` 来配置，而不是 `prettier.config.js`。因为`.editorconfig` 可以同时兼容 `vsc` 和 `webstorm`。
+代码间距用 `.editorconfig` 来配置，而不是 `prettier.config.js`。因为 `.editorconfig` 可以同时兼容 `vsc` 和 `webstorm`。
 
 不使用插件 `rvest.vs-code-prettier-eslint` ，因为该插件仅仅针对于 `node` 项目，且要求项目本身安装多个依赖。被限定在 `node` 项目，而不是更多的情况
 

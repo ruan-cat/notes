@@ -13,13 +13,13 @@ https://zhuanlan.zhihu.com/p/349729620
 
 ## 安装命令
 
-根据[官网](https://pytorch.org/get-started/locally/)的要求生成的命令。
+根据 [官网](https://pytorch.org/get-started/locally/) 的要求生成的命令。
 
 ```bash
 conda install pytorch torchvision torchaudio pytorch-cuda=11.7 -c pytorch -c nvidia
 ```
 
-根据[文章](https://blog.csdn.net/didiaopao/article/details/119787139)所述，这里移除掉多余的内容：
+根据 [文章](https://blog.csdn.net/didiaopao/article/details/119787139) 所述，这里移除掉多余的内容：
 
 ```bash
 conda install pytorch torchvision torchaudio pytorch-cuda=11.7
@@ -41,7 +41,7 @@ PackagesNotFoundError: The following packages are not available from current cha
 
 https://anaconda.org
 
-根据[文章](https://blog.csdn.net/weixin_45552562/article/details/109668589)的做法：
+根据 [文章](https://blog.csdn.net/weixin_45552562/article/details/109668589) 的做法：
 
 ```bash
 conda config --append channels conda-forge
@@ -76,9 +76,9 @@ UnsatisfiableError:
 
 尝试了很多方式更改。目前卡在这里。就是安装不成功。
 
-### 尝试更换命令-2
+### 尝试更换命令 -2
 
-根据[参考资料](https://www.bilibili.com/video/BV1S5411X7FY?p=26)，自己写 conda 安装命令如下：
+根据 [参考资料](https://www.bilibili.com/video/BV1S5411X7FY?p=26)，自己写 conda 安装命令如下：
 
 #### pytorch 2.0.1
 
@@ -88,7 +88,7 @@ conda install pytorch torchvision torchaudio pytorch-cuda=11.8 -c https://mirror
 
 #### pip 增加指定镜像
 
-上述命令仍旧非常缓慢，这里考虑使用[网课](https://www.bilibili.com/video/BV1S5411X7FY?p=27)所述的 pip3 来完成：
+上述命令仍旧非常缓慢，这里考虑使用 [网课](https://www.bilibili.com/video/BV1S5411X7FY?p=27) 所述的 pip3 来完成：
 
 ```bash
 pip3 install torch torchvision torchaudio --index-url https://download.pytorch.org/whl/cu118
@@ -96,7 +96,7 @@ pip3 install torch torchvision torchaudio --index-url https://download.pytorch.o
 
 #### pip 本地安装
 
-pip3 仍旧出现错误。接下来参考本地安装。根据[教程](https://blog.csdn.net/qq_45704942/article/details/114647667)在 conda 环境内 pip3 指定安装相对路径文件。
+pip3 仍旧出现错误。接下来参考本地安装。根据 [教程](https://blog.csdn.net/qq_45704942/article/details/114647667) 在 conda 环境内 pip3 指定安装相对路径文件。
 
 经过版本确定，下载此文件。[torch-2.0.1+cu118-cp38-cp38-win_amd64.whl](https://download.pytorch.org/whl/cu118/torch-2.0.1%2Bcu118-cp38-cp38-win_amd64.whl)。
 
@@ -128,7 +128,7 @@ ERROR: No matching distribution found for typing-extensions
 Could not fetch URL https://mirrors.ustc.edu.cn/pypi/web/simple/pip/: There was a problem confirming the ssl certificate: HTTPSConnectionPool(host='mirrors.ustc.edu.cn', port=443): Max retries exceeded with url: /pypi/web/simple/pip/ (Caused by SSLError(SSLEOFError(8, 'EOF occurred in violation of protocol (_ssl.c:1131)'))) - skipping
 ```
 
-根据[教程](https://blog.csdn.net/MRMOUNTAI/article/details/111544211)写的命令：
+根据 [教程](https://blog.csdn.net/MRMOUNTAI/article/details/111544211) 写的命令：
 
 ```bash
 conda install --use-local D:\dev-evn\anaconda\pkgs\torch-2.0.1+cu118-cp38-cp38-win_amd64.whl
@@ -183,7 +183,7 @@ looking for, navigate to
 and use the search bar at the top of the page.
 ```
 
-根据[教程](https://zhuanlan.zhihu.com/p/107487229)，新的命令为：
+根据 [教程](https://zhuanlan.zhihu.com/p/107487229)，新的命令为：
 
 - [Anaconda Prompt 切换路径/工作目录](https://blog.csdn.net/qq_39691492/article/details/120409839)
 

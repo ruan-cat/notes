@@ -74,7 +74,7 @@ pnpm i -g commitizen
 
 ::: tip
 
-这里推荐使用[大机场](https://bigairport-mirror.com/)提供的节点来翻墙。
+这里推荐使用 [大机场](https://bigairport-mirror.com/) 提供的节点来翻墙。
 
 :::
 
@@ -108,7 +108,7 @@ pnpm i -g commitizen
 
 ## 个人介绍环节
 
-每个人现场编辑好群公告提供的[小组信息总表](https://docs.qq.com/sheet/DTURndGZLenZzV05h)。并介绍以下信息：
+每个人现场编辑好群公告提供的 [小组信息总表](https://docs.qq.com/sheet/DTURndGZLenZzV05h)。并介绍以下信息：
 
 1. 自己的学历。在校或就业情况。
 2. 自己的 github 开源项目。
