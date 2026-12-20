@@ -1,7 +1,6 @@
 # 仅修复 Markdown 中英文和数字间距，随后由 Oxfmt 负责排版。
 [global]
 enable = ["MD089"]
-include = ["**/*.md", "**/*.markdown"]
 exclude = [
 	"**/node_modules/**",
 	"**/dist/**",
@@ -18,5 +17,6 @@ exclude = [
 	"**/.temp/**",
 	"*.drawio.svg",
 	"**/*.drawio.svg",
+	"**/*.{[mM][dD][xX],[mM][dD][oO][wW][nN],[mM][kK][dD],[mM][kK][dD][nN],[mM][dD][wW][nN],[rR][mM][dD],[qQ][mM][dD]}",
 ]
 force-exclude = true

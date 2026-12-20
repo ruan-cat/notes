@@ -42,7 +42,6 @@
 	// Auto fix
 	"editor.codeActionsOnSave": {
 		// https://oxc.rs/docs/guide/usage/linter/editors.html#use-recommended-setup-for-teams
-		"source.fixAll.oxc": "explicit",
 		"source.fixAll.rumdl": "explicit",
 		"source.organizeImports": "never"
 	},
