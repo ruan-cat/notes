@@ -31,13 +31,12 @@ jobs:
         run: pnpm install -r
 
       - name: 安装全局工具
-        run: pnpm add -g vercel @dotenvx/dotenvx tsx turbo
+        run: pnpm add -g @dotenvx/dotenvx tsx turbo
 
       - name: 检查版本
         run: |
           node -v
           pnpm -v
-          vc -v
           turbo --version
 
       - name: pnpm全局检查依赖包
