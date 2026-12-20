@@ -113,17 +113,7 @@ pnpm run clear:deps
 
 ## 🚀 部署
 
-### 部署所有站点
-
-```bash
-pnpm deploy
-```
-
-### 部署到 Vercel
-
-```bash
-pnpm run deploy-on-vercel
-```
+各站点独立部署。[个人笔记](https://ruan-cat-notes.ruan-cat.com/) 使用 Cloudflare Pages，生产分支为 `dev`，自动构建监听 `docs/ruan-cat-notes/*`。
 
 ## 🔧 Git 分支管理
 
