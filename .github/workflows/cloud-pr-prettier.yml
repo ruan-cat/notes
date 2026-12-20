@@ -110,31 +110,39 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          paths="$(mktemp)"
-          trap 'rm -f -- "$paths"' EXIT
-          git diff --name-only -z --diff-filter=ACMRT "$BASE_SHA...HEAD" > "$paths"
-          files=()
-          while IFS= read -r -d '' file; do
-            [[ -f "$file" && ! -L "$file" ]] || continue
-            case "$file" in
-              *.js|*.jsx|*.mjs|*.cjs|*.ts|*.tsx|*.mts|*.cts|*.json|*.jsonc|*.md|*.markdown|*.vue|*.html|*.toml|*.mdx|*.yaml|*.yml|*.css|*.scss|*.less)
-                files+=("$file") ;;
-            esac
-          done < "$paths"
-
-          if ((${#files[@]} == 0)); then
-            echo "PR 中没有需要 Oxfmt 处理的文件。"
-            exit 0
+          if [[ -z "${BASE_SHA}" ]] || ! git cat-file -e "${BASE_SHA}^{commit}"; then
+            echo "比较基线无效，停止格式化。"
+            exit 1
           fi
 
-          for file in "${files[@]}"; do
-            case "$file" in
-              *.md|*.markdown) pnpm exec rumdl fmt --no-cache -- "./$file" ;;
-            esac
-            pnpm exec oxfmt --write --no-error-on-unmatched-pattern -- "./$file"
-          done
+          # 把 NUL 列表直接落盘，避免进程替换吞掉 git diff 的失败状态。
+          tmp="$(mktemp -d)"
+          trap 'rm -f -- "$tmp/diff" "$tmp/paths" "$tmp/md"; rmdir -- "$tmp"' EXIT
+          git diff --name-only -z --diff-filter=ACMRT "$BASE_SHA...HEAD" > "$tmp/diff"
+          : > "$tmp/paths"
+          : > "$tmp/md"
+          while IFS= read -r -d '' file; do
+            if [[ -L "$file" || ! -f "$file" ]]; then
+              echo "跳过非普通文件"
+              continue
+            fi
+            printf './%s\0' "$file" >> "$tmp/paths"
+            lower="${file,,}"
+            if [[ "$lower" == *.md || "$lower" == *.markdown ]]; then
+              printf './%s\0' "$file" >> "$tmp/md"
+            fi
+          done < "$tmp/diff"
 
-          git --literal-pathspecs add -- "${files[@]}"
+          if [[ ! -s "$tmp/paths" ]]; then
+            echo "PR 中没有可处理的普通文件。"
+            exit 0
+          fi
+          # 只处理 PR 中的字面路径，分批执行，先完成全部 Markdown 间距修复。
+          if [[ -f .rumdl.toml && -s "$tmp/md" ]]; then
+            xargs -0 -n 64 pnpm exec rumdl fmt --no-cache -- < "$tmp/md"
+          fi
+          xargs -0 -n 64 pnpm exec oxfmt --write --no-error-on-unmatched-pattern -- < "$tmp/paths"
+          git --literal-pathspecs add --pathspec-from-file="$tmp/paths" --pathspec-file-nul
           git diff --cached --check
 
           if git diff --cached --quiet; then
