@@ -8,7 +8,7 @@ description: 编写掘金风格的技术博客文章。当用户要求撰写掘�
 ## 1. 文件位置与命名
 
 - 默认目录：`docs/ruan-cat-notes/docs/posts/`
-- 目录命名格式：`YYYY-M-D-英文短横杠描述/index.md`
+- 目录命名格式：`YY-MMDD-英文短横杠描述/index.md`
 - 示例：`26-0317-use-public-hoist-pattern-in-npmrc/index.md`
 
 ## 2. YAML Frontmatter 规范
