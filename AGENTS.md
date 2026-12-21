@@ -19,4 +19,4 @@ pnpm workspace + Turbo 文档单仓，使用 Node.js `>=24.24.0`、pnpm `12.4.1`
 - VitePress 页面出现 `<demo>`、`ClientOnly`、`vp-raw`、Element Plus 样式隔离或主题映射时，读 [客户端组件技能](.agents/skills/vitepress-client-component-usage/SKILL.md) 并遵循浏览器端验证要求。
 - 处理掘金文章或 `posts/` 下的文章时，读 [掘金写作技能](.agents/skills/write-juejin-posts/SKILL.md)。新文章默认放 `docs/ruan-cat-notes/docs/posts/`。
 - 已解决的问题见 [事故索引](docs/incidents/README.md)。新增案例使用全局 `record-bug-fix-memory` 技能，独立存档并更新索引。OpenSpec 使用全局 `openspec`，不在仓库复制技能。
-- 仅应要求创建报告，放 `docs/reports/YYYY-MM-DD-英文短横线名.md`。报告用简体中文，一级标题含日期，开头注明 Agent 工具和模型，日志块用 `log`。维护根指令时排除 `docs/reports/` 下的历史文档。
+- 仅应要求创建报告，放 `docs/reports/YY-MMDD-英文短横线名.md`。报告用简体中文，一级标题含日期，开头注明 Agent 工具和模型，日志块用 `log`。维护根指令时排除 `docs/reports/` 下的历史文档。
