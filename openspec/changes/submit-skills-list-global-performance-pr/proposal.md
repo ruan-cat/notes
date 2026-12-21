@@ -1,6 +1,6 @@
 ## Why
 
-当前本机长期任务会高频执行 `skills list -g`，用于让 AI agent 在开始工作前获取完整的全局 skills 列表。根据 `docs/reports/2026-06-07-skills-list-global-performance.md` 的实测数据，`skills@1.5.10` 在 Windows 多 Agent、Junction 大量存在的场景下会把一次全局列表命令放大到约 20 到 25 秒，表现为机器卡顿、等待时间长、长任务恢复节奏被明显拖慢。
+当前本机长期任务会高频执行 `skills list -g`，用于让 AI agent 在开始工作前获取完整的全局 skills 列表。根据 `docs/reports/26-0607-skills-list-global-performance.md` 的实测数据，`skills@1.5.10` 在 Windows 多 Agent、Junction 大量存在的场景下会把一次全局列表命令放大到约 20 到 25 秒，表现为机器卡顿、等待时间长、长任务恢复节奏被明显拖慢。
 
 本 change 的目标是用 OpenSpec 长任务方式组织一次完整开源贡献：向 `vercel-labs/skills` 提交英文 issue 和英文 PR，修复 `skills list -g` 的重复文件系统 I/O 性能瓶颈，并在完成后沉淀中文掘金文章和中文成果报告。
 

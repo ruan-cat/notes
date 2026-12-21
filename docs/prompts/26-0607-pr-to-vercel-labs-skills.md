@@ -2,11 +2,11 @@
 
 # 向 https://github.com/vercel-labs/skills 仓库 pr
 
-你的任务是，根据 `D:\code\ruan-cat\notes\docs\reports\2026-06-07-skills-list-global-performance.md` 文档的内容，克隆我的 `https://github.com/ruan-cat/skills` 仓库，我已经 fork 目标仓库 `github.com/vercel-labs/skills` 了，然后按照 `2026-06-07-skills-list-global-performance.md` 的要求，完成 issue 稿的编写，本地 fork 仓库的修改，以及最终 pr 的发布。
+你的任务是，根据 `D:\code\ruan-cat\notes\docs\reports\26-0607-skills-list-global-performance.md` 文档的内容，克隆我的 `https://github.com/ruan-cat/skills` 仓库，我已经 fork 目标仓库 `github.com/vercel-labs/skills` 了，然后按照 `26-0607-skills-list-global-performance.md` 的要求，完成 issue 稿的编写，本地 fork 仓库的修改，以及最终 pr 的发布。
 
 1. 在 `D:\code\store` 内，新建一个 `skills__ruan-cat` 文件夹，在这个文件夹内克隆我的 fork 的 `https://github.com/ruan-cat/skills`仓库。
 2. 按照 pr 的规范，在 main 分支的基础上，新建专门的分支，来完成修改。不要直接在 main 分支内做出修改，这会导致 pr 被拒绝。
-3. 根据 2026-06-07-skills-list-global-performance.md ，找到存在严重性能瓶颈的代码，并按照要求，改写代码，并发布 pr。
+3. 根据 26-0607-skills-list-global-performance.md ，找到存在严重性能瓶颈的代码，并按照要求，改写代码，并发布 pr。
    - 要求 pr 的提交必须包含必要的测试用例，确保 pr 后能够走通 `vercel-labs/skills` 仓库默认执行的 github workflow PR 自检流水线。确保提交后的 pr 能够跑通流水线，便于合并。
 4. 先编写**纯英文**的 issue 稿，在这个 issue 稿内，我要求你重点说明我的使用场景，说明清楚我目前遇到的性能瓶颈，重点说明清楚机器卡顿，缓慢的情况。并且在 issue 稿内说明清楚接下来会给出相应的 pr，来专项解决这个 issue。
    - 在动机上面，重点说明清楚我需要在本地高频执行 `skills list -g` 命令，来让我的 AI agent 清晰的，主动的获取齐全全部的全局 skills，但是该命令 `skills list -g` 速度太慢，严重影响我的开发效率。故编写该 issue 和后续的 pr 。
@@ -22,7 +22,7 @@
 ```markdown
 /goal 执行 OpenSpec 长任务：`openspec/changes/submit-skills-list-global-performance-pr`。
 
-目标：依据 `docs/prompts/2026-6-7-pr-to-vercel-labs-skills.md`、`docs/reports/2026-06-07-skills-list-global-performance.md` 和本 change 工件，完成向 `vercel-labs/skills` 提交 `skills list -g` 性能优化 issue、PR、中文掘金文章和最终报告。完成标准：`tasks.md` 全部勾选且有证据，英文 issue/PR 已发布，文章和报告已落地，strict validate 通过。
+目标：依据 `docs/prompts/26-0607-pr-to-vercel-labs-skills.md`、`docs/reports/26-0607-skills-list-global-performance.md` 和本 change 工件，完成向 `vercel-labs/skills` 提交 `skills list -g` 性能优化 issue、PR、中文掘金文章和最终报告。完成标准：`tasks.md` 全部勾选且有证据，英文 issue/PR 已发布，文章和报告已落地，strict validate 通过。
 
 启动：如有 Memorix MCP，先刷新 `D:\code\ruan-cat\notes` 会话并搜索历史。读取 `do-long-task` 的 `SKILL.md`、`AGENT_LONGTASK.md`、相关 reference，再读本 change 的 `proposal.md`、`design.md`、`specs/`、`tasks.md`、`agent-progress.md`、`agent-findings.md`。
 

@@ -56,4 +56,4 @@ npx create-cloudflare@latest
 
 ## 使用 cloudflare worker 实现域名重定向
 
-[点此阅读全文](../posts/2025-9-7-use-cloudflare-worker-redirect/index.md)。
+[点此阅读全文](../posts/25-0907-use-cloudflare-worker-redirect/index.md)。

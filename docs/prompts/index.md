@@ -141,7 +141,7 @@ claude code 的 claude 主模型作为主代理，用于新建，并向并行子
 
 ### 02
 
-1. 把你总结的产出，输出到文件 `docs\reports\2025-12-08-openspec-quickstart.md` 内。
+1. 把你总结的产出，输出到文件 `docs\reports\25-1208-openspec-quickstart.md` 内。
 2. 请你用 pnpm dlx 的方式，初始化一个 OpenSpec 流程。用中文的工具来初始化。
 3. 我需要你在仓库里补一份可复用的自定义模板示例（放 openspec/templates/），并给出一份示例 spec.md 骨架。
 
@@ -158,7 +158,7 @@ claude code 的 claude 主模型作为主代理，用于新建，并向并行子
 
 ### 调研结果理解
 
-报告在 `docs\reports\2025-12-11-uniapp-vue3-loading-animation-libraries-research.md` 内。里面的这几个库质量很差，不如自己写。
+报告在 `docs\reports\25-1211-uniapp-vue3-loading-animation-libraries-research.md` 内。里面的这几个库质量很差，不如自己写。
 
 ## 012 推荐几个使用 `@tanstack/vue-query` 的 github 仓库
 
@@ -473,7 +473,7 @@ Error [ERR_MODULE_NOT_FOUND]: Cannot find package '@prettier/plugin-oxc' importe
 
 ## 025 <!-- 已完成 --> 结合现在的记忆，对 `.npmrc` 使用 `public-hoist-pattern` 配置解决两款问题的情况，编写掘金风格文章
 
-请你在 `docs\ruan-cat-notes\docs\posts\2026-3-17-use-public-hoist-pattern-in-npmrc\index.md` 以 `.npmrc` 使用 `public-hoist-pattern` 配置解决两款依赖丢失与依赖提升的问题，为引子，编写掘金风格的博客文章。
+请你在 `docs\ruan-cat-notes\docs\posts\26-0317-use-public-hoist-pattern-in-npmrc\index.md` 以 `.npmrc` 使用 `public-hoist-pattern` 配置解决两款依赖丢失与依赖提升的问题，为引子，编写掘金风格的博客文章。
 
 yaml 配置头信息模仿 `docs\ruan-cat-notes\docs\tsx\tsx-cli-module-resolution-trap.md`
 
@@ -485,7 +485,7 @@ yaml 配置头信息模仿 `docs\ruan-cat-notes\docs\tsx\tsx-cli-module-resoluti
 
 参考格式：
 
-- `docs\ruan-cat-notes\docs\posts\2026-3-17-use-public-hoist-pattern-in-npmrc\index.md`
+- `docs\ruan-cat-notes\docs\posts\26-0317-use-public-hoist-pattern-in-npmrc\index.md`
 - `docs\ruan-cat-notes\docs\tsx\tsx-cli-module-resolution-trap.md`
 - `docs\ruan-cat-notes\docs\posts` 目录下的多款文章
 - `docs\ruan-cat-notes\docs` 目录内其他包含有 `juejin` yaml 配置的 markdown 文档。

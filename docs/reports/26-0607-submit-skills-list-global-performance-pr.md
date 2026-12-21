@@ -140,11 +140,11 @@ Socket Security: Pull Request Alerts  pass
 
 ### 6.1. 掘金文章
 
-|   项目   |                                            内容                                            |
-| :------: | :----------------------------------------------------------------------------------------: |
-| 文件路径 | `docs/ruan-cat-notes/docs/posts/2026-6-7-optimize-skills-list-global-performance/index.md` |
-|   标题   |                  `一次 skills list -g 性能优化 PR：从 20 多秒到 2 秒左右`                  |
-|   状态   |               已完成草稿，frontmatter 标记为 `TODO 编写完内容就可以直接发文`               |
+|   项目   |                                           内容                                            |
+| :------: | :---------------------------------------------------------------------------------------: |
+| 文件路径 | `docs/ruan-cat-notes/docs/posts/26-0607-optimize-skills-list-global-performance/index.md` |
+|   标题   |                 `一次 skills list -g 性能优化 PR：从 20 多秒到 2 秒左右`                  |
+|   状态   |              已完成草稿，frontmatter 标记为 `TODO 编写完内容就可以直接发文`               |
 
 文章已按“问题现象 → 定位过程 → 数据规模 → 源码瓶颈 → 优化方案 → 测试验证 → 开源 PR 复盘”组织，并保留关键数据。
 

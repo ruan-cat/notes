@@ -2,7 +2,7 @@
 
 本 change 不是单一代码补丁，而是一条完整的可恢复长任务链。用户希望后续通过 Codex `/goal` 和 `do-long-task` 执行 OpenSpec 任务，而不是直接按聊天里的 PR-first 清单推进。因此 `openspec/changes/submit-skills-list-global-performance-pr/tasks.md` 必须成为后续唯一可执行任务源。
 
-已知性能背景来自 `docs/reports/2026-06-07-skills-list-global-performance.md`：`skills@1.5.10` 的 `skills list -g` 在本机 Windows 环境中扫描 39 个全局 scope、1305 个顶层目录项和 1241 个 Junction。原实现会在 `listInstalledSkills()` 中对多 Agent 目录反复 `access()`、`readdir()` 并重复解析相同 `SKILL.md`，导致耗时约 20 到 25 秒。本地热修后，通过 `realpath(SKILL.md)` 解析缓存、每个 agent 目录一次性索引和 `--agent` filter gating，把核心命令降到约 2.2 秒。
+已知性能背景来自 `docs/reports/26-0607-skills-list-global-performance.md`：`skills@1.5.10` 的 `skills list -g` 在本机 Windows 环境中扫描 39 个全局 scope、1305 个顶层目录项和 1241 个 Junction。原实现会在 `listInstalledSkills()` 中对多 Agent 目录反复 `access()`、`readdir()` 并重复解析相同 `SKILL.md`，导致耗时约 20 到 25 秒。本地热修后，通过 `realpath(SKILL.md)` 解析缓存、每个 agent 目录一次性索引和 `--agent` filter gating，把核心命令降到约 2.2 秒。
 
 上游仓库只读核查显示：`vercel-labs/skills` 默认分支为 `main`，当前包版本为 `1.5.10`，关键源码大概率位于 `src/installer.ts`，现有相关测试包括 `tests/list-installed.test.ts` 和 `src/list.test.ts`。后续执行仍必须在克隆后的 fork 工作区重新确认当前文件状态，因为上游可能变化。
 
@@ -19,7 +19,7 @@
 **Non-Goals:**
 
 - 不在本 change 创建或维护本机 pnpm 全局安装产物热修。
-- 不把 `docs/reports/2026-06-07-skills-list-global-performance.md` 中的本机绝对路径原样大量暴露到英文 issue/PR。
+- 不把 `docs/reports/26-0607-skills-list-global-performance.md` 中的本机绝对路径原样大量暴露到英文 issue/PR。
 - 不在本仓库提交 `vercel-labs/skills` 的源码改动；源码改动属于 `D:\code\store\skills__ruan-cat` 工作区。
 - 不用固定耗时作为 CI 必须通过的断言。
 - 不在未验证的情况下把 OpenSpec task 标记为完成。

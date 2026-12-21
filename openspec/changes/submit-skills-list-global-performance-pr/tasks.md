@@ -42,10 +42,10 @@
 
 > 必须在 issue 和 PR URL 明确、上游实际改动和验证结果明确后执行，避免文章与报告写成预测性内容。
 
-- [x] [新增] `docs\ruan-cat-notes\docs\posts\2026-6-7-optimize-skills-list-global-performance\index.md` - 使用 `.claude/skills/write-juejin-posts/SKILL.md` 规范编写中文掘金文章草稿，frontmatter 包含 `juejin: TODO 编写完内容就可以直接发文` 和不超过 100 字的 `desc`
-- [x] [修改] `docs\ruan-cat-notes\docs\posts\2026-6-7-optimize-skills-list-global-performance\index.md` - 完善正文结构，按“问题现象 → 定位过程 → 数据规模 → 源码瓶颈 → 优化方案 → 测试验证 → 开源 PR 复盘”组织，保留 60 skills、39 scopes、1305 entries、1241 junctions、约 11 倍提升等关键数据
-- [x] [新增] `docs\reports\2026-06-07-submit-skills-list-global-performance-pr.md` - 编写中文最终报告，记录 OpenSpec change、issue URL、PR URL、上游改动文件、测试命令、验证结果、CI 状态、掘金文章位置和剩余风险
-- [x] [修改] `docs\reports\2026-06-07-submit-skills-list-global-performance-pr.md` - 按项目规范复核报告格式：一级标题带日期，二级和三级标题编号，Markdown 表格居中对齐，日志代码块语言使用 `log`
+- [x] [新增] `docs\ruan-cat-notes\docs\posts\26-0607-optimize-skills-list-global-performance\index.md` - 使用 `.claude/skills/write-juejin-posts/SKILL.md` 规范编写中文掘金文章草稿，frontmatter 包含 `juejin: TODO 编写完内容就可以直接发文` 和不超过 100 字的 `desc`
+- [x] [修改] `docs\ruan-cat-notes\docs\posts\26-0607-optimize-skills-list-global-performance\index.md` - 完善正文结构，按“问题现象 → 定位过程 → 数据规模 → 源码瓶颈 → 优化方案 → 测试验证 → 开源 PR 复盘”组织，保留 60 skills、39 scopes、1305 entries、1241 junctions、约 11 倍提升等关键数据
+- [x] [新增] `docs\reports\26-0607-submit-skills-list-global-performance-pr.md` - 编写中文最终报告，记录 OpenSpec change、issue URL、PR URL、上游改动文件、测试命令、验证结果、CI 状态、掘金文章位置和剩余风险
+- [x] [修改] `docs\reports\26-0607-submit-skills-list-global-performance-pr.md` - 按项目规范复核报告格式：一级标题带日期，二级和三级标题编号，Markdown 表格居中对齐，日志代码块语言使用 `log`
 
 ## 5. OpenSpec 长任务收尾任务
 

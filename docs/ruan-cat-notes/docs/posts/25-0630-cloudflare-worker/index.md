@@ -32,7 +32,7 @@ desc: TODO
 
 ::: details cloudflare worker 的报错
 
-<<< ./error-2025-6-30-01.log
+<<< ./error-25-0630-01.log
 
 :::
 

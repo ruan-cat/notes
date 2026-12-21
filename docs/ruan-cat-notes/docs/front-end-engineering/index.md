@@ -4,7 +4,7 @@
 
 ## 对应的掘金文章
 
-见 [文章](../posts/2026-3-29-front-end-engineering-toolchain/index.md)。
+见 [文章](../posts/26-0329-front-end-engineering-toolchain/index.md)。
 
 ## 参考资料
 

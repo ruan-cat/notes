@@ -26,4 +26,4 @@ hope 主题有很多基于 github page 的页面，但是这些页面都和很�
 
 ### 最新方案
 
-具体文章内容见 [此文章](../../posts/2025-9-8-use-github-workflow-deploy-github-page/index.md)，这个不再复述。
+具体文章内容见 [此文章](../../posts/25-0908-use-github-workflow-deploy-github-page/index.md)，这个不再复述。

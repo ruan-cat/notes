@@ -12,4 +12,4 @@
 
 ## 专门的博客文章
 
-[点此阅读专门对外发文的文章](../../../posts/2025-11-2-changeset-config-updateInternalDependents/index.md)。
+[点此阅读专门对外发文的文章](../../../posts/25-1102-changeset-config-updateInternalDependents/index.md)。

@@ -470,16 +470,16 @@ REVIEW_REQUIRED
 
 ```log
 article path:
-docs/ruan-cat-notes/docs/posts/2026-6-7-optimize-skills-list-global-performance/index.md
+docs/ruan-cat-notes/docs/posts/26-0607-optimize-skills-list-global-performance/index.md
 
 desc length:
 72
 
-git diff --check -- docs\ruan-cat-notes\docs\posts\2026-6-7-optimize-skills-list-global-performance\index.md
+git diff --check -- docs\ruan-cat-notes\docs\posts\26-0607-optimize-skills-list-global-performance\index.md
 passed
 
 report path:
-docs/reports/2026-06-07-submit-skills-list-global-performance-pr.md
+docs/reports/26-0607-submit-skills-list-global-performance-pr.md
 
 report first line:
 # 2026-06-07 提交 vercel-labs/skills 全局列表性能优化 PR 报告
@@ -489,7 +489,7 @@ BadTextBlocks=0
 H2Count=7
 H3Count=13
 
-git diff --check -- docs\reports\2026-06-07-submit-skills-list-global-performance-pr.md docs\ruan-cat-notes\docs\posts\2026-6-7-optimize-skills-list-global-performance\index.md
+git diff --check -- docs\reports\26-0607-submit-skills-list-global-performance-pr.md docs\ruan-cat-notes\docs\posts\26-0607-optimize-skills-list-global-performance\index.md
 passed
 ```
 
@@ -503,8 +503,8 @@ completed artifacts:
 - issue: https://github.com/vercel-labs/skills/issues/1389
 - PR: https://github.com/vercel-labs/skills/pull/1390
 - upstream commit: 566e84114094f9a65befb61ec8e1486486250ccb
-- article: docs/ruan-cat-notes/docs/posts/2026-6-7-optimize-skills-list-global-performance/index.md
-- report: docs/reports/2026-06-07-submit-skills-list-global-performance-pr.md
+- article: docs/ruan-cat-notes/docs/posts/26-0607-optimize-skills-list-global-performance/index.md
+- report: docs/reports/26-0607-submit-skills-list-global-performance-pr.md
 
 openspec validate submit-skills-list-global-performance-pr --strict
 Change 'submit-skills-list-global-performance-pr' is valid
