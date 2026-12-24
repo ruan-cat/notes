@@ -113,7 +113,7 @@ pnpm run clear:deps
 
 ## 🚀 部署
 
-各站点独立部署。[个人笔记](https://notes.ruan-cat.com/) 使用 Cloudflare Workers 静态资源托管，域名、产物目录和 404 行为见 [wrangler.toml](docs/ruan-cat-notes/wrangler.toml)。原 [Pages 站点](https://ruan-cat-notes.ruan-cat.com/) 独立保留。
+各站点独立部署。[个人笔记](https://notes.ruan-cat.com/) 使用 Cloudflare Workers 静态资源托管，域名、产物目录和 404 行为见 [wrangler.toml](docs/ruan-cat-notes/wrangler.toml)。
 
 Workers Builds 从 `dev` 分支的仓库根目录执行以下命令。手动部署时也按此顺序执行，构建成功后再上传。
 
