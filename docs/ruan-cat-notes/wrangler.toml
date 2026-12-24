@@ -1,0 +1,13 @@
+name = "ruan-cat-notes"
+compatibility_date = "2026-11-23"
+preview_urls = false
+workers_dev = false
+
+[assets]
+directory = "./docs/.vitepress/dist"
+html_handling = "auto-trailing-slash"
+not_found_handling = "404-page"
+
+[[routes]]
+pattern = "notes.ruan-cat.com"
+custom_domain = true
