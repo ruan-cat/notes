@@ -14,7 +14,7 @@
 		"docs:dev": "vitepress dev docs",
 		"build:docs": "cross-env NODE_OPTIONS=--max-old-space-size=8192 vitepress build docs",
 		"docs:preview": "vitepress preview docs",
-		"deploy": "pnpm dlx --allow-build=esbuild,workerd wrangler@4.151.1 deploy",
+		"deploy": "wrangler deploy",
 		"docs:dev-vp": "vuepress-vite dev docs --clean-cache --open",
 		"build:docs-vp": "vuepress-vite build docs",
 		"merge-sub2api-account-pool-redeem": "tsx ./docs/sundry/ai/sub2api/scripts/merge-account-pool-redeem.ts"
@@ -57,7 +57,8 @@
 		"vite-plugin-ts-alias": "^0.1.1",
 		"vitepress": "^1.6.4",
 		"vitepress-demo-plugin": "^1.5.1",
-		"vue": "^3.5.30"
+		"vue": "^3.5.30",
+		"wrangler": "4.151.1"
 	},
 	"engines": {
 		"node": ">=24.24.0"

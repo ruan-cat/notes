@@ -18,6 +18,7 @@ allowBuilds:
   simple-git-hooks: false
   unrs-resolver: true
   vue-demi: true
+  workerd: true
 
 ignoredBuiltDependencies:
   - "@vercel/speed-insights"
