@@ -19,6 +19,7 @@
 - [ ] [修改] `specs/personal-notes/spec.md` - 3.3 按作者确认的目录兼容策略和 AI 写入边界补正反例。确认每项可从读者或作者视角验证，执行 `openspec validate 26-1228-renew-personal-notes --strict`。
 - [ ] [新增] `review/26-1228-python.md` - 3.4 为 `sundry/python/` 提升至 `python/` 预演路径映射。按基线 19 份 Markdown 逐项核对新旧地址、内部层级、链接和资源，单列后续增减。确认没有目标冲突，`git/` 不动，浅尝的数据库条目仍归杂项。列出同批更新的引用、外部迁移说明和回退办法。
 - [ ] [新增] `review/26-1228-sundry.md` - 3.5 以 MySQL、Redis、Neon 和 Drizzle 演练杂项实体分组。逐项列出原路径与 `sundry/database/` 下的新路径、相关链接、资源和旧入口。检查文件树中能直接辨认四个专题，原 `sundry/index.md` 内容不丢失，不额外新建一级 `database/`。
+- [ ] [新增] `review/26-1228-sundry-ai.md` - 3.6 按设计 3.7 对照九组材料，核清 22 份 Markdown 和 61 个其他文件的归属、关联与去向。保留双语原稿及研究过程，确认 OpenSpec 留在杂项、没有新增 AI 总入口。未知归属先保留，配套数据只核对路径与数量。
 
 ## 4. 第三天 · 经审定的迁移与验收
 
