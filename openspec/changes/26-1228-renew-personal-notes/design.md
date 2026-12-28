@@ -202,6 +202,29 @@ design/
 
 建议先沿用 `vue/3/` 与 `vue/2.7/`。基线有 10 份 Vue 3 文稿和 2 份 Vue 2.7 文稿，`vue/` 与 `vue/3/` 都没有直接的 `index.md`。用侧栏和默认正文的实际阅读顺序验证，不为展示优先级单独搬动所有正文。跨版本迁移保留原出处，从 `vue/3/迁移准备.md` 串联必要的旧版背景。
 
+**生态工具**。保留 Vue 核心与周边库的区别。Vue 3 是默认阅读方向，2.7 为旧版参考，生态工具与它们并列。Nuxt 保持一级专题。跨端开发按作者投入归入杂项，两个框架与平台目录各自保留。
+
+```text
+docs/
+├── vue/
+│   ├── 3/                     默认正文
+│   ├── 2.7/                   旧版本参考
+│   └── ecosystem/             生态工具
+│       ├── vue-router/
+│       ├── vue-i18n/
+│       ├── vueuse/
+│       ├── vue-query/
+│       ├── element-plus/
+│       └── 从vue组件生成文档/
+├── nuxt/
+└── sundry/
+    └── cross-platform/        跨端开发
+        ├── uniapp/
+        └── 微信小程序/
+```
+
+六个生态专题共 25 份 Markdown 和 1 个 Vue 组件。基线 `vue/3/dialog.md` 第 15 行指向 VueUse 的弹窗示例，迁移时须改为 `../ecosystem/vueuse/TemplatePromise-and-ElDialog/index.md`，并核对同目录的演示组件。Vue Router 的双语 Issue 与 Vue Query 的两组调研保留原始关系。跨端的 14 份笔记按原内部结构归入杂项，保留 `uniapp/weixin/` 的框架操作和微信小程序原生经验各自的使用场景。
+
 ## 4. Risks / Trade-offs
 
 - **失去个人声音**。把每个独有事实、主观判断和失败尝试映射回原稿。缺一项就退回样稿，不能用文笔通顺抵消。

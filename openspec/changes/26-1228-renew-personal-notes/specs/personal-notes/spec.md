@@ -185,6 +185,17 @@ Vue 专题 MUST 以 Vue 3 作为默认阅读内容，Vue 2.7 在单独的旧版�
 - **THEN** 默认能找到 Vue 3 对应的正文，不需要先阅读 2.7 的升级记录
 - **AND** 维护老项目的读者能从标明版本的入口到达 Vue 2.7 参考区，找到原有的深度选择器笔记和升级判断
 
+#### Scenario: 从 Vue 核心笔记查找周边库
+
+- **WHEN** 读者打开 Vue 专题的「生态工具」
+- **THEN** 能从实际目录 `vue/ecosystem/` 找到 Vue Router、Vue I18n、VueUse、Vue Query、Element Plus 和组件文档生成工具
+- **AND** Vue 3 的弹窗文章仍能打开 VueUse 的交互例子，Nuxt 仍有独立一级入口
+
+#### Scenario: 偶尔维护跨端项目
+
+- **WHEN** 作者查找 uni-app 编译说明或微信小程序平台经验
+- **THEN** 两组笔记在 `sundry/cross-platform/` 下各有子目录，可以分别查阅，不加入 Vue 生态工具目录
+
 ### Requirement: Agent 自主维护专题和文章边界
 
 Agent MUST 按知识领域查找专题并自主选择归属。已有专题优先复用，缺少时可以在合适位置建立有明确名称的子目录。新建子目录不等于将专题提升到一级。同领域知识优先补充有条理的长文，不为每个命令单开短文件。
