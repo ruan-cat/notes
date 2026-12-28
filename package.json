@@ -86,7 +86,8 @@
 		"unplugin-auto-import": "^21.0.0",
 		"unplugin-vue-components": "^31.0.0",
 		"vite": "^7.0.0",
-		"vitest": "^3.2.4"
+		"vitest": "^3.2.4",
+		"wrangler": "4.151.1"
 	},
 	"engines": {
 		"node": ">=24.24.0"

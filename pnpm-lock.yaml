@@ -338,6 +338,9 @@ importers:
       vitest:
         specifier: ^3.2.4
         version: 3.2.7(@edge-runtime/vm@3.2.0)(@types/debug@4.1.13)(@types/node@24.13.4)(@vitest/ui@3.2.7)(jiti@2.7.0)(less@4.9.1(supports-color@10.2.2))(lightningcss@1.33.0)(sass@1.104.1)(supports-color@10.2.2)(terser@5.51.2)(tsx@4.23.13)(yaml@2.9.1)
+      wrangler:
+        specifier: 4.151.1
+        version: 4.151.1(@types/node@24.13.4)
 
   docs/docs-01-star:
     devDependencies:
