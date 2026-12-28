@@ -12,6 +12,8 @@
 
 **active** · `docs/ruan-cat-notes/docs/.vitepress/config.mts` 第 27、62 行分别配置顶栏和自动侧栏。首页 `docs/ruan-cat-notes/docs/index.md` 还承载快捷命令。按任务 3.1 复核三处，不能只核文件数量。
 
+**active** · 基线 `sundry/` 有 231 份 Markdown 和 87 个其他文件。`sundry/ai/sub2api/` 只有 1 份 Markdown，另有 61 个文件，顶栏和个人站 4 个测试文件引用其路径。任务 2.1 应一并核对依赖，避免仅凭篇数判断专题投入或随意搬动。
+
 ## 4. 外发记录分布在多个目录
 
 **active** · 基线 595 份 Markdown 中，28 份文档头含 `juejin` 字段，20 份为文章链接，7 份为 TODO，1 份为未知标记。其中 8 份有链接的原稿在 `posts/` 以外，分布在 `bug/`、`prettier/`、`tsx/` 和 `vercel/`。任务 2.1 逐项核对原稿用途，保留原有字段和资源。以上为仓库记录，未验证线上发布状态。
