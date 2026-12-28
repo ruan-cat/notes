@@ -53,6 +53,7 @@
 docs/
 ├── git/
 ├── python/
+├── design/
 ├── posts/
 ├── bug/
 └── sundry/
@@ -129,9 +130,38 @@ database/
 |             `LangGraph/`             |    1     |    0     |                             待讨论。编排框架的学习笔记，现有 `agents/` 主要记录云端平台                              |
 |         `agent-use-browser/`         |    1     |    0     |                              待讨论。对比多种浏览器工具，和单独的 Playwright 教程有区别                              |
 |             `ponytail/`              |    4     |    0     | 留在 `sundry/ai/ponytail/`。按研究对象查阅索引、原始提示词、Hooks 调研和 Skills 分析，不迁入 `reports/` 或 `skills/` |
-|   `open-design/`、`use-DESIGN.md`    |    3     |    0     |                                待讨论。应用实践、问题清单和视觉规范参考资料有不同用途                                |
+|   `open-design/`、`use-DESIGN.md`    |    3     |    0     |               归入一级专题「设计与审美」。通用规范和工具经验分别维护，保留原参考链接和提问记录，见 3.8               |
 |              `free.md`               |    1     |    0     |                            待讨论。涉及服务优惠与学生权益，须区分历史体验与仍然有效的信息                            |
 |              `index.md`              |    1     |    0     |                                 待讨论。现有简介引用 `free.md`，随最终归属复核该链接                                 |
+
+### 3.8 设计与审美
+
+作者明确会长期收集设计规范、作品和审美经验。个人站新增一级专题 `design/`，显示名为「设计与审美」。首页提供按风格查资料和按创作场景找实践两种阅读方式。下列七个文件夹同级，`design-md/` 是 `guidelines/` 的子目录。有材料再建，不为补齐结构创建空页面。
+
+```text
+design/
+├── index.md             设计与审美的入口
+├── foundations/         视觉基础，构图、色彩、字体、层级与动效
+├── styles/              风格与审美，作品观察、个人偏好和正反例
+├── guidelines/          设计规范，把审美要求写成可复用的规则
+│   └── design-md/       DESIGN.md 写法、案例和参考资料
+├── web/                 前端界面、组件、大屏和交互
+├── posters/             海报、封面与宣传物料
+├── games/               游戏界面、美术方向和视觉反馈
+└── tools/               Open Design、Figma 等工具的使用经验
+```
+
+**现有三份材料的建议落点**（路径相对于个人站的 `docs/`）。本表用于预演，尚未移动原稿。
+
+|                  当前路径                   |                    计划位置                    |                                内容处理                                |
+| :-----------------------------------------: | :--------------------------------------------: | :--------------------------------------------------------------------: |
+|          `sundry/ai/use-DESIGN.md`          |     `design/guidelines/design-md/index.md`     |      保留原说明和来源链接作为第一条资料，不推断尚未核实的帖子内容      |
+|      `sundry/ai/open-design/index.md`       |      `design/tools/open-design/index.md`       | 保留应用实践。经审阅后把通用规范整理到上面的规范页，从工具笔记链接回去 |
+| `sundry/ai/open-design/question-prompts.md` | `design/tools/open-design/question-prompts.md` |      原始问题和已询问标记跟随工具保留，不把问题改写成已验证的结论      |
+
+**归类示例**。同一张像素风游戏海报，如果收藏理由是喜欢像素字和有限色板，就在 `styles/` 记录出处、喜欢的细节与反例。后来实际尝试标题排版时再在 `posters/` 写实践，做背包界面时再在 `games/` 写选中反馈。两篇都引用原来的风格记录。只有可复用的规则才进入 `guidelines/`。收一张图不自动生成多篇文章，AI 不能替作者虚构喜好。
+
+技术实现保留原来的阅读场景。例如 `sundry/big-screen/index.md` 的设计稿参考和 `playwright/index.md` 的视觉检查清单，可以从设计专题链接过去。涉及视觉设计也不自动搬走整篇技术文档。
 
 ## 4. Risks / Trade-offs
 
