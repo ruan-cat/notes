@@ -14,6 +14,8 @@
 
 **active** · 基线 `sundry/` 有 231 份 Markdown 和 87 个其他文件。`sundry/ai/sub2api/` 只有 1 份 Markdown，另有 61 个文件。顶栏、`docs/ruan-cat-notes/package.json` 第 20 行和个人站 4 个测试文件引用原路径。任务 3.6 核对依赖及相关维护说明，不能仅凭文章或文件数量判断专题投入。
 
+**active** · `vitepress-sidebar@1.40.0` 的两种最小样本均会把 `history/` 列入侧栏。沿用当前预设选项并向 `excludeByGlobPattern` 追加 `**/history/**` 后，主文仍可见，历史条目消失。该试验只测菜单生成。任务 3.1 须另验附件能构建、打开并返回主文，且不误伤已有内容。
+
 ## 4. 外发记录分布在多个目录
 
 **active** · 基线 595 份 Markdown 中，28 份文档头含 `juejin` 字段，20 份为文章链接，7 份为 TODO，1 份为未知标记。其中 8 份有链接的原稿在 `posts/` 以外，分布在 `bug/`、`prettier/`、`tsx/` 和 `vercel/`。任务 2.1 逐项核对原稿用途，保留原有字段和资源。以上为仓库记录，未验证线上发布状态。
