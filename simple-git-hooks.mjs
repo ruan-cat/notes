@@ -14,7 +14,9 @@ export default {
 	 */
 	"commit-msg": 'pnpm exec commitlint --edit "${1}"',
 	// 文档站包含可运行的教程示例，提交时只读取根配置。
-	"pre-commit": "GIT_NOGLOB_PATHSPECS=1 pnpm exec lint-staged --config ./lint-staged.config.js --concurrent false",
+	// 共享钩子可能被尚未接入的旧分支调用；当前分支误删脚本时仍须失败。
+	"pre-commit":
+		"if test -f scripts/check-links.mjs || git cat-file -e HEAD:scripts/check-links.mjs 2>/dev/null; then node scripts/check-links.mjs; fi && GIT_NOGLOB_PATHSPECS=1 pnpm exec lint-staged --config ./lint-staged.config.js --concurrent false",
 
 	/**
 	 * [可选，默认关闭] post-commit：只恢复本次提交里「内容相同、仅行尾不同」的文件。
