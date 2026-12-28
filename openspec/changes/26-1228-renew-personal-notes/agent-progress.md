@@ -8,6 +8,7 @@
 - 作者已定：根包和个人站各一对 Before / After 附注标签，共四个，详见设计 5.1。现在只写方案，不打标签、不改版本。改造前后两个目标提交均待实际核对。
 - 作者已定：一级目录反映个人投入。保留 `git/` 及内部路径，Python 计划提升至 `python/`。浅尝的数据库知识仍归 `sundry/`。设计 3.5 的 PostgreSQL 目录树仅演示成熟后的组织方式。
 - 杂项用实际文件夹分组，数据库示例见设计 3.3 和任务 3.5。已定目录的引用由 Agent 同批改为新路径，外部使用者据迁移说明更新，不逐条询问旧址兼容。
-- 不建 AI 总目录、菜单或大标签。高频使用不代表值得长期投入，OpenSpec 两篇仍归杂项。按设计 3.7 继续讨论 `sundry/ai/` 各组材料，再讨论历史附件。
+- 不建 AI 总目录、菜单或大标签。三种 CLI 配套工具归入 `ai-cli/tools/`。OpenSpec、sub2api 和 Ponytail 留在原处，保留直达入口、双语原稿与上下文。按对象查阅调研，不因报告体裁自动迁移到 `reports/`。
+- 作者计划长期收集设计与审美资料，单独规划设计目录。设计资料的归属、未定材料及历史附件继续讨论。
 - 已核验：`openspec validate 26-1228-renew-personal-notes --strict` 通过。四类规划工件齐备，尚未验证实施效果。
 - 恢复时核对工作树归属、实际 HEAD 和本目录状态，运行 `openspec status --change 26-1228-renew-personal-notes --json`。先读 [设计](design.md) 和 [规格](specs/personal-notes/spec.md)，按作者反馈继续。
