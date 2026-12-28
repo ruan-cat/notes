@@ -24,7 +24,7 @@
 - [ ] [新增] `review/26-1228-intake.md` - 3.2 用 PostgreSQL 演练无专题、零星提及、已有查询长文、独立领域、Django 联用五种情况。再输入重复和纠正材料。对照设计 3.4 核查 Agent 的选址和分篇理由、来源、默认送审差异及拒绝后的状态。关闭原对话试读，确认能独立复习，且没有为单个命令制造碎片。
 - [ ] [修改] `specs/personal-notes/spec.md` - 3.3 按作者确认的目录兼容策略和 AI 写入边界补正反例。确认每项可从读者或作者视角验证，执行 `openspec validate 26-1228-renew-personal-notes --strict`。
 - [ ] [新增] `review/26-1228-python.md` - 3.4 为 `sundry/python/` 提升至 `python/` 预演路径映射。按基线 19 份 Markdown 逐项核对新旧地址、内部层级、链接和资源，单列后续增减。确认没有目标冲突，`git/` 不动，浅尝的数据库条目仍归杂项。列出同批更新的引用、外部迁移说明和回退办法。
-- [ ] [新增] `review/26-1228-sundry.md` - 3.5 以 MySQL、Redis、Neon 和 Drizzle 演练杂项实体分组。逐项列出原路径与 `sundry/database/` 下的新路径、相关链接、资源和旧入口。检查文件树中能直接辨认四个专题，原 `sundry/index.md` 内容不丢失，不额外新建一级 `database/`。
+- [ ] [新增] `review/26-1228-sundry.md` - 3.5 以 MySQL、Redis、Neon 和 Drizzle 演练杂项实体分组。逐项列出原路径与 `sundry/database/` 下的新路径、相关链接、资源和旧入口。再用 Axios 演练从一级回到杂项，逐项比对原有类型处理案例。保留 `sundry/index.md` 的正文，不额外新建一级 `database/`。
 - [ ] [新增] `review/26-1228-sundry-ai.md` - 3.6 按设计 3.7 双向核对九组材料的 22 份 Markdown 和 61 个其他文件。预演三种工具的 8 份文档进入 `ai-cli/tools/`，核对 CCS 双语材料和相对链接。确认 sub2api 直达入口和依赖、Ponytail 四份原稿、OpenSpec 版本关联均保留，不增加 AI 总入口。配套数据只核对路径与数量。
 - [ ] [新增] `review/26-1228-design.md` - 3.7 按设计 3.8 预演「设计与审美」入口和三份原稿的去向。逐项核对来源、工具实践、通用规范与原始问题。用同一份风格资料演练跨场景引用，验证只有一份主记录且不产生空目录。
 - [ ] [新增] `review/26-1229-vue.md` - 3.8 对照设计 3.12 核对 Vue 核心 12 篇的默认与旧版路径。逐项预演 6 个生态目录的 25 份 Markdown、1 个组件，以及跨端分组的 14 份笔记。核对弹窗示例的来源、目标和实际交互，双语 Issue、原始调研与 Nuxt 入口均不得丢失。
