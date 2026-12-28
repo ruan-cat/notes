@@ -18,6 +18,7 @@
 - [ ] [新增] `review/26-1228-intake.md` - 3.2 用 PostgreSQL 演练无专题、零星提及、已有查询长文、独立领域、Django 联用五种情况。再输入重复和纠正材料。对照设计 3.4 核查 Agent 的选址和分篇理由、来源、默认送审差异及拒绝后的状态。关闭原对话试读，确认能独立复习，且没有为单个命令制造碎片。
 - [ ] [修改] `specs/personal-notes/spec.md` - 3.3 按作者确认的目录兼容策略和 AI 写入边界补正反例。确认每项可从读者或作者视角验证，执行 `openspec validate 26-1228-renew-personal-notes --strict`。
 - [ ] [新增] `review/26-1228-python.md` - 3.4 为 `sundry/python/` 提升至 `python/` 预演路径映射。按基线 19 份 Markdown 逐项核对新旧地址、内部层级、链接和资源，单列后续增减。确认没有目标冲突，`git/` 不动，浅尝的数据库条目仍归杂项。先审阅旧入口与回退方案，再展开实际移动任务。
+- [ ] [新增] `review/26-1228-sundry.md` - 3.5 以 MySQL、Redis、Neon 和 Drizzle 演练杂项实体分组。逐项列出原路径与 `sundry/database/` 下的新路径、相关链接、资源和旧入口。检查文件树中能直接辨认四个专题，原 `sundry/index.md` 内容不丢失，不额外新建一级 `database/`。
 
 ## 4. 第三天 · 经审定的迁移与验收
 
