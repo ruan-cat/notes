@@ -11,6 +11,10 @@ on:
     branches:
       - dev
 
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  queue: max
+
 jobs:
   tester:
     runs-on: ubuntu-latest
