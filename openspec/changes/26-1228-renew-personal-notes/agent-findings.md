@@ -19,3 +19,7 @@
 ## 4. 外发记录分布在多个目录
 
 **active** · 基线 595 份 Markdown 中，28 份文档头含 `juejin` 字段，20 份为文章链接，7 份为 TODO，1 份为未知标记。其中 8 份有链接的原稿在 `posts/` 以外，分布在 `bug/`、`prettier/`、`tsx/` 和 `vercel/`。任务 2.1 逐项核对原稿用途，保留原有字段和资源。以上为仓库记录，未验证线上发布状态。
+
+## 5. 最近修改时间的数据来源
+
+**active** · 本地执行 `git rev-parse --is-shallow-repository` 返回 `true`。根 README 指向 Workers Builds，GitHub CI 的 `fetch-depth: 0` 不能证明生产构建也能看到完整历史。任务 2.6 先对照构建环境与已知提交，核对缺失历史、批量改名和内容更新的差别，不能使用检出时间冒充更新时间。
