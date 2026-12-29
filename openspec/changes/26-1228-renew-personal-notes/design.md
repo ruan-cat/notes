@@ -286,6 +286,14 @@ archived: true
 
 **核对原稿和引用。** `corepack/index.md` 与 `corepack/not-use-corepack-for-pnpm12.md` 分别保留，两篇都要显示归档提示。前者引用的两份日志和两份 JSON 配置随文保留。`bug/013-corepack-key/index.md` 是单独的转引页，保留原位置和叙述。先核对目标分支已修正的相对链接，再统一更新它与 `pnpm/index.md`、`nvm-desktop/index.md` 中的目标。保留 `pnpm/node-project-assign-pkg-manager.md` 的历史背景，不能让读者误把旧步骤当成当前前置条件。
 
+### 3.16 前端工程化保留项目选型的来龙去脉
+
+作者会继续在一级 `front-end-engineering/` 记录项目里如何搭配工具。以提交流程为例，入口保留选择 Git 钩子、暂存区检查和提交信息检查的原因，以及两份实际引用的脚本。单个工具的具体用法按需互链。继续从原入口访问 `posts/26-0329-front-end-engineering-toolchain/` 的独立文章，不把外发稿并入项目笔记。
+
+作者主要把 Turbo 作为项目工程方案的一部分。将 `turbo/` 下的安装、任务调度、远程缓存三份笔记及配套示例整体放进 `front-end-engineering/turbo/`，保持内部相对位置。保留使用远程缓存的初衷与当时部署环境的限制。目录调整不触发归档。
+
+**两份同名示例必须各自对应原稿。** 基线中 `turbo/turbo.json.md` 与 `bug/017-turbo-persistent/index.md` 都引用相邻的 `turbo.example.json`，Git 文件内容不同。前者随专题移动，后者和 `package.example.json` 留在 017。只验证文件名或链接可打开仍可能展示错误示例，必须与对应原文件逐一比对。另保留 `bug/001-turbo-pkg-pattern/` 和 `bug/023-turbo-pkg-pattern/` 各自的原稿与附属材料。
+
 ## 4. Risks / Trade-offs
 
 - **失去个人声音**。把每个独有事实、主观判断和失败尝试映射回原稿。缺一项就退回样稿，不能用文笔通顺抵消。

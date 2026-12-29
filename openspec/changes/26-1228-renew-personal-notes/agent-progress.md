@@ -1,7 +1,8 @@
 # 当前交接
 
 - 当前围绕 2.3 讨论目录，尚在首轮提案审阅，任务分支 `task-notes-renewal-c75ccdcf`，起点 `dev@b924ccd4`。
-- 当前按 [目录讨论地图](review/26-1229-directory-map.md) 打磨范围，作者希望充分讨论，未进入试点实施。三天为首轮协作周期，0/23 项实施完成。没有修改站点内容、迁移目录或创建标签。
+- 当前按 [目录讨论地图](review/26-1229-directory-map.md) 打磨范围，作者希望充分讨论，未进入试点实施。三天为首轮协作周期，0/24 项实施完成。没有修改站点内容、迁移目录或创建标签。
+- 前端工程化保留一级，持续记录多种工具的选型与配合。Turbo 整组归入 `front-end-engineering/turbo/`，独立排障原稿和同名示例分别保留，见设计 3.16。
 - Node.js 和 pnpm 各保留一级。npm、nvm-desktop、nvm 与 Corepack 归 `sundry/node-tools/`。仅 Corepack 经作者明确决定归档，两篇分别用 `archived: true`。Agent 不自主判断归档。见设计 3.15 和任务 3.9。
 - 三份短稿并成一篇「前端常见业务」，先分四节，内容长起来再拆。待核实的线索与疑问保留，详见设计 3.13。
 - CSS 与 Playwright 各自保留一级。Sass 归杂项前端工具。`demo/` 原位保留、可看可用。未来如迁往 Common，作者另行安排，不在本次实施。

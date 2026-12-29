@@ -182,6 +182,12 @@ Agent MUST 仅按作者明确确认的范围执行归档。每篇获准归档的
 - **THEN** 从一级 `python/` 能找到原专题各篇内容，保留专题内相对层级和原有材料
 - **AND** 其他仍处于浅尝阶段的专题保留在 `sundry/`
 
+#### Scenario: 从项目工程方案查到 Turbo 配置
+
+- **WHEN** 读者从一级 `front-end-engineering/` 查找项目选型、任务调度与远程缓存
+- **THEN** 可在 `front-end-engineering/turbo/` 阅读 Turbo 实践，仍能从原位置访问独立排障文与外发稿
+- **AND** 调度笔记与长时间运行任务排障文各自展示原来引用的配置，同名示例不会互相替代
+
 #### Scenario: 已有成熟的 Git 专题
 
 - **WHEN** 整理现有工具和技术笔记
