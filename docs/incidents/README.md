@@ -16,6 +16,12 @@
 - 适用场景：在 WorkBuddy 中配置 stdio MCP（如 memorix）后，出现 `MCP error -32000: Connection closed` 且子进程因 Node ABI 不匹配或 `NODE_OPTIONS` 不兼容而崩溃。
 - 关键约束：在 `~/.workbuddy/mcp.json` 中显式指定兼容的 `node.exe` 绝对路径，清空不兼容的全局 `NODE_OPTIONS`；修改配置后若主线程未重新加载，可临时添加不影响 server hash 的字段触发 `refreshAndSync`。
 
+### 1.3. Nuxt 贡献站 Vercel 函数运行时依赖缺失（2026-12-30）
+
+- 详细案例：[26-1230-contributions-runtime-closure.md](./26-1230-contributions-runtime-closure.md)
+- 适用场景：部署成功后贡献接口返回 500，Octokit 缺分页插件或 dotenvx 间接缺少 mimic-fn。
+- 关键约束：按导入方区分生产依赖和本地工具，分别验证仓库外的独立函数和生产接口。
+
 ## 2. 项目例外
 
 只有用户明确要求同步根指令时才更新 `AGENTS.md`、`CLAUDE.md` 或 `GEMINI.md`。
