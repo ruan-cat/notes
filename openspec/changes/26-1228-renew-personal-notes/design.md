@@ -294,6 +294,18 @@ archived: true
 
 **两份同名示例必须各自对应原稿。** 基线中 `turbo/turbo.json.md` 与 `bug/017-turbo-persistent/index.md` 都引用相邻的 `turbo.example.json`，Git 文件内容不同。前者随专题移动，后者和 `package.example.json` 留在 017。只验证文件名或链接可打开仍可能展示错误示例，必须与对应原文件逐一比对。另保留 `bug/001-turbo-pkg-pattern/` 和 `bug/023-turbo-pkg-pattern/` 各自的原稿与附属材料。
 
+### 3.17 Vite 与 TypeScript 各自保留一级
+
+作者计划在 `vite/` 继续积累构建、开发服务器和插件实践。`typescript/` 维护语言和类型知识、编译器配置以及单仓组织方式。项目里的选型理由从前端工程化进入，按需链接到这两个专题。
+
+例如查看项目引用和路径别名两种组织方式，从 `typescript/tsconfig.json-in-monorepo.md` 进入。要把别名用于具体的构建工具，则查看 `vite/alias/index.md` 及其配置示例。两个入口各回答一个问题，保留各自的上下文。
+
+基线的四份 Vite 笔记配有五个其他文件。别名和代理笔记直接引入四份配置或类型示例，另有 `vite/rolldown-vite/error-001.log` 与过渡期试用记录相邻。核对时同时检查引用与文件树。保留 2025-06-25 的试用条件，不能把当时的失败当作今天的结论。
+
+**tsx 降低层级，保留使用经验。** 作者曾经高强度使用 tsx，目前仍常用，预计新增研究很少。建议把 `tsx/index.md` 的工具介绍和仓库链接并入 `node/run-ts.md`，保留作者在 2025-01-27 观望 Node 直接执行 TypeScript 的环境背景。旧判断不能替代今天的建议。用法页链接到 `tsx/tsx-cli-module-resolution-trap.md`，这份外发排障稿和 `posts/25-0906-use-tsx-enhance-performance/index.md` 都保留原地址。检查实际侧栏，不能为消除一个目录而搬走外发稿。
+
+**Pont 是一次调研。** 作者确认将 `typescript/pont.md` 放到杂项的接口工具分组，拟用 `sundry/api-tools/pont.md`。保留从 Java 导出前端类型的设想和三条资料。原稿没有给出接入结果，不能推断已经采用。Pont 和 tsx 都不归档。
+
 ## 4. Risks / Trade-offs
 
 - **失去个人声音**。把每个独有事实、主观判断和失败尝试映射回原稿。缺一项就退回样稿，不能用文笔通顺抵消。
