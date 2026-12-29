@@ -23,3 +23,7 @@
 ## 5. 最近修改时间的数据来源
 
 **active** · 本地执行 `git rev-parse --is-shallow-repository` 返回 `true`。根 README 指向 Workers Builds，GitHub CI 的 `fetch-depth: 0` 不能证明生产构建也能看到完整历史。任务 2.6 先对照构建环境与已知提交，核对缺失历史、批量改名和内容更新的差别，不能使用检出时间冒充更新时间。
+
+## 6. 单独打开归档文章
+
+**active** · 基线 595 份 Markdown 中有 52 份带 YAML 文件头，未发现顶层 `archived` 键。两篇 Corepack 原稿均无文件头。用 `gray-matter@4.0.3` 对两篇内存副本分别加入 `archived: true` 后，能读取布尔值，原正文不变。此结果只验证解析。任务 3.9 需另验直达第二篇时的可见提示、已有元数据的保留和转引页的状态，不能仅检查专题首页。

@@ -1,6 +1,6 @@
 # 当前交接
 
-- 阶段为首轮提案审阅，任务分支 `task-notes-renewal-c75ccdcf`，起点 `dev@b924ccd4`。
+- 当前围绕 2.3 讨论目录，尚在首轮提案审阅，任务分支 `task-notes-renewal-c75ccdcf`，起点 `dev@b924ccd4`。
 - 当前按 [目录讨论地图](review/26-1229-directory-map.md) 打磨范围，作者希望充分讨论，未进入试点实施。三天为首轮协作周期，0/23 项实施完成。没有修改站点内容、迁移目录或创建标签。
 - Node.js 和 pnpm 各保留一级。npm、nvm-desktop、nvm 与 Corepack 归 `sundry/node-tools/`。仅 Corepack 经作者明确决定归档，两篇分别用 `archived: true`。Agent 不自主判断归档。见设计 3.15 和任务 3.9。
 - 三份短稿并成一篇「前端常见业务」，先分四节，内容长起来再拆。待核实的线索与疑问保留，详见设计 3.13。
@@ -20,4 +20,4 @@
 - 作者已定：主文只留一句提示和链接，历史附件保存在同一专题内，侧栏突出主文。普通笔记试读用任务 1.3 的 pnpm 升级样本。独立排障文章及外发稿不作拆分样本。
 - 讨论进度与实施进度分开。55 个含 Markdown 的一级目录逐行核对，另列根首页、配套目录与杂项直接子项。按地图第 4 节逐个确认决定，不把范围盘点当作全站内容验收。
 - 已核验：`openspec validate 26-1228-renew-personal-notes --strict` 通过。样本设计与停止条件见设计 3.9，尚未验证站点实施效果。
-- 恢复时核对工作树归属、实际 HEAD 和本目录状态，运行 `openspec status --change 26-1228-renew-personal-notes --json`。先读 [设计](design.md) 和 [规格](specs/personal-notes/spec.md)，按作者反馈继续。
+- 恢复时先读 [交接说明](handoff.md)。先沿目录地图 2.4 继续工程专题访谈。作者同意开始试点后，从 1.1 的只读对照开始。
