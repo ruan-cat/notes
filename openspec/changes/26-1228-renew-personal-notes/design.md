@@ -372,6 +372,12 @@ ESLint、Prettier 的日常经验分别放在 `front-end-engineering/code-qualit
 - `vue-i18n/index.md`、`sundry/iconify/index.md`、`sundry/rust/index.md`、`sundry/twoslash/index.md` 暂留原样。迁移试点逐个展示从侧栏进入后看到的标题、相邻或下层材料与返回路径，再决定是否改动。试点前不写导读、不合并或替换正文。
 - `sundry/python/kaggle/index.md` 只有标题，没有其他材料。将 Kaggle 学习意图列入 Python 主文的「待补充」候选，随 Python 提升预演 `python/index.md` 中的位置。先核对题意和去向，作者审阅前保留原页，不补写未经证实的学习经历。
 
+### 3.22 GitHub 与 Git 并列
+
+作者会长期积累 GitHub Actions、开源协作与 Issue 经验。`github/` 和 `git/` 保留为两个一级入口。查阅参与过的问题从 `github/my-issue/index.md` 进入，查找 Git 本身的克隆和差异操作仍从 `git/` 进入。涉及发布时可引用 `release/` 中已有的发包实践，不因使用 Actions 就复制一份操作指南。
+
+基线 `github/` 有 9 份 Markdown。Desktop 的更新故障和 Copilot 的权限、上下文资料各自审阅，一级入口的决定不授权改写或归档这些原稿。antfu 发版调研与 Vue Query 下另有三份名为 `github-copilot.md` 的报告，保留各自的研究背景，不能按名称并入产品说明。
+
 ## 4. Risks / Trade-offs
 
 - **失去个人声音**。把每个独有事实、主观判断和失败尝试映射回原稿。缺一项就退回样稿，不能用文笔通顺抵消。

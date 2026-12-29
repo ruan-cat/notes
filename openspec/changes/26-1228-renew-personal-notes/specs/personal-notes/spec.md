@@ -242,6 +242,12 @@ Agent MUST 仅按作者明确确认的范围执行归档。每篇获准归档的
 - **THEN** Kaggle 的学习意图随 Python 主文待补充小节送审，作者审阅前保留原页
 - **AND** Vue I18n、Iconify、Rust 与 Twoslash 的入口原样保留到目录迁移试点，逐个展示效果后再决定，不自动写导读
 
+#### Scenario: 从 GitHub 查找开源协作经验
+
+- **WHEN** 作者补充 GitHub Actions 或参与 Issue 的经验
+- **THEN** 能从与 `git/` 并列的一级 `github/` 进入并找到相应材料
+- **AND** Git 通用操作仍从原专题查找，不把平台相关工具或同名调研稿自动合并
+
 #### Scenario: 已有成熟的 Git 专题
 
 - **WHEN** 整理现有工具和技术笔记
