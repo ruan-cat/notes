@@ -367,7 +367,10 @@ ESLint、Prettier 的日常经验分别放在 `front-end-engineering/code-qualit
 |       `uniapp/vscode/settings.json.md`        | uni-app 的 VS Code 设置 |
 |             `vscode/07.工作区.md`             |       工作区配置        |
 
-另五份是 `index.md`。Vue I18n、Iconify、Rust 和 Twoslash 已有相邻或下层材料，Kaggle 目录目前只有标题。入口用途需要单独判断。未发现普通相对链接指向它们，也不能据此认定没有侧栏入口或外部书签。
+另五份是 `index.md`，作者分别确认以下处理方式。没有检出普通相对入链，也不能据此认定没有侧栏入口或外部书签。
+
+- `vue-i18n/index.md`、`sundry/iconify/index.md`、`sundry/rust/index.md`、`sundry/twoslash/index.md` 暂留原样。迁移试点逐个展示从侧栏进入后看到的标题、相邻或下层材料与返回路径，再决定是否改动。试点前不写导读、不合并或替换正文。
+- `sundry/python/kaggle/index.md` 只有标题，没有其他材料。将 Kaggle 学习意图列入 Python 主文的「待补充」候选，随 Python 提升预演 `python/index.md` 中的位置。先核对题意和去向，作者审阅前保留原页，不补写未经证实的学习经历。
 
 ## 4. Risks / Trade-offs
 

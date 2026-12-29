@@ -2,7 +2,7 @@
 
 - 当前围绕 2.3 讨论目录，尚在首轮提案审阅，任务分支 `task-notes-renewal-c75ccdcf`，起点 `dev@b924ccd4`。
 - 当前按 [目录讨论地图](review/26-1229-directory-map.md) 打磨范围，作者希望充分讨论，未进入试点实施。三天为首轮协作周期，0/29 项实施完成。没有修改站点内容、迁移目录或创建标签。
-- ESLint 与 Prettier 归工程化，继续维护。cz 只归档用法页。四份只有题目的普通文件拟归入所属专题待补充小节，保留原页待审，见设计 3.20 和 3.21。
+- ESLint 与 Prettier 归工程化，继续维护。cz 只归档用法页。四份普通题目和 Kaggle 拟归入所属专题待补充小节，保留原页待审。另四个标题入口原样保留到迁移试点逐个看，见设计 3.20 和 3.21。
 - 前端工程化保留一级，持续记录多种工具的选型与配合。Turbo 整组归入 `front-end-engineering/turbo/`，独立排障原稿和同名示例分别保留，见设计 3.16。
 - `vite/` 与 `typescript/` 各保留一级。TypeScript 语言和单仓 tsconfig 配置一起维护。Vite 记录构建、开发服务器与插件实践，见设计 3.17。tsx 日常用法降低层级，外发稿原位保留。Pont 归杂项接口工具，两者均不归档。
 - Node.js 和 pnpm 各保留一级。npm、nvm-desktop、nvm 与 Corepack 归 `sundry/node-tools/`。该组仅 Corepack 经作者明确决定归档，两篇分别用 `archived: true`。Agent 不自主判断归档。见设计 3.15 和任务 3.9。
