@@ -17,6 +17,7 @@
 - **个人归档**。只有作者能决定哪些文章或专题结束维护。Agent 按确认范围逐篇写入 YAML 文件头 `archived: true`，标明历史用途并保留原稿可读。作者已确认 Corepack 两篇、Apifox 三篇、Changesets 发布流程 v1 至 v3 三篇、cz 用法一篇及 GitHub Desktop、GitHub Copilot 各一篇归档，接口工具组内的 Pont 仍可继续补充。降到杂项、长期没有更新或上游调整都不能代替作者决定。
 - **按用途划分专题**。一级 `doc-sites/` 收纳文档建站经验，VitePress 继续维护，VuePress 五篇归档。一级 `vscode/` 保留编辑器实践和未来插件开发经验。前端工程化聚焦项目构建、代码质量、提交与工具协作。
 - **游戏开发**。新设一级 `game-dev/`，按项目保留合作经历与配套材料，灵感独立积累。Steam 移盘和 Vue 练习留在杂项。
+- **语言与运行时**。JavaScript 与 TypeScript 并列，Rust、Nitro 各升为一级。Vue CLI 旧工具四篇经作者确认归档，迁移到 Vite 的文章继续维护。
 - **发包与版本发布**。新增一级 `release/`，以发布实践为主线，收纳 Changesets、Relizy、变更日志和 antfu 发版调研。归档只改变维护状态，Changesets 四代流程保持并列。
 - **目录层级**。一级专题体现作者已经投入或明确打算长期投入的领域。`git/` 保持原位，Python 计划从 `sundry/python/` 提升到 `python/`。保留 `sundry/` 长期收纳浅尝和零散研究，用实际文件夹简单分组。例如 MySQL、Redis、Neon 和 Drizzle 归入 `sundry/database/`。一级 `front-end-engineering/` 记录跨工具选型与配合，Turbo 作为工程实践放在该专题内。
 - **AI 相关材料**。AI 已是日常开发方式，既有专题保留各自入口，不增加一级 `ai/`、总菜单或统一大标签。`sundry/ai/` 是过去暂存待分类内容的地方，按实际用途逐组处理。常用但没有持续研究需求的 OpenSpec 仍归杂项。
