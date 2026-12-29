@@ -53,7 +53,7 @@
 |   `从vue组件生成文档/`    |    2     |  0   | 入口已定 |            归入 vue/ecosystem/，与 Vue 核心和文档站框架区分。             |
 |         `uniapp/`         |    7     |  0   | 入口已定 |      归入 sundry/cross-platform/uniapp/，保留项目配置和平台子目录。       |
 |       `微信小程序/`       |    7     |  0   | 入口已定 |         归入 sundry/cross-platform/微信小程序/，与 uni-app 并列。         |
-|      `前端常见业务/`      |    2     |  0   | 入口已定 |              承接四份原稿，维护一篇五节主文，详见设计 3.13。              |
+|      `前端常见业务/`      |    2     |  0   | 入口已定 |              承接五份原稿，维护一篇五节主文，详见设计 3.13。              |
 | `development-experience/` |    1     |  0   | 入口已定 |    防重复点击和请求竞态并入「前端常见业务」，保留已有经验和待解问题。     |
 |         `axios/`          |    1     |  0   | 入口已定 | 整篇移至 `sundry/frontend-tools/axios/`，保留类型处理案例，不再单设一级。 |
 
@@ -168,7 +168,7 @@ Python 提升，四个数据库专题在杂项内成组。AI 材料见设计 3.7
 
 ### 3.5 视觉实现与常见业务（25 份 Markdown，1 个其他文件）
 
-区分具体实现与设计原则，关联代码及演示一起看。
+本组 25 篇中 23 篇去向已定，Iconify 两篇原位待定。唯一配套组件随 js-xlsx 留在原处。见设计 3.31。
 
 `amap/`、`animate.css/`、`big-screen/`、`day.js/`、`echarts/`、`element-ui/`、`iconify/`、`js-xlsx/`、`lodash/`、`mock.js/`、`swiper/`、`vue导入静态资源.md`、`vue开发中的数据格式变化/`、`很多依赖包总是有vue版本.md`、`@uni-ku-root/`、`excel/`、`performance/`。
 

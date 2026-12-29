@@ -90,7 +90,7 @@ Agent MUST 仅按作者明确确认的范围执行归档。每篇获准归档的
 
 ### Requirement: 外发稿与专项排障文章保持独立
 
-重构 MUST 沿用 `posts/` 及其原有入口管理外发文章。已有独立排障文章和外发稿 MUST 保留原文、发布记录与配套资源。除作者单独批准的 PixiJS 报告外，原路径保持不变。知识专题可链接原稿，不得因内容相近而自动拆分、搬迁或合并原稿。
+重构 MUST 沿用 `posts/` 及其原有入口管理外发文章。已有独立排障文章和外发稿 MUST 保留原文、发布记录与配套资源。除作者单独批准的 PixiJS 报告和 `@uni-ku-root` 复现稿外，原路径保持不变。知识专题可链接原稿，不得因内容相近而自动拆分、搬迁或合并原稿。
 
 #### Scenario: 从演示页找到 PixiJS 移植故障
 
@@ -308,6 +308,13 @@ Agent MUST 仅按作者明确确认的范围执行归档。每篇获准归档的
 - **WHEN** 读者查找 JavaScript、TypeScript、Rust 和 Nitro
 - **THEN** 四个专题都可从一级进入，JavaScript 不因更新较少而嵌套或归档
 - **AND** 在 Vue 旧工具区能分别识别四篇归档记录与可继续维护的 Vite 迁移文，不能把入口状态套到整组
+
+#### Scenario: 回查旧组件和业务示例
+
+- **WHEN** 读者打开 Vue 生态和前端常见业务
+- **THEN** 能区分已归档的 Element UI 七篇和继续维护的 Element Plus，动态表格两版仍可阅读
+- **AND** 可以找到数据转换思路、页面体验优化以及原址可用的 Excel 导入演示
+- **AND** 能在 `bug/` 读到完整的 `@uni-ku-root` 复现，Swiper 与 Mock.js 原址归档，Iconify 未被连带移动
 
 #### Scenario: 已有成熟的 Git 专题
 
