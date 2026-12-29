@@ -269,8 +269,13 @@ Agent MUST 仅按作者明确确认的范围执行归档。每篇获准归档的
 #### Scenario: 两个建站专题降低层级后分别维护
 
 - **WHEN** Agent 收到新的 VitePress 实践或读者查找 VuePress 旧资料
-- **THEN** 可在前端工程化继续补充 VitePress，在杂项建站工具中逐篇辨认五份已归档的 VuePress 原稿
+- **THEN** 可在 `doc-sites/vitepress/` 继续补充实践，在 `doc-sites/vuepress/` 逐篇辨认五份已归档的原稿
 - **AND** 跨框架问题仍属历史记录，不给 VitePress 或独立 JSDoc 笔记添加归档标记
+
+#### Scenario: 记录编辑器插件开发实践
+
+- **WHEN** 作者新增 VS Code 扩展开发经验
+- **THEN** 从一级 `vscode/` 进入，不能因使用前端技术就并入前端工程化
 
 #### Scenario: 已有成熟的 Git 专题
 

@@ -415,15 +415,19 @@ vercel/deployment/
 
 ### 3.24 建站框架的层级和维护状态
 
-作者预计 VitePress 还会积累很多内容，但不需要一级入口。按委托拟用 `front-end-engineering/vitepress/`，保留七份原稿的相对结构，包括 Sugarat、Teek 的主题经验、两篇独立故障记录和插件问题的中英文稿。迁移前逐篇核对独立排障稿的原址保护要求，冲突时先保留原址并从新专题链接。
+作者确认文档建站独立为一级 `doc-sites/`，按建站用途查找。`doc-sites/vitepress/` 继续维护，保留七份原稿的相对结构，包括 Sugarat、Teek 的主题经验、两篇独立故障记录和插件问题的中英文稿。迁移前逐篇核对独立排障稿的原址保护要求，冲突时先保留原址并从新专题链接。
 
-VuePress 归杂项建站工具，拟用 `sundry/site-tools/vuepress/`。作者明确归档原目录的全部五篇，保留正文、原问题和相对层级。每篇各加 `archived: true`，不按文件名推断其他专题的状态。
+VuePress 并列放在 `doc-sites/vuepress/`。作者明确归档原目录的全部五篇，保留正文、原问题和相对层级。每篇各加 `archived: true`，不按文件名推断其他专题的状态。
 
 - `index.md` 和 `vuepress+jsdoc.md` 保留框架和 JSDoc 联用经验。
 - `vuepress-theme-hope/issue.md` 和 `vuepress-theme-hope/vuepress-theme-hope.md` 保留主题资料与问题。
 - `issue-.md` 保留在 VitePress 中使用 VuePress 的 importCodePlugin 这一历史问题，不因提及 VitePress 就改作现行指南。
 
 单独的 `sundry/jsdoc/index.md`、站点配置目录 `.vitepress/` 和 `.vuepress/` 不在这次归档范围。
+
+### 3.25 VS Code 与前端工程化的边界
+
+作者保留一级 `vscode/`，未来可能增加插件开发经验，有材料时再建相应子目录。基线有 22 份 Markdown 和 5 份配套文件，内部结构仍待审。编辑器设置、插件使用和扩展开发从编辑器查找。前端工程化保留 Turbo、代码质量与 cz 等直接服务项目流程的内容。仅因前端开发时用到某工具，不能把它整个划入工程化。
 
 ## 4. Risks / Trade-offs
 
