@@ -380,6 +380,39 @@ ESLint、Prettier 的日常经验分别放在 `front-end-engineering/code-qualit
 
 作者明确今后不再使用 GitHub Copilot，另行确认在原址归档 `github/github-copilot/index.md`。单篇标记 `archived: true`，向读者说明个人停用决定。保留当年的申领入口、权限资料及关于开源资格与上下文功能的疑问，不把历史线索作为现行资格承诺。antfu 发版调研与 Vue Query 下另有三份名为 `github-copilot.md` 的报告，保留各自的研究背景，不能按名称并入产品说明。
 
+### 3.23 Cloudflare 和 Vercel 分别长期维护
+
+作者确认两个平台各自保留一级。Cloudflare 依作者选择按 Workers 与邮箱分组，平台首页保留原位。
+
+```text
+cloudflare/
+├── index.md
+├── workers/
+│   ├── migrate-from-pages-to-workers.md
+│   └── wrangler/
+└── email/
+    ├── domain-mail/
+    └── cloudflare_temp_email/
+```
+
+域名邮箱文章、一个 Vue 组件与三个 TypeScript 文件一起迁移。原页既直接导入组件又用演示块引用它，试点时从两个入口核对渲染和交互，不复制邮箱数据。
+
+作者委托 Agent 安排 Vercel 内部层级。建议以 `vercel/deployment/` 收纳下面七份笔记，预览部署和单仓实践都能从部署场景找到。其他路径暂留原处。
+
+```text
+vercel/deployment/
+├── disable-vercel-preview-deployments.md
+├── use-github-actions-deploy-monorepo.md
+└── use-github-actions-deploy-vercel-project/
+    ├── index.md
+    ├── 1.md
+    ├── 2.md
+    ├── 3.md
+    └── 4.md
+```
+
+保留自定义域名需求、当时的项目限制和四种方案的场景。现成 Action、CLI、Turbo 配合 CLI、自写工具仍并列，不凭编号自动归档或断言最后一篇普遍适用。Nitro 外发稿、反向代理入口及其引用的两篇独立排障稿保持原址。基线模拟移动 Cloudflare 八项、Vercel 七项，788 个目标路径互不冲突，实际导航、链接及浏览器效果仍待验。
+
 ## 4. Risks / Trade-offs
 
 - **失去个人声音**。把每个独有事实、主观判断和失败尝试映射回原稿。缺一项就退回样稿，不能用文笔通顺抵消。

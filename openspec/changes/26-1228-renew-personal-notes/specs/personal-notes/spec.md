@@ -260,6 +260,12 @@ Agent MUST 仅按作者明确确认的范围执行归档。每篇获准归档的
 - **THEN** 原址可见归档提示和作者不再使用该工具的说明，申领线索与未解问题保留历史背景
 - **AND** 本次不标记三份同名模型报告，GitHub Actions 与开源协作笔记仍可补充
 
+#### Scenario: 按平台查找部署和邮箱经验
+
+- **WHEN** 读者从并列的 Cloudflare 和 Vercel 入口查找实践
+- **THEN** 能在 `cloudflare/workers/` 查到迁移与 Wrangler，在 `cloudflare/email/` 查到两种邮箱经验并使用原有组件
+- **AND** Vercel 的四种工作流实践能分别阅读，原有外发稿和独立排障文章仍能从原址访问
+
 #### Scenario: 已有成熟的 Git 专题
 
 - **WHEN** 整理现有工具和技术笔记
