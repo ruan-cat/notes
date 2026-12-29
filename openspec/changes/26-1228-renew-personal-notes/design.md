@@ -350,6 +350,25 @@ v4 是作者标明的现行记录。重新提供操作建议前仍应核实当�
 
 **检查目录之间的引用。** 以基线上的 Markdown 行内链接和文件引入做路径预演，四组共 25 份 Markdown 和 5 个配套文件。初查涉及 23 处可定位的本地引用，其中 9 处目标需调整。包括六份调研报告到 v4、联动升级笔记到独立外发稿、`bug/009-github-workflow-NODE_AUTH_TOKEN/index.md` 转引到 v4，以及 `todo/index.md` 到调研入口。实施前再查导航、锚点及其他引用语法，不能把这次预演的数字当作固定上限。
 
+### 3.20 代码质量和提交流程
+
+ESLint、Prettier 的日常经验分别放在 `front-end-engineering/code-quality/eslint/` 和 `front-end-engineering/code-quality/prettier/`。作者预计未来约半年仍会增加使用经验。这个预期没有截止效力，之后也不得自动归档。保留迁往 Oxlint 的背景。`eslint/struggle-with-eslint/` 的四份配置跟随引用它们的原文，不能按配置文件名拆散。Prettier 插件误诊的外发复盘留在原地址，另有 `issue2.md` 的成功和失败对照，独立核对其用途。
+
+作者明确将 `cz/index.md` 移到 `front-end-engineering/cz/index.md` 并单独标记 `archived: true`。从工程化提交流程链接到此页，保留初始化和个人封装经验。`cz/bug-with-pnpm12.md` 留在原址，仍可补充。用法页的两处相对链接都应改指 `../../cz/bug-with-pnpm12.md`，不把归档状态传给排障稿。
+
+### 3.21 只有标题的文稿
+
+基线 595 份 Markdown 去掉文件头与空行后，9 份只剩一级标题。以下四个普通文件保留题意，拟在各自所属专题的「待补充」小节中列出。先给作者看原路径、原题、拟放位置和前后对照，审阅前保留原页面。不能代写个人经历或转入 `todo/`。
+
+|                    原文件                     |          题意           |
+| :-------------------------------------------: | :---------------------: |
+| `eslint/front-end-engineering-with-eslint.md` |  前端工程化中的 ESLint  |
+|  `sundry/window/window10系统常用的快捷键.md`  |  Windows 10 常用快捷键  |
+|       `uniapp/vscode/settings.json.md`        | uni-app 的 VS Code 设置 |
+|             `vscode/07.工作区.md`             |       工作区配置        |
+
+另五份是 `index.md`。Vue I18n、Iconify、Rust 和 Twoslash 已有相邻或下层材料，Kaggle 目录目前只有标题。入口用途需要单独判断。未发现普通相对链接指向它们，也不能据此认定没有侧栏入口或外部书签。
+
 ## 4. Risks / Trade-offs
 
 - **失去个人声音**。把每个独有事实、主观判断和失败尝试映射回原稿。缺一项就退回样稿，不能用文笔通顺抵消。
