@@ -413,6 +413,18 @@ vercel/deployment/
 
 保留自定义域名需求、当时的项目限制和四种方案的场景。现成 Action、CLI、Turbo 配合 CLI、自写工具仍并列，不凭编号自动归档或断言最后一篇普遍适用。Nitro 外发稿、反向代理入口及其引用的两篇独立排障稿保持原址。基线模拟移动 Cloudflare 八项、Vercel 七项，788 个目标路径互不冲突，实际导航、链接及浏览器效果仍待验。
 
+### 3.24 建站框架的层级和维护状态
+
+作者预计 VitePress 还会积累很多内容，但不需要一级入口。按委托拟用 `front-end-engineering/vitepress/`，保留七份原稿的相对结构，包括 Sugarat、Teek 的主题经验、两篇独立故障记录和插件问题的中英文稿。迁移前逐篇核对独立排障稿的原址保护要求，冲突时先保留原址并从新专题链接。
+
+VuePress 归杂项建站工具，拟用 `sundry/site-tools/vuepress/`。作者明确归档原目录的全部五篇，保留正文、原问题和相对层级。每篇各加 `archived: true`，不按文件名推断其他专题的状态。
+
+- `index.md` 和 `vuepress+jsdoc.md` 保留框架和 JSDoc 联用经验。
+- `vuepress-theme-hope/issue.md` 和 `vuepress-theme-hope/vuepress-theme-hope.md` 保留主题资料与问题。
+- `issue-.md` 保留在 VitePress 中使用 VuePress 的 importCodePlugin 这一历史问题，不因提及 VitePress 就改作现行指南。
+
+单独的 `sundry/jsdoc/index.md`、站点配置目录 `.vitepress/` 和 `.vuepress/` 不在这次归档范围。
+
 ## 4. Risks / Trade-offs
 
 - **失去个人声音**。把每个独有事实、主观判断和失败尝试映射回原稿。缺一项就退回样稿，不能用文笔通顺抵消。

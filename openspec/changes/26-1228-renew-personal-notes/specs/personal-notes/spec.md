@@ -266,6 +266,12 @@ Agent MUST 仅按作者明确确认的范围执行归档。每篇获准归档的
 - **THEN** 能在 `cloudflare/workers/` 查到迁移与 Wrangler，在 `cloudflare/email/` 查到两种邮箱经验并使用原有组件
 - **AND** Vercel 的四种工作流实践能分别阅读，原有外发稿和独立排障文章仍能从原址访问
 
+#### Scenario: 两个建站专题降低层级后分别维护
+
+- **WHEN** Agent 收到新的 VitePress 实践或读者查找 VuePress 旧资料
+- **THEN** 可在前端工程化继续补充 VitePress，在杂项建站工具中逐篇辨认五份已归档的 VuePress 原稿
+- **AND** 跨框架问题仍属历史记录，不给 VitePress 或独立 JSDoc 笔记添加归档标记
+
 #### Scenario: 已有成熟的 Git 专题
 
 - **WHEN** 整理现有工具和技术笔记
