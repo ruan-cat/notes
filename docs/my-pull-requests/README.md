@@ -70,3 +70,18 @@ This project is inspired by [Anthony Fu](https://github.com/antfu)'s [releases.a
 - 生产优先级高于缓存策略。像 ISR 这类配置一旦让排障链路变复杂，应该先回退到最朴素、最稳定的方案，先保证线上能正常访问，再回头评估缓存和增量更新策略是否值得重新引入。
 - Nuxt 项目的类型检查不能只看 `vue-tsc`。这次 `vue-tsc` 已通过，但 `nuxi typecheck` 仍然能抓出 `useSeoMeta` 写法、模板内直接访问 `window`、以及模板中直接调用 `useTimeAgo` 这类 Nuxt 上下文相关错误，所以发布前应至少执行一次 `pnpm exec nuxi typecheck`。
 - 后续新增 ISR、payload、图标或 SSR 容错相关配置时，建议优先在 Windows 本地执行一次完整的 `pnpm run build:vercel`，并额外验证“无 token / 错 token / 接口失败”时首页是否仍能正常打开，而不是只跑 `nuxi dev` 或普通 `build`。
+
+## 8. 贡献接口回归验证
+
+在仓库根目录运行。第一条验证测试本身，第二条构建并搬运函数，第三条从仓库外的临时副本导入路由，最后一条只读请求生产站。
+
+```sh
+node --test docs/my-pull-requests/scripts/check-contributions.cases.mjs
+pnpm run build:docs:my-pr
+node docs/my-pull-requests/scripts/check-contributions.mjs artifact
+node docs/my-pull-requests/scripts/check-contributions.mjs production
+```
+
+dev 的 CI 复用全站构建结果，搬运后检查根目录 `.vercel/output/functions/__fallback.func`。绝对链接、悬空链接和越出函数的链接会失败。若 Nitro 调整了路由输出路径，先核对最终产物再更新检查入口。
+
+GitHub 收到贡献站的 Vercel 生产部署成功事件后，运行 `Contributions production smoke`。也可在 Actions 手动触发。它检查固定生产域名、HTTP 200、账号 `ruan-cat` 及每条 PR 的结构，允许空列表。失败时按 [事故记录](../incidents/26-1230-contributions-runtime-closure.md) 核对该次部署的函数日志。

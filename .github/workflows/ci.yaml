@@ -54,3 +54,9 @@ jobs:
 
       - name: turbo并发打包全部子项目
         run: pnpm run ci
+
+      - name: 验证贡献站测试用例和搬运后的独立函数
+        run: |
+          node --test docs/my-pull-requests/scripts/check-contributions.cases.mjs
+          pnpm --filter @ruan-cat-docs/my-pull-requests run move-vercel-output-to-root
+          node docs/my-pull-requests/scripts/check-contributions.mjs artifact

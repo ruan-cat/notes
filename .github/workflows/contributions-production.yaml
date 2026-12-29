@@ -1,0 +1,29 @@
+name: Contributions production smoke
+
+on:
+  deployment_status:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  contributions:
+    if: >-
+      github.event_name == 'workflow_dispatch' ||
+      (github.event.deployment_status.state == 'success' &&
+      github.event.deployment.creator.login == 'vercel[bot]' &&
+      github.event.deployment.environment == 'Production' &&
+      startsWith(github.event.deployment_status.environment_url, 'https://notes-my-pull-requests-') &&
+      endsWith(github.event.deployment_status.environment_url, '-ruancat-projects.vercel.app'))
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version: "24.24.0"
+      - name: 检查贡献站生产接口
+        run: node docs/my-pull-requests/scripts/check-contributions.mjs production
