@@ -306,6 +306,18 @@ archived: true
 
 **Pont 是一次调研。** 作者确认将 `typescript/pont.md` 放到杂项的接口工具分组，拟用 `sundry/api-tools/pont.md`。保留从 Java 导出前端类型的设想和三条资料。原稿没有给出接入结果，不能推断已经采用。Pont 和 tsx 都不归档。
 
+### 3.18 接口工具的归档范围
+
+作者转向全栈开发后，个人工作中减少了来回传递接口文档的环节。作者决定将 Apifox 接入与导出经验降到 `sundry/api-tools/`，并明确归档以下三篇。说明当年的协作背景及后来停用这套流程的原因，不据此评价产品对其他团队是否适用。
+
+|                        原稿                         |     在 `sundry/api-tools/` 下的拟定位置      |                   保留的内容                    |
+| :-------------------------------------------------: | :------------------------------------------: | :---------------------------------------------: |
+|                `apifox/mcp/index.md`                |            `apifox/mcp/index.md`             |      用 MCP 读取接口文档的目的和当时的环境      |
+|      `sundry/shixinde-apifox-swagger/index.md`      |      `shixinde-apifox-swagger/index.md`      | 从 Apifox 导出 Swagger 并生成 TypeScript 的用途 |
+| `sundry/shixinde-apifox-swagger/issue/001/index.md` | `shixinde-apifox-swagger/issue/001/index.md` | `operationId` 重复的故障、处理经过和原日志引用  |
+
+每篇独立标记 `archived: true` 并展示归档提示。导出工具自带的 001 记录按作者指定随工具整体保留，`issue/001/error.log` 仍在原稿旁，核对原文件和相对引用，不能将日志复制进正文。此次归档只覆盖表中三篇，不涉及 `mcp/`、同组的 `pont.md` 和其他仅提及 Apifox 的笔记。试读时从组外直达 001，再从同组打开 Pont，确认两篇状态可区分。
+
 ## 4. Risks / Trade-offs
 
 - **失去个人声音**。把每个独有事实、主观判断和失败尝试映射回原稿。缺一项就退回样稿，不能用文笔通顺抵消。

@@ -64,6 +64,12 @@ Agent MUST 仅按作者明确确认的范围执行归档。每篇获准归档的
 - **THEN** 只标记获准的文章，其他文件的状态保持原样，不给未确认的文章批量补字段
 - **AND** 工具成熟、个人投入减少和上游停止随附分发均不能独立触发归档
 
+#### Scenario: 同一个接口工具分组中只有部分笔记归档
+
+- **WHEN** 作者确认归档 Apifox 的 MCP 接入、Swagger 导出与 `operationId` 排障三篇，Pont 只调整位置
+- **THEN** 三篇各自可见归档提示和 `archived: true`，可从排障记录找到保留的日志
+- **AND** 同在 `sundry/api-tools/` 的 Pont 仍可补充，不给整个分组或其他 MCP 笔记添加标记
+
 #### Scenario: 新材料与归档经历重叠
 
 - **WHEN** Agent 收到新的 pnpm 环境资料，查到作者已归档的 Corepack 记录

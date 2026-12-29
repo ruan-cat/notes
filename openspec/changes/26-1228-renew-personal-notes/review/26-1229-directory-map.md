@@ -8,9 +8,9 @@
 
 | 讨论范围 | 一级内容目录 | Markdown | 其他 |
 | :------: | :----------: | :------: | :--: |
-| 入口已定 |      37      |   236    |  45  |
+| 入口已定 |      38      |   237    |  45  |
 | 局部已谈 |      5       |   287    | 104  |
-| 尚未讨论 |      13      |    71    |  18  |
+| 尚未讨论 |      12      |    70    |  18  |
 |   合计   |      55      |   594    | 167  |
 
 - **入口已定** 只表示作者明确了这个入口的角色。条目仍要单独审阅，不能据此批量改写。
@@ -102,12 +102,12 @@ Node.js 和 pnpm 各保留一级。成熟工具与已归档经验的去向见设
 
 ### 2.6 编辑器、助手与工具
 
-哪些已经有独立入口，哪些内容跨工具重复？沿用已确认的直接入口，再核对 VS Code 和 API 工具等边界。
+Apifox 经验归杂项并按作者指定范围归档。VS Code 和扩展的查找方式仍待讨论。
 
 |       一级项        | Markdown | 其他 | 讨论范围 |                   决定或尚未解答的内容                    |
 | :-----------------: | :------: | :--: | :------: | :-------------------------------------------------------: |
 |      `vscode/`      |    22    |  5   | 尚未讨论 |      编辑器、扩展、代码片段及不同开发场景如何组织。       |
-|      `apifox/`      |    1     |  0   | 尚未讨论 |     目前是连接 MCP 的单篇资料，查找时从哪个产品进入。     |
+|      `apifox/`      |    1     |  0   | 入口已定 |     归杂项接口工具，与导出工具共三篇，作者确认归档。      |
 |      `ai-cli/`      |    32    |  6   | 入口已定 | 保留 CLI 入口，接收三组配套工具。各产品内部仍需逐项复核。 |
 | `ai-ide-and-agent/` |    12    |  0   | 入口已定 |         保留 IDE 专题，先辨清与编辑器扩展的边界。         |
 |       `mcp/`        |    11    |  1   | 入口已定 |        保留现有入口。跨产品的 MCP 用法另查主归属。        |
@@ -140,11 +140,11 @@ Node.js 和 pnpm 各保留一级。成熟工具与已归档经验的去向见设
 
 `sundry/` 有 93 个一级子目录、12 个直接放在该目录的 Markdown 文件，另有独立的 `test.drawio.svg`。下列 10 组列出全部 105 个含 Markdown 的直接子项。分组内「其他文件」不包含这份独立 SVG。所有数量均已包含在第 2 节的杂项行中。
 
-### 3.1 已讨论的实例（47 份 Markdown，61 个其他文件）
+### 3.1 已讨论的实例（49 份 Markdown，62 个其他文件）
 
-Python 提升，四个数据库专题在杂项内成组。AI 材料见设计 3.7。nvm 与 nvm-desktop 同组，旧工具选择和 `.nvmrc` 经验保留，见设计 3.15。
+Python 提升，四个数据库专题在杂项内成组。AI 材料见设计 3.7。nvm 与 nvm-desktop 同组，旧工具选择和 `.nvmrc` 经验保留，见设计 3.15。Apifox 导出记录与日志见设计 3.18。
 
-`python/`、`mysql/`、`redis/`、`neon/`、`drizzle/`、`ai/`、`nvm/`。
+`python/`、`mysql/`、`redis/`、`neon/`、`drizzle/`、`ai/`、`nvm/`、`shixinde-apifox-swagger/`。
 
 ### 3.2 混合首页与旧摘记（2 份 Markdown，0 个其他文件）
 
@@ -170,11 +170,11 @@ Python 提升，四个数据库专题在杂项内成组。AI 材料见设计 3.7
 
 `amap/`、`animate.css/`、`big-screen/`、`day.js/`、`echarts/`、`element-ui/`、`iconify/`、`js-xlsx/`、`lodash/`、`mock.js/`、`swiper/`、`vue导入静态资源.md`、`vue开发中的数据格式变化/`、`很多依赖包总是有vue版本.md`、`@uni-ku-root/`、`excel/`、`performance/`。
 
-### 3.6 工具链、发布与文档（37 份 Markdown，1 个其他文件）
+### 3.6 工具链、发布与文档（35 份 Markdown，0 个其他文件）
 
 保留上游 Issue、调研过程、双语原稿和历史条件。
 
-`antfu-release-plan/`、`relizy/`、`automd/`、`jsdoc/`、`make-changlog.md/`、`markdown/`、`pandoc/`、`todoctor/`、`twoslash/`、`type-plus/`、`typedoc/`、`vitepress-demo-plugin-issue/`、`vp-update/`、`shixinde-apifox-swagger/`、`algolia/`、`CRLF,LF.md`、`svn/`。
+`antfu-release-plan/`、`relizy/`、`automd/`、`jsdoc/`、`make-changlog.md/`、`markdown/`、`pandoc/`、`todoctor/`、`twoslash/`、`type-plus/`、`typedoc/`、`vitepress-demo-plugin-issue/`、`vp-update/`、`algolia/`、`CRLF,LF.md`、`svn/`。
 
 ### 3.7 编辑器与开发辅助（14 份 Markdown，0 个其他文件）
 
