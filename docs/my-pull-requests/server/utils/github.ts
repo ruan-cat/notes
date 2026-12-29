@@ -1,4 +1,4 @@
-import { config as loadDotenvx } from "@dotenvx/dotenvx";
+import { createRequire } from "node:module";
 import { resolve } from "node:path";
 import { createError, type H3Event } from "h3";
 import { Octokit } from "octokit";
@@ -30,6 +30,10 @@ function loadGithubEnv() {
 		]),
 	);
 
+	// Vercel 直接使用运行时变量，只有读取本地文件时才加载 dotenvx。
+	const { config: loadDotenvx } = createRequire(import.meta.url)(
+		"@dotenvx/dotenvx",
+	) as typeof import("@dotenvx/dotenvx");
 	loadDotenvx({
 		path: envPaths,
 		quiet: true,
