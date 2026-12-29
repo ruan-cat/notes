@@ -12,7 +12,7 @@ export default defineNuxtConfig({
 	nitro: {
 		externals: {
 			// 将 Octokit 及其插件一起打包，避免 Vercel 函数在运行时缺少分页插件。
-			inline: [/(?:^|\/)@?octokit(?:\/|$)/],
+			inline: ["octokit", "@octokit/"],
 		},
 	},
 	runtimeConfig: {
