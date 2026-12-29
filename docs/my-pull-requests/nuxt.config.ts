@@ -9,6 +9,12 @@ const isVercelPreset = process.argv.includes("--preset") && process.argv.include
 export default defineNuxtConfig({
 	// https://nuxt.com/modules
 	modules: ["@nuxt/eslint", "@nuxt/ui", "@vueuse/nuxt"],
+	nitro: {
+		externals: {
+			// 将 Octokit 及其插件一起打包，避免 Vercel 函数在运行时缺少分页插件。
+			inline: [/(?:^|\/)@?octokit(?:\/|$)/],
+		},
+	},
 	runtimeConfig: {
 		githubToken: "",
 	},
