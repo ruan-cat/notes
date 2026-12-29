@@ -252,7 +252,13 @@ Agent MUST 仅按作者明确确认的范围执行归档。每篇获准归档的
 
 - **WHEN** 读者打开原地址 `github/github-desktop/index.md`
 - **THEN** 能识别归档状态，仍能读到原版本、故障反复出现的背景和完整处理经过
-- **AND** 不把这次归档扩展到 Copilot 或整个 GitHub 专题
+- **AND** 桌面客户端的归档决定不改变其他文章的维护状态
+
+#### Scenario: 停用 Copilot 后仍可查到模型调研来源
+
+- **WHEN** 读者打开 `github/github-copilot/index.md`
+- **THEN** 原址可见归档提示和作者不再使用该工具的说明，申领线索与未解问题保留历史背景
+- **AND** 本次不标记三份同名模型报告，GitHub Actions 与开源协作笔记仍可补充
 
 #### Scenario: 已有成熟的 Git 专题
 

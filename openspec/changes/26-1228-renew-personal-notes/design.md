@@ -378,7 +378,7 @@ ESLint、Prettier 的日常经验分别放在 `front-end-engineering/code-qualit
 
 基线 `github/` 有 9 份 Markdown。作者的使用习惯已经改变，今后几乎不再使用 GitHub Desktop，明确归档 `github/github-desktop/index.md`。保留原址和完整排障原文，包括当时的版本、更新后反复无法打开 VS Code 的现象和处理经过。只给该篇增加 `archived: true`，不能把当时的处理方式作为现行通用建议。
 
-Copilot 的权限和上下文笔记单独讨论。antfu 发版调研与 Vue Query 下另有三份名为 `github-copilot.md` 的报告，保留各自的研究背景，不能按名称并入产品说明。
+作者明确今后不再使用 GitHub Copilot，另行确认在原址归档 `github/github-copilot/index.md`。单篇标记 `archived: true`，向读者说明个人停用决定。保留当年的申领入口、权限资料及关于开源资格与上下文功能的疑问，不把历史线索作为现行资格承诺。antfu 发版调研与 Vue Query 下另有三份名为 `github-copilot.md` 的报告，保留各自的研究背景，不能按名称并入产品说明。
 
 ## 4. Risks / Trade-offs
 
