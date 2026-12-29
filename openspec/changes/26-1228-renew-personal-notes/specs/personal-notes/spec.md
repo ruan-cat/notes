@@ -248,6 +248,12 @@ Agent MUST 仅按作者明确确认的范围执行归档。每篇获准归档的
 - **THEN** 能从与 `git/` 并列的一级 `github/` 进入并找到相应材料
 - **AND** Git 通用操作仍从原专题查找，不把平台相关工具或同名调研稿自动合并
 
+#### Scenario: 个人停用桌面客户端后仍可回看故障
+
+- **WHEN** 读者打开原地址 `github/github-desktop/index.md`
+- **THEN** 能识别归档状态，仍能读到原版本、故障反复出现的背景和完整处理经过
+- **AND** 不把这次归档扩展到 Copilot 或整个 GitHub 专题
+
 #### Scenario: 已有成熟的 Git 专题
 
 - **WHEN** 整理现有工具和技术笔记

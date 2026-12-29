@@ -376,7 +376,9 @@ ESLint、Prettier 的日常经验分别放在 `front-end-engineering/code-qualit
 
 作者会长期积累 GitHub Actions、开源协作与 Issue 经验。`github/` 和 `git/` 保留为两个一级入口。查阅参与过的问题从 `github/my-issue/index.md` 进入，查找 Git 本身的克隆和差异操作仍从 `git/` 进入。涉及发布时可引用 `release/` 中已有的发包实践，不因使用 Actions 就复制一份操作指南。
 
-基线 `github/` 有 9 份 Markdown。Desktop 的更新故障和 Copilot 的权限、上下文资料各自审阅，一级入口的决定不授权改写或归档这些原稿。antfu 发版调研与 Vue Query 下另有三份名为 `github-copilot.md` 的报告，保留各自的研究背景，不能按名称并入产品说明。
+基线 `github/` 有 9 份 Markdown。作者的使用习惯已经改变，今后几乎不再使用 GitHub Desktop，明确归档 `github/github-desktop/index.md`。保留原址和完整排障原文，包括当时的版本、更新后反复无法打开 VS Code 的现象和处理经过。只给该篇增加 `archived: true`，不能把当时的处理方式作为现行通用建议。
+
+Copilot 的权限和上下文笔记单独讨论。antfu 发版调研与 Vue Query 下另有三份名为 `github-copilot.md` 的报告，保留各自的研究背景，不能按名称并入产品说明。
 
 ## 4. Risks / Trade-offs
 
