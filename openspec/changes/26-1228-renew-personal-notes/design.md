@@ -450,9 +450,34 @@ VuePress 并列放在 `doc-sites/vuepress/`。作者明确归档原目录的全�
 
 作者批准单独迁移 `reports/26-0203-pixi-v4-cylinder-debugging-report.md`。建议沿用原文件名，目标为 `bug/26-0203-pixi-v4-cylinder-debugging-report.md`。保留 V8 移植到 V4 时遇到的网格创建、顶点重置、缩放和居中问题及处理顺序。只移动原稿，不归档、不复制、不改其他排障稿的编号。
 
-在 `sundry/rm-developer/drill/drill-miku-pixi/index.md` 的 V4 源码旁补一句链接，示例为「圆柱为什么又变回平面？查看 PixiJS V4 移植排障记录。」目标按迁移后的实际相对位置计算。保留演示和两版源码。
+在半圆柱演示页（原 `sundry/rm-developer/drill/drill-miku-pixi/index.md`，按 3.29 迁至 `game-dev/projects/drill/drill-miku-pixi/index.md`） 的 V4 源码旁补一句链接，示例为「圆柱为什么又变回平面？查看 PixiJS V4 移植排障记录。」目标按迁移后的实际相对位置计算。保留演示和两版源码。
 
 确认没有其他材料后撤掉个人站顶层报告入口，核对侧栏和旧址迁移说明。以后专项排障文进 `bug/`，调研材料随专题。保留专题内部的 `reports/` 和仓库级 `docs/reports/`，不按目录名批量处理。
+
+### 3.29 游戏开发、项目与创作
+
+作者确定一级 `game-dev/` 长期积累游戏开发经验。游戏界面和审美仍可从 `design/games/` 引用相关案例。以下范围仅涉及个人站，其他游戏文档站保持原状。
+
+```text
+game-dev/
+├── game-inspiration/index.md
+├── projects/
+│   ├── drill/
+│   ├── gt50/
+│   ├── jyly/
+│   ├── lan-megumi/
+│   ├── lwl/
+│   ├── rfvtgbzxc/
+│   └── h5mota/
+├── cocos/
+└── rpfm战锤mod开发/
+```
+
+- `sundry/rm-developer/` 下六组合作经历按原名并列放进 `projects/`。钻头的 10 篇和 13 个配套文件整组保留，官网、问卷、管理工具与渲染实践不拆走。其余五组保留五篇原稿和 jyly 的演示组件。灵感单独保留 `game-inspiration/index.md`，有实际材料时按主题扩展。
+- `sundry/h5mota/` 两篇一起进 `projects/h5mota/`。Cocos 和战锤 Mod 各一篇，目录从杂项直接移入游戏开发。四组来源共迁移 20 篇和 14 个配套文件。
+- `sundry/steam/` 的移盘经历和 `sundry/50projects50days-vue3/` 的个人练习保持原位。保留练习入口、六篇练习和六个 Vue 组件，沿用原编号，不补造缺号内容。
+
+迁移时与 3.28 联查演示页和故障稿的最终路径。若两者分批移动，每批都从当时的页面位置重算相对链接。检查原有组件、图片、源码与页面交互，不把原始项目数据复制进审阅材料。
 
 ## 4. Risks / Trade-offs
 
