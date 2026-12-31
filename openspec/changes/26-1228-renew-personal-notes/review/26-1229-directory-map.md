@@ -180,7 +180,7 @@ Q117–Q129 见设计 3.33。18 篇中 10 篇原位保留（含 Twoslash 六篇�
 
 ### 3.7 编辑器与开发辅助（14 份 Markdown，0 个其他文件）
 
-先核对日常查找习惯，避免把相关产品全部归入一个编辑器。
+Q130–Q136 见设计 3.34。14 篇中 JetBrains 五篇（含 WebStorm）、跨端开发一篇、接口工具一篇、pnpm 一篇、VS Code 四篇、数据库一篇、EasySpider 原位归档一篇。
 
 `HbuilderX/`、`jetbrains/`、`pnpm-vscode-helper/`、`vetur/`、`volar/`、`webstorm/`、`navicat/`、`EasySpider.md`。
 

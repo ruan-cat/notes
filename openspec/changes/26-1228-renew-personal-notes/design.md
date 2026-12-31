@@ -538,6 +538,15 @@ game-dev/
 - Q127：`sundry/todoctor/` 原位归档，保留技术债务报告的选型动机和两个未验证的配置问题。
 - Q128–Q129：在 `git/` 下按换行符配置查找 CRLF 与 LF 的排查经历，保留切换分支后 SVN 出现大量无意义改动的背景。将 SVN 更新远程仓库地址的教程链接一并收入该专题的 Git 与 SVN 混用历史资料，保留来源。两篇均未授权归档。
 
+### 3.34 编辑器与开发辅助（Q130–Q136）
+
+- Q130：HBuilderX 进入 `sundry/cross-platform/uniapp/`，按打包环境查，保留侧边栏字号设置及个人感受。
+- Q131–Q132：在 `sundry/jetbrains/` 下并列 `webstorm/` 和 `idea/`，Toolbox、许可与缓存目录资料放在上层。Java Bean 转 TypeScript 声明的插件选型资料单独进入 `sundry/api-tools/`，和 Pont 并列，保留尚待尝试的语气。
+- Q133：pnpm-vscode-helper 进入 `pnpm/` 的工作区问题，保留配置文件存在却无法识别的现象和动图，原因待查。
+- Q134：Vetur 一篇、Volar 三篇都在 `vscode/` 按插件名查找。保留 Vue 2、2.7 与插件版本背景。
+- Q135：Navicat 安装参考归 `sundry/database/navicat/`。
+- Q136：本组仅 `sundry/EasySpider.md` 获作者明确授权原位归档（`archived: true`）。保留停止调研的日期、工作变化、工具使用感受及原来的图片检索示例。
+
 ## 4. Risks / Trade-offs
 
 - **失去个人声音**。把每个独有事实、主观判断和失败尝试映射回原稿。缺一项就退回样稿，不能用文笔通顺抵消。
