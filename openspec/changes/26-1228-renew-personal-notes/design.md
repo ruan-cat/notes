@@ -547,6 +547,13 @@ game-dev/
 - Q135：Navicat 安装参考归 `sundry/database/navicat/`。
 - Q136：本组仅 `sundry/EasySpider.md` 获作者明确授权原位归档（`archived: true`）。保留停止调研的日期、工作变化、工具使用感受及原来的图片检索示例。
 
+### 3.35 AI 相邻材料与在线服务（Q137–Q142）
+
+- Q137：StarCoder 原稿归入 `game-dev/`，按 RPG Maker MV 插件开发查找。保留用常见插件训练本地助手的想法和原有进度，区分设想与实际尝试。
+- Q138：`sundry/chatGPT/How-do-I-access-chatGPT.md` 收入已有一级 `chatgpt/`，作为早期访问经历供历史参考。保留原稿注释的隐藏范围，未授权归档。
+- Q139–Q141：套餐收藏、DeepWiki 两篇与 Kimi 试用记录分别留在 `sundry/coding-plan/`、`sundry/deepwiki/`、`sundry/kimi/`。保留徽章示例、批量修改提示词及当时的 Roo Code 试用条件和日期。
+- Q142：本组只对 `sundry/koishi/index.md` 原位登记归档（`archived: true`），保留 QQ 群机器人探索、Blockly、本地建项和当年从开发群获得的工作区建议。
+
 ## 4. Risks / Trade-offs
 
 - **失去个人声音**。把每个独有事实、主观判断和失败尝试映射回原稿。缺一项就退回样稿，不能用文笔通顺抵消。

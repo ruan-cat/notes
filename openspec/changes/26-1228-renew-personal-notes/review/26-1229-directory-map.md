@@ -186,7 +186,7 @@ Q130–Q136 见设计 3.34。14 篇中 JetBrains 五篇（含 WebStorm）、跨�
 
 ### 3.8 AI 相邻材料与在线服务（7 份 Markdown，0 个其他文件）
 
-这些条目位于 sundry/ai/ 之外。逐项判断，不新增 AI 大类。
+Q137–Q142 见设计 3.35。StarCoder 归 game-dev/，ChatGPT 归 chatgpt/，其余五篇原位保留，仅 Koishi 明确归档。
 
 `StarCoder/`、`chatGPT/`、`coding-plan/`、`deepwiki/`、`kimi/`、`koishi/`。
 
