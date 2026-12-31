@@ -192,7 +192,7 @@ Q137–Q142 见设计 3.35。StarCoder 归 game-dev/，ChatGPT 归 chatgpt/，�
 
 ### 3.9 系统、终端、网络与部署（29 份 Markdown，1 个其他文件）
 
-核对当前设备、环境和适用时间，不把个别主机经验当通用做法。
+Q143–Q146 见设计 3.36。1Panel 和 VPS 归杂项服务器，Sealos 归 node/，Docker 升一级。其余条目继续核对设备、环境和适用时间。
 
 `1panel/`、`Proxifier/`、`Watt-Toolkit/`、`chrome/`、`clash-verge/`、`cmd/`、`docker/`、`jsdelivr/`、`linux/`、`sealos/`、`self-built-proxy-server-node/`、`vps/`、`window/`、`zsh/`、`服务器/`、`C盘清理/`。
 

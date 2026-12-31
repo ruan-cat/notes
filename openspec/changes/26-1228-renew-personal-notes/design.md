@@ -554,6 +554,12 @@ game-dev/
 - Q139–Q141：套餐收藏、DeepWiki 两篇与 Kimi 试用记录分别留在 `sundry/coding-plan/`、`sundry/deepwiki/`、`sundry/kimi/`。保留徽章示例、批量修改提示词及当时的 Roo Code 试用条件和日期。
 - Q142：本组只对 `sundry/koishi/index.md` 原位登记归档（`archived: true`），保留 QQ 群机器人探索、Blockly、本地建项和当年从开发群获得的工作区建议。
 
+### 3.36 系统、终端、网络与部署（访谈中）
+
+- Q143–Q144：1Panel 安装步骤与 VPS 选购经验分别进入 `sundry/服务器/1panel/`、`sundry/服务器/vps/`，同组已有远程连接笔记。保留 CentOS 版本、当时的端口选择与选购条件。
+- Q145：Sealos 归 `node/`，按后端学习路径查。保留为控制费用关闭实例、选择 Vercel 练手及使用 Nitro 的个人经历。
+- Q146：提升为一级 `docker/`，长期积累容器实践。保留 Windows 与 Linux 复用环境的目标；当年暂停的是 Python 训练环境探索。该篇未授权归档。
+
 ## 4. Risks / Trade-offs
 
 - **失去个人声音**。把每个独有事实、主观判断和失败尝试映射回原稿。缺一项就退回样稿，不能用文笔通顺抵消。
