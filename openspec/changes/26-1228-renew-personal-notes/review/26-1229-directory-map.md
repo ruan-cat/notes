@@ -174,7 +174,7 @@ Python 提升，四个数据库专题在杂项内成组。AI 材料见设计 3.7
 
 ### 3.6 工具链、发布与文档（18 份 Markdown，0 个其他文件）
 
-保留上游 Issue、调研过程、双语原稿和历史条件。
+Q117–Q126 见设计 3.33。保留上游 Issue、调研过程、双语原稿和历史条件。type-plus 已确认归档，正文位置待补问。余下 todoctor、CRLF/LF、SVN 待谈。
 
 `automd/`、`jsdoc/`、`markdown/`、`pandoc/`、`todoctor/`、`twoslash/`、`type-plus/`、`typedoc/`、`vitepress-demo-plugin-issue/`、`vp-update/`、`algolia/`、`CRLF,LF.md`、`svn/`。
 

@@ -525,6 +525,17 @@ game-dev/
 
 用三个反例复核。作者确认某篇归档后可由 Luna 登记，但调整谁有权归档触发 A06。访谈结束即使严格校验通过也触发 A01。试稿保留了全部文件却改写个人因果时，Astra 必须退回，不能凭文件数放行。
 
+### 3.33 工具链、发布与文档（Q117–Q126）
+
+以下是目录规划。仅对作者明确指定的四篇登记 `archived: true`，实施时保留原稿与历史背景。
+
+- Q117、Q123、Q125：Markdown 预计很少再补充，暂留 `sundry/markdown/`，未决定归档。JSDoc 和 Twoslash 按工具名留在 `sundry/jsdoc/`、`sundry/twoslash/`，保留配置疑问和复现示例。
+- Q118：`sundry/pandoc/` 原位归档。保留钻头项目批量转换的初衷及安装调研。停用是作者个人决定。
+- Q119–Q120：automd 与 jiti 的英文 Issue、VitePress 演示插件样式问题各自作为独立文章归入 `bug/`。前者保留复现仓库，后者保留临时解法及改进诉求，从 `doc-sites/vitepress/` 链接过去。
+- Q121–Q122：vp-update 版本对照和 Algolia 的 VuePress 2 搜索配置进入 `doc-sites/vuepress/`，两篇分别确认归档。
+- Q124：TypeDoc 归 `doc-sites/typedoc/`。保留从 VuePress 专用插件转向先生成 Markdown 再渲染的过程。旧插件方案已放弃，整篇仍可更新。
+- Q126：type-plus 速查明确归档，保留 PartialPick、RequiredPick 及资料链接。作者先提原位、随后提到收入 TypeScript，正文位置待补问，只维护一份。
+
 ## 4. Risks / Trade-offs
 
 - **失去个人声音**。把每个独有事实、主观判断和失败尝试映射回原稿。缺一项就退回样稿，不能用文笔通顺抵消。
