@@ -560,6 +560,12 @@ game-dev/
 - Q145：Sealos 归 `node/`，按后端学习路径查。保留为控制费用关闭实例、选择 Vercel 练手及使用 Nitro 的个人经历。
 - Q146：提升为一级 `docker/`，长期积累容器实践。保留 Windows 与 Linux 复用环境的目标；当年暂停的是 Python 训练环境探索。该篇未授权归档。
 
+- Q147–Q148：Linux 常用命令留在 `sundry/linux/`；Windows 安装 Linux 子系统的笔记归 `sundry/window/`，保留商店打不开的经历。
+- Q149：两份 C 盘清理材料合成 Windows 下一篇，保留原链接和未解决的问题。原页面处理待作者审阅。
+- Q150–Q151：cmd 命令与 Windows 安装 Zsh 的笔记归 `sundry/window/`，分别保留 PowerShell 使用背景和 Zsh 探索经过。
+- Q152：Chrome 三篇留在 `sundry/chrome/`。
+- Q153–Q156：Watt Toolkit 原位归档，保留使用和停用经历。Proxifier 原位保留并可补充。Clash Verge 归杂项网络与连接分组。自建节点整组保留 `sundry/self-built-proxy-server-node/` 原位。
+
 ## 4. Risks / Trade-offs
 
 - **失去个人声音**。把每个独有事实、主观判断和失败尝试映射回原稿。缺一项就退回样稿，不能用文笔通顺抵消。
